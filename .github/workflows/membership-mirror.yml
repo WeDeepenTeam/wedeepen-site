@@ -12,6 +12,8 @@ on:
       - index.html
       - scripts/build-membership.mjs
       - scripts/membership-segments.mjs
+      - scripts/start-pages.mjs
+      - css/start-pages.css
   workflow_dispatch:
 
 permissions:
@@ -36,12 +38,13 @@ jobs:
       - name: Rebuild /membership/ from the homepage
         run: |
           node scripts/build-membership.mjs
+          node scripts/start-pages.mjs
           node scripts/build-nav.mjs
 
       - name: Commit and push if it changed
         id: commit
         run: |
-          git add membership/index.html membership/b/index.html membership/practice/index.html membership/dating-again/index.html membership/together/index.html
+          git add membership/index.html membership/b/index.html membership/practice/index.html membership/dating-again/index.html membership/together/index.html membership/start css/start-pages-scoped.css
           if git diff --cached --quiet; then
             echo "Already in sync."
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -32,7 +32,6 @@ export const PAGES = [
       'Ask the questions most people wait months to ask.',
     ],
     videos: 'gabby-intimacy sara-coolest-people hannah-space-for-you',
-    quote: { text: 'The love masterminding has been life-changing. I finally understand my identity and can actually step into it.', who: 'Bo L., member' },
   },
   {
     slug: 'desire',
@@ -50,7 +49,6 @@ export const PAGES = [
       'Ask for what you want, out loud.',
     ],
     videos: 'beth-gift gabby-intimacy matt-same-team',
-    quote: { text: 'The quality of the coaches is unmatched. Christina brings in high-level professionals you end up wanting to keep working with.', who: 'Krista &amp; Thomas, together 15 years' },
   },
   {
     slug: 'fight',
@@ -68,7 +66,6 @@ export const PAGES = [
       'Ask one question when something stings: what part of this is mine?',
     ],
     videos: 'matt-same-team cara-11-months bo-friends-open-heart',
-    quote: { text: 'The quality of the coaches is unmatched. Christina brings in high-level professionals you end up wanting to keep working with.', who: 'Krista &amp; Thomas, together 15 years' },
   },
   {
     slug: 'stay',
@@ -86,9 +83,143 @@ export const PAGES = [
       'Speak up about needs and boundaries, sooner.',
     ],
     videos: 'cara-11-months hannah-space-for-you beth-belonging',
-    quote: { text: 'The love masterminding has been life-changing. I finally understand my identity and can actually step into it.', who: 'Bo L., member' },
+  },
+  // Added Nov 29, 2026 (René): every Meta pain-clip ad that still pointed at /membership/practice/ gets a page
+  // that continues its story. Practice-page pain ads: ~$280, ~320 page loads, 0 trials (Nov 19-29).
+  // Copy drafted by Claude in Christina's voice from the ads' own words; NEEDS Christina's approval before merge.
+  {
+    // Ads: T1 Betrayal, P19 Sweetheart Lied, T2 Three Stages
+    slug: 'trust',
+    group: 'Start Trust',
+    title: 'Lied to once, so you armored up? | WeDeepen',
+    description: 'Armor protects you. It also keeps love out. Practice taking it off, live with expert faculty and people who get it. 14 days free, then $99/month.',
+    h1: '&ldquo;I got <em>lied to</em>, so I armored up.&rdquo;',
+    sub: 'Armor protects you. It also keeps love out. Taking it off happens a little at a time, and it goes better with people who get it.',
+    turnH2: 'Trust is a skill. <em>So is love.</em>',
+    turnP: 'Most of us start out open. Then we get hurt and armor up. There&rsquo;s a third stage, and it can be learned: skilled love. WeDeepen is where you practice it, with expert faculty and people who&rsquo;ve been there. Come partnered, dating, or solo.',
+    practice: [
+      'Notice when the armor goes up, and what it&rsquo;s protecting.',
+      'Take it off a little at a time, at your own pace.',
+      'Tell a real red flag from an old hurt talking.',
+      'Say what you feel without making it an accusation.',
+    ],
+    videos: 'justin-strangers beth-gift hannah-space-for-you',
+  },
+  {
+    // Ads: T4 Not Chosen, T5 Choose Yourself
+    slug: 'chosen',
+    group: 'Start Chosen',
+    title: 'Not chosen doesn&rsquo;t mean not lovable | WeDeepen',
+    description: 'Practice choosing yourself, live with expert faculty and people doing the same work. Come partnered, dating, or solo. 14 days free, then $99/month.',
+    h1: '&ldquo;I keep <em>not being chosen.</em>&rdquo;',
+    sub: 'Not chosen doesn&rsquo;t mean not lovable. Sometimes the other person just isn&rsquo;t available. The ache is real, and you don&rsquo;t have to sit with it alone.',
+    turnH2: 'Choosing yourself is a skill. <em>You can practice it.</em>',
+    turnP: 'Choosing yourself invites people to rise up and meet you, or to get out of the way. Inside WeDeepen, we practice it out loud, with expert faculty and people doing the same work.',
+    practice: [
+      'Feel the ache without making it mean you&rsquo;re unlovable.',
+      'Stop trying harder to be liked, and start choosing yourself.',
+      'Say what you want early, and mean it.',
+      'Tell real interest from mixed signals.',
+    ],
+    videos: 'hannah-space-for-you beth-belonging sara-coolest-people',
+  },
+  {
+    // Ads: T3 Losing Yourself, T6 Willing To Break Up
+    slug: 'yourself',
+    group: 'Start Yourself',
+    title: 'Shrinking to keep the peace? | WeDeepen',
+    description: 'You can love someone fully and still keep yourself. Practice it live with expert faculty and people who&rsquo;ve been there. 14 days free, then $99/month.',
+    h1: '&ldquo;I keep <em>shrinking</em> to keep the peace.&rdquo;',
+    sub: 'Don&rsquo;t be too much. Don&rsquo;t say it yet. Little by little, there&rsquo;s less of you in the room. You can love someone fully and still keep yourself.',
+    turnH2: 'Staying yourself in love is a skill. <em>You can practice it.</em>',
+    turnP: 'Real love puts growth first. Inside WeDeepen, you practice saying the thing out loud, in a room where being &ldquo;too much&rdquo; is welcome.',
+    practice: [
+      'Notice where you&rsquo;re shrinking to make it work.',
+      'Say the thing out loud, sooner.',
+      'Tell growing from shrinking.',
+      'Speak up about needs and boundaries, with kindness.',
+    ],
+    videos: 'bo-friends-open-heart beth-belonging cara-zoom-calls',
+  },
+  {
+    // Ads: D2 I Love My Own Company, D3 Lived Alone, P06 Shadow Of Myself, P08 Rise Again
+    slug: 'after',
+    group: 'Start After',
+    title: 'The relationship ended. Who are you now? | WeDeepen',
+    description: 'Meet yourself again, with expert faculty and people asking the same questions. Nobody rebuilds alone here. 14 days free, then $99/month.',
+    h1: '&ldquo;The relationship ended. <em>Who am I now?</em>&rdquo;',
+    sub: 'After a long relationship, the Saturdays can feel very quiet. That space is where you meet yourself again, and that person is worth getting to know.',
+    turnH2: 'Rising again is a practice. <em>Nobody does it alone here.</em>',
+    turnP: 'Heartbreak can break you down, or it can refine you. Inside WeDeepen, you find out who you are on your own, with expert faculty and people asking the same questions. Come partnered, dating, or solo.',
+    practice: [
+      'Learn from what happened, without blaming yourself.',
+      'Get to know who you are on your own.',
+      'Build a circle of people who get it.',
+      'Open your heart again, at your own pace.',
+    ],
+    videos: 'shailzah-friends cara-11-months gabby-intimacy',
+  },
+  {
+    // Ads: A1 Date Your Parents, T7 Same Person, T8 Not Good At This, P18 No Laughter, P13 Studied Love
+    slug: 'pattern',
+    group: 'Start Pattern',
+    title: 'New person, same ending? | WeDeepen',
+    description: 'Patterns are learnable. Study love live with expert faculty and people doing the same work. 14 days free, then $99/month.',
+    h1: '&ldquo;New person. <em>Same ending.</em>&rdquo;',
+    sub: 'Most of what we do in love, we learned before we were 12. That isn&rsquo;t bad luck, and it isn&rsquo;t a life sentence. Patterns are learnable.',
+    turnH2: 'Patterns are learnable. <em>So is love.</em>',
+    turnP: 'You study everything else that matters to you. WeDeepen is where you study love: live sessions with expert faculty, real questions, and people who notice when you grow.',
+    practice: [
+      'See the pattern while it&rsquo;s happening, not months later.',
+      'Notice what love sounded like growing up, and what you choose now.',
+      'Practice a new move where the old one used to be.',
+      'Tell a rough patch from a repeating pattern.',
+    ],
+    videos: 'matt-same-team justin-strangers cara-11-months',
   },
 ];
+
+// Member words for the proof section, picked per page so they answer that page's pain (René, Nov 29, 2026).
+// Exact words from filmed WeDeepen community testimonials (Drive: Love Immersion Testimonials), lightly trimmed (…);
+// event names left out per the voice rules. Needs Christina's OK before merge.
+const SLATES = {
+  trust: [
+    { text: 'We didn&rsquo;t know each other. One person trusted another person, and then another person trusted another person, and before you know it everybody was learning to love each other and trust each other.', who: 'Allan, WeDeepen community' },
+    { text: 'I challenged myself with letting go, grounding, being open, being in connection&hellip; It was such a safe place to really, really go for it and receive all of the love that was coming at me.', who: 'Dorota, WeDeepen community' },
+  ],
+  chosen: [
+    { text: 'There&rsquo;s this new reclamation of claiming my worth, and knowing how worthy I am to receive the rich, deep, passionate love that I&rsquo;ve longed for so long.', who: 'Hannah, WeDeepen community' },
+    { text: 'Some people told me, &ldquo;You look different now. You are holding your head up high and you have so much confidence.&rdquo;', who: 'Sara, WeDeepen community' },
+  ],
+  yourself: [
+    { text: 'I had this identity that told me I needed to be masculine and control the relationship&hellip; Now I understand that I can be me. I don&rsquo;t have to be somebody.', who: 'Bo L., WeDeepen community' },
+    { text: 'A safe space to explore those concepts, in a way where I can feel seen and heard.', who: 'Matthew, WeDeepen community' },
+  ],
+  after: [
+    { text: 'I made a shift in my dating life, where I had taken a break for quite some time&hellip; I&rsquo;ve just learned so much.', who: 'Sara, WeDeepen community' },
+    { text: 'I was able to make new friendships that feel like family. I was able to learn more about myself.', who: 'Josh, WeDeepen community' },
+  ],
+  pattern: [
+    { text: 'What were we taught, from our parents, from our grandparents, around having a healthy, romantic, sexy relationship? Nothing. In fact, we modeled the wrong things.', who: 'Rod &amp; Sujey, WeDeepen community' },
+    { text: 'I learned what questions to ask myself about how things are going, so that I can make progress versus ruminating on the situation.', who: 'Josh, WeDeepen community' },
+  ],
+  dating: [
+    { text: 'I just want to see what happens. I just want to have some fun. I just want to practice. And lo and behold, I met somebody who became very special to me.', who: 'Jamie &amp; Lauri, WeDeepen community' },
+    { text: 'I made a shift in my dating life, where I had taken a break for quite some time.', who: 'Sara, WeDeepen community' },
+  ],
+  desire: [
+    { text: 'How do we be better in our relationship even if there isn&rsquo;t anything &ldquo;wrong&rdquo;? Everything is great, and how do we make it better?', who: 'Jamie &amp; Lauri, WeDeepen community' },
+    { text: 'Now we can come from this space of: how does our relationship develop even more, and how do we keep evolving?', who: 'Laurie K., WeDeepen community' },
+  ],
+  fight: [
+    { text: 'When we get into any type of conflict, it doesn&rsquo;t really make any sense to us. So we&rsquo;re always wondering what really happened&hellip; It cleared up some of the challenges we didn&rsquo;t even know were there.', who: 'Rod &amp; Sujey, WeDeepen community' },
+    { text: 'I feel like I have these tools now to cope better, so that I don&rsquo;t put that on my partner, or on myself.', who: 'Adrienne, WeDeepen community' },
+  ],
+  stay: [
+    { text: 'We were putting so much pressure on ourselves about the long term of our relationship&hellip; Now we&rsquo;re way more relaxed.', who: 'Jamie &amp; Lauri, WeDeepen community' },
+    { text: 'There was still so much uncertainty, so much pressure, and we couldn&rsquo;t figure out how to unpack that&hellip; Now I have that missing piece. So much relief.', who: 'Laurie K., WeDeepen community' },
+  ],
+};
 
 const CHECKOUT = '/checkout/?price_id=368281';
 
@@ -152,8 +283,6 @@ function page(p) {
       <p class="sp-kicker">What people tell us when they arrive</p>
       <h1>${p.h1}</h1>
       <p class="sp-sub">${p.sub}</p>
-      <p class="sp-label sp-label-c">Hear it from members</p>
-      <div class="mv-row" data-mv-grid data-mv-compact data-mv-pick="${p.videos}"></div>
       <a class="sp-btn" data-cta="hero" href="${CHECKOUT}">Start my 14 free days &rarr;</a>
       <a class="sp-more" href="#turn" data-more>See how it works &darr;</a>
     </section>
@@ -169,9 +298,13 @@ ${practice}
       </ul>
     </section>
 
-    <!-- 3. Proof -->
+    <!-- 3. Proof: what changed, in their own words (matched to this page's pain), then the video row -->
     <section class="sp-proof">
-      <blockquote class="sp-quote">&ldquo;${p.quote.text}&rdquo;<cite>${p.quote.who}</cite></blockquote>
+      <p class="sp-kicker">In their own words</p>
+      <h2>What changed for people <em>in our community</em></h2>
+${SLATES[p.slug].map((q) => `      <blockquote class="sp-quote">&ldquo;${q.text}&rdquo;<cite>${q.who}</cite></blockquote>`).join('\n')}
+      <p class="sp-label sp-label-c">Hear more from the community</p>
+      <div class="mv-row" data-mv-grid data-mv-compact data-mv-pick="${p.videos}"></div>
       <p class="sp-rating"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 from 26 Google reviews</p>
     </section>
 

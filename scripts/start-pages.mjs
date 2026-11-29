@@ -88,6 +88,104 @@ export const PAGES = [
     videos: 'cara-11-months hannah-space-for-you beth-belonging',
     quote: { text: 'The love masterminding has been life-changing. I finally understand my identity and can actually step into it.', who: 'Bo L., member' },
   },
+  // Added Nov 29, 2026 (René): every Meta pain-clip ad that still pointed at /membership/practice/ gets a page
+  // that continues its story. Practice-page pain ads: ~$280, ~320 page loads, 0 trials (Nov 19-29).
+  // Copy drafted by Claude in Christina's voice from the ads' own words; NEEDS Christina's approval before merge.
+  {
+    // Ads: T1 Betrayal, P19 Sweetheart Lied, T2 Three Stages
+    slug: 'trust',
+    group: 'Start Trust',
+    title: 'Lied to once, so you armored up? | WeDeepen',
+    description: 'Armor protects you. It also keeps love out. Practice taking it off, live with expert faculty and people who get it. 14 days free, then $99/month.',
+    h1: '&ldquo;I got <em>lied to</em>, so I armored up.&rdquo;',
+    sub: 'Armor protects you. It also keeps love out. Taking it off happens a little at a time, and it goes better with people who get it.',
+    turnH2: 'Trust is a skill. <em>So is love.</em>',
+    turnP: 'Most of us start out open. Then we get hurt and armor up. There&rsquo;s a third stage, and it can be learned: skilled love. WeDeepen is where you practice it, with expert faculty and people who&rsquo;ve been there. Come partnered, dating, or solo.',
+    practice: [
+      'Notice when the armor goes up, and what it&rsquo;s protecting.',
+      'Take it off a little at a time, at your own pace.',
+      'Tell a real red flag from an old hurt talking.',
+      'Say what you feel without making it an accusation.',
+    ],
+    videos: 'beth-gift justin-strangers cara-11-months',
+    quote: { text: 'The love masterminding has been life-changing. I finally understand my identity and can actually step into it.', who: 'Bo L., member' },
+  },
+  {
+    // Ads: T4 Not Chosen, T5 Choose Yourself
+    slug: 'chosen',
+    group: 'Start Chosen',
+    title: 'Not chosen doesn&rsquo;t mean not lovable | WeDeepen',
+    description: 'Practice choosing yourself, live with expert faculty and people doing the same work. Come partnered, dating, or solo. 14 days free, then $99/month.',
+    h1: '&ldquo;I keep <em>not being chosen.</em>&rdquo;',
+    sub: 'Not chosen doesn&rsquo;t mean not lovable. Sometimes the other person just isn&rsquo;t available. The ache is real, and you don&rsquo;t have to sit with it alone.',
+    turnH2: 'Choosing yourself is a skill. <em>You can practice it.</em>',
+    turnP: 'Choosing yourself invites people to rise up and meet you, or to get out of the way. Inside WeDeepen, we practice it out loud, with expert faculty and people doing the same work.',
+    practice: [
+      'Feel the ache without making it mean you&rsquo;re unlovable.',
+      'Stop trying harder to be liked, and start choosing yourself.',
+      'Say what you want early, and mean it.',
+      'Tell real interest from mixed signals.',
+    ],
+    videos: 'hannah-space-for-you gabby-intimacy beth-belonging',
+    quote: { text: 'The love masterminding has been life-changing. I finally understand my identity and can actually step into it.', who: 'Bo L., member' },
+  },
+  {
+    // Ads: T3 Losing Yourself, T6 Willing To Break Up
+    slug: 'yourself',
+    group: 'Start Yourself',
+    title: 'Shrinking to keep the peace? | WeDeepen',
+    description: 'You can love someone fully and still keep yourself. Practice it live with expert faculty and people who&rsquo;ve been there. 14 days free, then $99/month.',
+    h1: '&ldquo;I keep <em>shrinking</em> to keep the peace.&rdquo;',
+    sub: 'Don&rsquo;t be too much. Don&rsquo;t say it yet. Little by little, there&rsquo;s less of you in the room. You can love someone fully and still keep yourself.',
+    turnH2: 'Staying yourself in love is a skill. <em>You can practice it.</em>',
+    turnP: 'Real love puts growth first. Inside WeDeepen, you practice saying the thing out loud, in a room where being &ldquo;too much&rdquo; is welcome.',
+    practice: [
+      'Notice where you&rsquo;re shrinking to make it work.',
+      'Say the thing out loud, sooner.',
+      'Tell growing from shrinking.',
+      'Speak up about needs and boundaries, with kindness.',
+    ],
+    videos: 'beth-belonging sara-coolest-people cara-zoom-calls',
+    quote: { text: 'The love masterminding has been life-changing. I finally understand my identity and can actually step into it.', who: 'Bo L., member' },
+  },
+  {
+    // Ads: D2 I Love My Own Company, D3 Lived Alone, P06 Shadow Of Myself, P08 Rise Again
+    slug: 'after',
+    group: 'Start After',
+    title: 'The relationship ended. Who are you now? | WeDeepen',
+    description: 'Meet yourself again, with expert faculty and people asking the same questions. Nobody rebuilds alone here. 14 days free, then $99/month.',
+    h1: '&ldquo;The relationship ended. <em>Who am I now?</em>&rdquo;',
+    sub: 'After a long relationship, the Saturdays can feel very quiet. That space is where you meet yourself again, and that person is worth getting to know.',
+    turnH2: 'Rising again is a practice. <em>Nobody does it alone here.</em>',
+    turnP: 'Heartbreak can break you down, or it can refine you. Inside WeDeepen, you find out who you are on your own, with expert faculty and people asking the same questions. Come partnered, dating, or solo.',
+    practice: [
+      'Learn from what happened, without blaming yourself.',
+      'Get to know who you are on your own.',
+      'Build a circle of people who get it.',
+      'Open your heart again, at your own pace.',
+    ],
+    videos: 'shailzah-friends hannah-space-for-you cara-zoom-calls',
+    quote: { text: 'The love masterminding has been life-changing. I finally understand my identity and can actually step into it.', who: 'Bo L., member' },
+  },
+  {
+    // Ads: A1 Date Your Parents, T7 Same Person, T8 Not Good At This, P18 No Laughter, P13 Studied Love
+    slug: 'pattern',
+    group: 'Start Pattern',
+    title: 'New person, same ending? | WeDeepen',
+    description: 'Patterns are learnable. Study love live with expert faculty and people doing the same work. 14 days free, then $99/month.',
+    h1: '&ldquo;New person. <em>Same ending.</em>&rdquo;',
+    sub: 'Most of what we do in love, we learned before we were 12. That isn&rsquo;t bad luck, and it isn&rsquo;t a life sentence. Patterns are learnable.',
+    turnH2: 'Patterns are learnable. <em>So is love.</em>',
+    turnP: 'You study everything else that matters to you. WeDeepen is where you study love: live sessions with expert faculty, real questions, and people who notice when you grow.',
+    practice: [
+      'See the pattern while it&rsquo;s happening, not months later.',
+      'Notice what love sounded like growing up, and what you choose now.',
+      'Practice a new move where the old one used to be.',
+      'Tell a rough patch from a repeating pattern.',
+    ],
+    videos: 'justin-strangers matt-same-team gabby-intimacy',
+    quote: { text: 'The quality of the coaches is unmatched. Christina brings in high-level professionals you end up wanting to keep working with.', who: 'Krista &amp; Thomas, together 15 years' },
+  },
 ];
 
 const CHECKOUT = '/checkout/?price_id=368281';

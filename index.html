@@ -1130,6 +1130,12 @@
           el.classList.remove('dt-swap'); void el.offsetWidth; el.classList.add('dt-swap');
         });
       }
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.dt-tab')) return;
+        setMode(card.getAttribute('data-mode') === 'drama' ? 'ted' : 'drama');
+        track('diagram_tap');
+      });
+      card.style.cursor = 'pointer';
       function play() {
         var id = player.getAttribute('data-video');
         var f = player.querySelector('iframe');
@@ -2337,8 +2343,8 @@
   <script src="/js/mobile-site.js?v=7" defer></script>
   <script src="/js/social-proof.js?v=4" defer></script>
   <script src="/js/live-dates.js?v=1" defer></script>
-  <script src="/js/member-videos.js?v=4" defer></script>
-  <script src="/js/mobile-v2.js?v=54" defer></script>
+  <script src="/js/member-videos.js?v=5" defer></script>
+  <script src="/js/mobile-v2.js?v=55" defer></script>
   <!-- Mobile sticky join bar -->
   <div class="h-20 lg:hidden" aria-hidden="true"></div>
   <aside aria-label="Join WeDeepen">

@@ -326,7 +326,7 @@ function scopeCss(css) {
     + rules(rest)
     + '.sp-top { padding-top: 64px; }\n'
     + '.sp-top .sp-inner { padding-bottom: 24px; }\n'
-    + '.sp-top .sp-continue { text-align: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #D9B68C; padding: 8px 0 28px; margin: 0; }\n'
+    + '.sp-top .sp-continue { display: block; text-decoration: none; text-align: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #D9B68C; padding: 8px 0 28px; margin: 0; }\n'
     + out.join('\n') + '\n';
 }
 
@@ -355,8 +355,8 @@ function extended(p, base) {
   // Replace the homepage hero with the short, pain-matched sections.
   const top = `<div class="sp-top"><div class="sp-inner">
 ${SECTIONS(p)}
-    <p class="sp-continue">More about WeDeepen &darr;</p>
-  </div></div>
+    <a class="sp-continue" href="#sp-more" data-more>More about WeDeepen &darr;</a>
+  </div></div><span id="sp-more"></span>
 `;
   h = replaceOnce(h, /<section id="hero"[\s\S]*?(?=\n\s*<!--[^\n]*-->\s*\n\s*<section|\n\s*<section)/, top, 'homepage hero');
   // Ad attribution: checkout links carry the visitor's utm values; utm_content prefixed "start_<slug>".

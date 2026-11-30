@@ -59,7 +59,7 @@
   function first(name) { return name.split(/[ .&]/)[0]; }
   function track(name, c) { try { if (window.gtag) window.gtag('event', name, { clip_id: c.id, clip_person: c.person }); } catch (e) {} }
 
-  function card(c, i) {
+  function card(c, i, list) {
     var el = document.createElement('div');
     el.className = 'mv-card bg-white rounded-xl shadow-sm overflow-hidden';
     el.setAttribute('data-mv', c.id);
@@ -78,8 +78,14 @@
         '</div>' +
         '<button type="button" class="mv-watch">▶ Watch ' + esc(who) + '</button>' +
       '</div>';
-    el.querySelector('.mv-poster').addEventListener('click', function () { open(i); });
-    el.querySelector('.mv-watch').addEventListener('click', function () { open(i); });
+    // The whole card plays the story: Clarity showed taps on the quote and name doing nothing
+    // (dead clicks, Nov 30, 2026). Buttons inside still work for keyboard and screen readers.
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      if (list) cur = list;
+      open(i);
+    });
     return el;
   }
 
@@ -154,7 +160,7 @@
   }
 
   // Compact tile for short pages (data-mv-compact): poster, play badge and first name only.
-  function tile(c, i) {
+  function tile(c, i, list) {
     var el = document.createElement('button');
     el.type = 'button';
     el.className = 'mv-tile';
@@ -163,13 +169,20 @@
     el.innerHTML = '<img src="/images/testimonials/' + c.id + '.webp" alt="' + esc(c.person) + ', speaking about WeDeepen" width="720" height="900" decoding="async">' +
       '<span class="mv-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.5 4.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L7.4 4.1a.6.6 0 0 0-.9.5Z"/></svg>' + c.len + '</span>' +
       '<span class="mv-tile-name">' + esc(c.person) + '</span>';
-    el.addEventListener('click', function () { open(i); });
+    el.addEventListener('click', function () { if (list) cur = list; open(i); });
     return el;
   }
 
+  // Every [data-mv-grid] on the page gets wired (a start page has its short row on top and the
+  // homepage's full section below; before Nov 30, 2026 only the first one was, so the second
+  // section's cards were dead taps). Each grid keeps its own playlist for "Next story".
   function init() {
-    var grid = document.querySelector('[data-mv-grid]');
-    if (!grid) return;
+    var grids = document.querySelectorAll('[data-mv-grid]');
+    if (!grids.length) return;
+    var ALL = CLIPS.slice();
+    for (var g = 0; g < grids.length; g++) { CLIPS = ALL.slice(); initGrid(grids[g]); }
+  }
+  function initGrid(grid) {
     var skip = (grid.getAttribute('data-mv-exclude') || '').split(/\s+/);   // set by membership segment pages
     CLIPS = CLIPS.filter(function (c) { return skip.indexOf(c.id) < 0; });
     // data-mv-pick (short /membership/start/ pages): these clips show first, in this order; "Next story"
@@ -180,13 +193,15 @@
       cur = first3.concat(CLIPS.filter(function (c) { return pick.indexOf(c.id) < 0; }));
       var show = grid.hasAttribute('data-mv-compact') ? first3.length : cur.length;
       var f = document.createDocumentFragment();
-      for (var k = 0; k < show; k++) f.appendChild(grid.hasAttribute('data-mv-compact') ? tile(cur[k], k) : card(cur[k], k));
+      var mine = cur;
+      for (var k = 0; k < show; k++) f.appendChild(grid.hasAttribute('data-mv-compact') ? tile(mine[k], k, mine) : card(mine[k], k, mine));
       grid.innerHTML = ''; grid.appendChild(f);
       return;
     }
     cur = lineup();
+    var list = cur;
     var frag = document.createDocumentFragment();
-    cur.forEach(function (c, i) { frag.appendChild(card(c, i)); });
+    list.forEach(function (c, i) { frag.appendChild(card(c, i, list)); });
     grid.innerHTML = ''; grid.appendChild(frag);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

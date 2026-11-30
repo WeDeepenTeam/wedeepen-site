@@ -63,7 +63,7 @@
 
 .sp-top { padding-top: 64px; }
 .sp-top .sp-inner { padding-bottom: 24px; }
-.sp-top .sp-continue { text-align: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #D9B68C; padding: 8px 0 28px; margin: 0; }
+.sp-top .sp-continue { display: block; text-decoration: none; text-align: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #D9B68C; padding: 8px 0 28px; margin: 0; }
 @media (min-width: 700px) {
 .sp-top h1 { font-size: 48px; }
 .sp-top h2 { font-size: 36px; }

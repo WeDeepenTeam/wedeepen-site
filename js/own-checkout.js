@@ -87,6 +87,11 @@
     var story = qs.get('story') === '1' ? 'yes' : 'no';
     try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_open'); } catch (e) {}
     track('checkout_open', null, { checkout_type: 'membership', plan: plan, story: story });
+    // Arrived through the in-app "Open in Safari/Chrome" button: compare with checkout_open_browser taps.
+    if (qs.get('from_iab') === '1' && !IN_APP) {
+      track('checkout_from_iab', null, { plan: plan });
+      try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_from_iab'); } catch (e) {}
+    }
     var started = false;
     function startCheckout(method) {
       if (started) return;
@@ -252,8 +257,48 @@
         track('checkout_story_close', null, { plan: plan, story_video: storyVideo, seconds: Math.round((Date.now() - openedAt) / 1000) });
         if (!fromHistory && history.state && history.state.coSell) { try { history.back(); } catch (e) {} }
       };
+      // Visitors who tapped a page's headline to get here (?story=1 with a wedeepen.com page as referrer)
+      // came to read more, not to pay. Clarity (Nov 30, 2026): one such visitor closed the story, landed on
+      // the form and tapped the top corners 13 times looking for a way back. For them the first X goes
+      // back to the page they came from. Story-ad visitors (no wedeepen.com referrer) are unchanged.
+      var backTo = '';
+      try {
+        var ref = document.referrer ? new URL(document.referrer) : null;
+        if (qs.get('story') === '1' && ref && ref.origin === location.origin && !/^\/checkout\//.test(ref.pathname)) backTo = ref.href;
+      } catch (e) {}
+      if (backTo) $('co-sell-close').setAttribute('aria-label', 'Close and go back');
       $('co-sell-open').addEventListener('click', openSell);
-      $('co-sell-close').addEventListener('click', function () { closeSell(false); $('co-sell-open').focus(); });
+      $('co-sell-close').addEventListener('click', function () {
+        if (backTo) {
+          var dest = backTo; backTo = '';
+          track('checkout_story_back', null, { plan: plan, story_video: storyVideo, seconds: Math.round((Date.now() - openedAt) / 1000) });
+          try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_story_back'); } catch (e) {}
+          // Two steps back (the story's own history entry, then this page) restores the page where they were.
+          var left = false;
+          window.addEventListener('pagehide', function () { left = true; }, { once: true });
+          try { history.go(history.state && history.state.coSell ? -2 : -1); } catch (e) {}
+          setTimeout(function () { if (!left) location.href = dest; }, 600);
+          return;
+        }
+        closeSell(false); $('co-sell-open').focus();
+      });
+      // The member quote card on the form looked tappable (Clarity dead taps on the quote and the rating line):
+      // it now opens the story at "What members say".
+      var quoteCard = document.querySelector('.co-quote');
+      var sellQuotes = sell.querySelector('.co-sell-quotes');
+      if (quoteCard && sellQuotes) {
+        quoteCard.setAttribute('role', 'button');
+        quoteCard.setAttribute('tabindex', '0');
+        quoteCard.setAttribute('aria-label', 'Read what members say');
+        quoteCard.style.cursor = 'pointer';
+        var openQuotes = function () {
+          track('checkout_quote_open', null, { plan: plan });
+          openSell();
+          setTimeout(function () { try { sellQuotes.scrollIntoView({ block: 'start' }); } catch (e) {} }, 60);
+        };
+        quoteCard.addEventListener('click', openQuotes);
+        quoteCard.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuotes(); } });
+      }
       $('co-sell-start').addEventListener('click', function () {
         try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_story_start'); } catch (e) {}
         track('checkout_story_start', null, { plan: plan, story_video: storyVideo });
@@ -608,14 +653,19 @@
       e.preventDefault();
       track('checkout_open_browser', null, { app: IN_APP });
       try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_open_browser'); } catch (er) {}
-      var href = location.href;
+      // from_iab=1 marks the copy that opens in the phone's browser, so GA4 can count how many taps
+      // actually arrive there (Clarity can't follow a visitor across browsers; Nov 30, 2026).
+      var u = new URL(location.href); u.searchParams.set('from_iab', '1');
+      var href = u.toString();
       var target = IS_IOS ? 'x-safari-' + href
-        : 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(href) + ';end';
+        : 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(href) + ';end';
       var left = false;
       var onHide = function () { left = true; };
       document.addEventListener('visibilitychange', onHide, { once: true });
       location.href = target;
-      // Older phones ignore the jump: then say how to do it by hand.
+      // Older phones ignore the jump: then say how to do it by hand. On Android the help shows at once
+      // (a Clarity recording showed three taps on Open in Chrome and no visible result, Nov 30, 2026).
+      if (IS_ANDROID && help) help.hidden = false;
       setTimeout(function () { if (!left && !document.hidden && help) help.hidden = false; }, 1500);
     });
   })();

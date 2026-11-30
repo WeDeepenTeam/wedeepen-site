@@ -182,6 +182,75 @@ export const PAGES = [
 // Member words for the proof section, picked per page so they answer that page's pain (René, Nov 29, 2026).
 // Exact words from filmed WeDeepen community testimonials (Drive: Love Immersion Testimonials), lightly trimmed (…);
 // event names left out per the voice rules. Needs Christina's OK before merge.
+// Conversion copy v2 (René, Nov 30, 2026): each page names WHY the pain keeps happening, then shows the
+// practice is a gateway, not a one-off fix: the same skill reaches dating, conflict, family, friends, work.
+// Voice rules: no diagnosis of the reader, no outcome promises, trial line verbatim, no session day named.
+const MORE = {
+  trust: {
+    whyH2: 'Armor works. <em>That&rsquo;s the catch.</em>',
+    whyP: 'After a betrayal, the guard goes up for a good reason: it keeps the next hurt out. It also keeps out the closeness we actually want. The text we don&rsquo;t send. The question we don&rsquo;t ask. The person we test instead of trust. Time alone rarely takes armor down. Practice does, a little at a time.',
+    bigH2: 'It doesn&rsquo;t stop at <em>trust.</em>',
+    bigP: 'The same armor shows up everywhere. As it comes off, members notice the change in places they didn&rsquo;t expect:',
+    big: ['How you date: choosing people who can meet you, not people who are safe to keep at a distance.', 'How you fight: saying what hurt, instead of building a case.', 'How you let friends in, and let yourself be helped.', 'How you ask for what you want, out loud.'],
+  },
+  chosen: {
+    whyH2: 'Shrinking to be chosen <em>rarely works.</em>',
+    whyP: 'When we don&rsquo;t feel chosen, most of us try harder to be likeable. Agree more. Ask for less. Wait longer. It feels like effort. Mostly it teaches people that our needs can wait. Choosing yourself is the other way, and it&rsquo;s a skill you can practice.',
+    bigH2: 'It doesn&rsquo;t stop at <em>dating.</em>',
+    bigP: 'Choosing yourself is one skill with a long reach. Members practice it in:',
+    big: ['Saying what you want early, instead of hoping someone guesses.', 'Boundaries with family, friends and work, kindly and clearly.', 'Telling real interest from attention.', 'Being &ldquo;too much&rdquo; in a room that welcomes it.'],
+  },
+  yourself: {
+    whyH2: 'Keeping the peace <em>has a cost.</em>',
+    whyP: 'Not saying it feels safer in the moment. Over months it adds up: fewer of your own plans, your friends, your fun, your voice. Then one day the relationship feels small, and so does the life inside it. Nobody decided that. It happened one swallowed sentence at a time.',
+    bigH2: 'It doesn&rsquo;t stop at <em>your relationship.</em>',
+    bigP: 'Learning to stay yourself in love changes how you show up everywhere:',
+    big: ['Speaking up at work and with family, not just at home.', 'Keeping your friends, plans and joy when you fall for someone.', 'Telling growing from shrinking, before it costs years.', 'Choosing relationships where you don&rsquo;t have to contort to fit.'],
+  },
+  after: {
+    whyH2: 'Quiet isn&rsquo;t <em>empty.</em>',
+    whyP: 'After a long relationship, most of us either rush to fill the space or close it off. Both skip the part that matters: finding out who you are on your own, and what you actually want next. That part goes better with people around you than alone.',
+    bigH2: 'It doesn&rsquo;t stop at <em>healing.</em>',
+    bigP: 'Rebuilding is the doorway. For members, it leads into:',
+    big: ['Knowing what you want before you date again, and saying it early.', 'A circle of people who get it, between sessions too.', 'Learning from what happened, without blaming yourself.', 'Opening your heart again, at your own pace.'],
+  },
+  pattern: {
+    whyH2: 'It isn&rsquo;t bad luck. <em>It&rsquo;s practice.</em>',
+    whyP: 'Most of what we do in love, we practiced for years before we chose anyone: in the homes we grew up in, in the first heartbreak, in the stories we told ourselves after. New person, old moves. Insight alone rarely changes that. Reps do.',
+    bigH2: 'It doesn&rsquo;t stop at <em>who you pick.</em>',
+    bigP: 'Change the pattern and it changes more than your next relationship:',
+    big: ['How you fight, and how you repair after.', 'How you ask for what you want.', 'How you read people early, before months go by.', 'How you show up as a partner, a friend and a parent.'],
+  },
+  dating: {
+    whyH2: 'The rules changed. <em>Nobody sent the memo.</em>',
+    whyP: 'Apps, texting, pace, what to say when. Most of us learned dating once, years ago, and then the world moved. Doing it alone means guessing. Doing it with people who are in it too means comparing notes, out loud, week after week.',
+    bigH2: 'It doesn&rsquo;t stop at <em>dating.</em>',
+    bigP: 'Dating is where most people start. It&rsquo;s rarely where they stop:',
+    big: ['Knowing what you want, and choosing it.', 'A life that feels full whether you&rsquo;re dating or not.', 'The skills that make the next relationship last: repair, desire, real conversation.', 'Friends who are doing the same work.'],
+  },
+  desire: {
+    whyH2: 'Desire doesn&rsquo;t die of old age. <em>It dies of unrepaired moments.</em>',
+    whyP: 'Small ruptures that never got talked about. Requests that never got made. Years of running a household together. None of it means anything is broken. It means desire needs different practice now than it did at the start.',
+    bigH2: 'It doesn&rsquo;t stop at <em>the bedroom.</em>',
+    bigP: 'The practice that brings desire back touches the whole relationship:',
+    big: ['Repair, so trust has somewhere to come back to.', 'Asking for what you want without it becoming a fight.', 'Seeing your partner, and being seen, again.', 'Playing together again.'],
+  },
+  fight: {
+    whyH2: 'It&rsquo;s rarely about <em>the dishes.</em>',
+    whyP: 'Most repeating fights aren&rsquo;t about the topic. They&rsquo;re a pattern two people fall into. And when we&rsquo;re triggered, the tools we know go offline. That&rsquo;s why repair takes practice, over and over, before the moment you need it.',
+    bigH2: 'It doesn&rsquo;t stop at <em>the fight.</em>',
+    bigP: 'Repair is a skill you use far beyond one argument:',
+    big: ['Hard conversations at work and with family, too.', 'Naming what&rsquo;s working, not just what&rsquo;s wrong.', 'Making room for desire again, once trust has somewhere to land.', 'Sharing power, the longest stage of love.'],
+  },
+  stay: {
+    whyH2: 'Stay or go is rarely <em>one question.</em>',
+    whyP: 'Underneath it are a dozen smaller ones. What&rsquo;s mine, and what&rsquo;s theirs? What&rsquo;s fixable? What do I keep tolerating? What do I actually want? Answering them alone at 2am rarely gets anywhere. Answering them out loud, with people who&rsquo;ve faced the same question, is a different experience.',
+    bigH2: 'It doesn&rsquo;t stop at <em>this decision.</em>',
+    bigP: 'Whatever you decide, what you practice here goes with you:',
+    big: ['Hearing what you already know.', 'Speaking up about needs and boundaries, sooner.', 'Telling a rough patch from a repeating pattern.', 'Choosing yourself, in or out of the relationship.'],
+  },
+};
+
 const SLATES = {
   trust: [
     { text: 'We didn&rsquo;t know each other. One person trusted another person, and then another person trusted another person, and before you know it everybody was learning to love each other and trust each other.', who: 'Allan, WeDeepen community' },
@@ -337,7 +406,14 @@ const SECTIONS = (p) => {
       <h1>${p.h1}</h1>
       <p class="sp-sub">${p.sub}</p>
       <a class="sp-btn" data-cta="hero" href="${CHECKOUT}">Start my 14 free days &rarr;</a>
-      <a class="sp-more" href="#turn" data-more>See how it works &darr;</a>
+      <p class="sp-reassure">Free for 14 days &middot; Camera off is fine &middot; Cancel anytime</p>
+      <a class="sp-more" href="#why" data-more>See how it works &darr;</a>
+    </section>
+
+    <!-- 1b. Why it keeps happening (teach before the ask) -->
+    <section class="sp-turn sp-why" id="why">
+      <h2>${MORE[p.slug].whyH2}</h2>
+      <p>${MORE[p.slug].whyP}</p>
     </section>
 
     <!-- 2. The turn -->
@@ -351,6 +427,17 @@ ${practice}
       </ul>
     </section>
 
+    <!-- 2b. The gateway: the same practice reaches far beyond this one pain -->
+    <section class="sp-turn sp-big">
+      <p class="sp-kicker">Bigger than one problem</p>
+      <h2>${MORE[p.slug].bigH2}</h2>
+      <p>${MORE[p.slug].bigP}</p>
+      <ul class="sp-list">
+${MORE[p.slug].big.map((t) => `          <li>${t}</li>`).join('\n')}
+      </ul>
+      <a class="sp-btn" data-cta="mid" href="${CHECKOUT}">Start my 14 free days &rarr;</a>
+    </section>
+
     <!-- 3. Proof: what changed, in their own words (matched to this page's pain), then the video row -->
     <section class="sp-proof">
       <p class="sp-kicker">In their own words</p>
@@ -359,6 +446,20 @@ ${SLATES[p.slug].map((q) => `      <blockquote class="sp-quote">&ldquo;${q.text}
       <p class="sp-label sp-label-c">Hear more from the community</p>
       <div class="mv-row" data-mv-grid data-mv-compact data-mv-pick="${p.videos}"></div>
       <p class="sp-rating"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 from 26 Google reviews</p>
+    </section>
+
+    <!-- 3b. Give it time: a practice, not a quick fix -->
+    <section class="sp-how sp-time">
+      <p class="sp-kicker">Bonds build best over time</p>
+      <h2>A practice, <em>not a quick fix.</em></h2>
+      <p class="sp-note sp-note-l">Nobody changes how they love in one session, and we won&rsquo;t pretend otherwise. What changes things is reps: showing up, hearing other people&rsquo;s questions, trying the Sunday Dare, saying one true thing out loud. Here&rsquo;s how to use your first 14 days:</p>
+      <div class="sp-steps">
+        <div><b>Day one</b><span>Say hi in the member community, or just look around. Watch a recent Love Mastermind recording.</span></div>
+        <div><b>Your first live session</b><span>Camera off is fine. Listen first. You&rsquo;ll hear your own question in someone else&rsquo;s.</span></div>
+        <div><b>Your first Sunday Dare</b><span>One small, brave thing to try with a real human, so the idea leaves the screen.</span></div>
+        <div><b>Week two</b><span>Ask your own question in Ask the Experts, and come back to the room.</span></div>
+      </div>
+      <p class="sp-note">Give it the full 14 days. That&rsquo;s what they&rsquo;re for.</p>
     </section>
 
     <!-- 4. What happens when you join -->
@@ -377,6 +478,7 @@ ${SLATES[p.slug].map((q) => `      <blockquote class="sp-quote">&ldquo;${q.text}
       <h2>Come practice with us.</h2>
       <p>${TRIAL}</p>
       <a class="sp-btn" data-cta="offer" href="${CHECKOUT}">Start my 14 free days &rarr;</a>
+      <details><summary>Will this fix it?</summary><p>Honestly, nothing fixes love from the outside. What WeDeepen gives you is the room, the faculty and the reps. What you do with them is yours, and that&rsquo;s why the first 14 days are free.</p></details>
       <details><summary>Is this therapy?</summary><p>No. It&rsquo;s expert-led coaching and practice in a community. It isn&rsquo;t a replacement for therapy, and plenty of members do both.</p></details>
       <details><summary>Do I have to share?</summary><p>No. Camera off is fine, and you&rsquo;re welcome to just listen. Share when you&rsquo;re ready.</p></details>
       <details><summary>What if I can&rsquo;t make it live?</summary><p>Love Masterminds are recorded, so you can catch them later from anywhere.</p></details>

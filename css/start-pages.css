@@ -67,3 +67,9 @@ section:last-child { border-bottom: 0; }
 .sp-label-c { text-align: center; margin: 4px 0 10px; }
 .sp-hero .mv-row { margin-bottom: 14px; justify-content: center; }
 .sp-hero .mv-tile { flex-basis: 31%; }
+
+/* Copy v2 (Nov 30, 2026): reassurance line, why/bigger sections, give-it-time steps */
+.sp-reassure { font-size: 13px; color: #D9B68C; margin: 12px 0 0; text-align: center; }
+.sp-why h2, .sp-big h2 { margin-top: 0; }
+.sp-big .sp-btn { margin-top: 22px; }
+.sp-note-l { text-align: left; }

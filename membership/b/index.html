@@ -366,7 +366,7 @@
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
 
         <!-- nav:links -->
-        <a href="/" class="text-white/80 hover:text-white transition">Home</a>
+        <a href="/" class="text-white hover:text-white transition">Home</a>
         <div class="relative group">
           <a href="/events/" class="text-white/80 hover:text-white transition inline-flex items-center gap-1" aria-haspopup="true">Events<svg class="w-3 h-3 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
           <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block group-focus-within:block z-50">
@@ -913,6 +913,12 @@
           el.classList.remove('dt-swap'); void el.offsetWidth; el.classList.add('dt-swap');
         });
       }
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.dt-tab')) return;
+        setMode(card.getAttribute('data-mode') === 'drama' ? 'ted' : 'drama');
+        track('diagram_tap');
+      });
+      card.style.cursor = 'pointer';
       function play() {
         var id = player.getAttribute('data-video');
         var f = player.querySelector('iframe');
@@ -2120,8 +2126,8 @@
   <script src="/js/mobile-site.js?v=7" defer></script>
   <script src="/js/social-proof.js?v=4" defer></script>
   <script src="/js/live-dates.js?v=1" defer></script>
-  <script src="/js/member-videos.js?v=4" defer></script>
-  <script src="/js/mobile-v2.js?v=54" defer></script>
+  <script src="/js/member-videos.js?v=5" defer></script>
+  <script src="/js/mobile-v2.js?v=55" defer></script>
   <!-- Mobile sticky join bar -->
   <div class="h-20 lg:hidden" aria-hidden="true"></div>
   <aside aria-label="Join WeDeepen">

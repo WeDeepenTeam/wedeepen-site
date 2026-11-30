@@ -217,6 +217,12 @@
     dots.firstChild.classList.add('on');
     var hint = el('<p class="m2-hint" aria-hidden="true">Swipe &rarr;</p>');
     grid.insertAdjacentElement('afterend', hint);
+    // Tapping the hint slides the row one card (it was a dead tap, Clarity Nov 30, 2026).
+    hint.style.cursor = 'pointer';
+    hint.addEventListener('click', function () {
+      var w = grid.firstElementChild ? grid.firstElementChild.offsetWidth + 12 : grid.clientWidth * 0.8;
+      grid.scrollBy({ left: w, behavior: 'smooth' });
+    });
     hint.insertAdjacentElement('afterend', dots);
     grid.addEventListener('scroll', function () {
       var w = grid.firstElementChild ? grid.firstElementChild.offsetWidth + 12 : 1;

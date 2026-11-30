@@ -271,7 +271,7 @@
       // Phone-only rewrite of the two intro lines (Christina, Nov 13, 2026). Desktop keeps the originals.
       if (intro.length === 2 && /curious about how much better love/.test(intro[0].textContent)) {
         intro[0].innerHTML = 'Most people never saw love done well growing up, and most schools don&rsquo;t teach it. WeDeepen is where you learn it, with expert faculty and members committed to getting even better at love.';
-        intro[1].innerHTML = 'Come partnered, dating, or solo.';
+        intro[1].innerHTML = 'Come solo, dating, or partnered.';
       }
       glanceInner.insertAdjacentElement('afterbegin', box);
     }
@@ -397,7 +397,7 @@
             '<li><b>Member perks</b><span>Discounts with partners like MindTravel and Tantra Speed Date</span></li>' +
             '<li><b>Recordings</b><span>' + (LIBRARY ? 'The growing Love Mastermind library, from day one' : 'Every Love Mastermind from the time you join') + '</span></li>' +
           '</ul>') +
-          '<p class="m2-offer-price">Your first 14 days are free. After that it&rsquo;s $99/month. Cancel anytime.</p>' +
+          '<p class="m2-offer-price">Your first 14 days are free. After that it&rsquo;s $99/month, our founding member rate. Cancel anytime.</p>' +
           '<a data-cta="m2-offer" href="' + CHECKOUT + '" class="btn-rose">Start my 14 free days</a>' +
           (isHome && annualHref ? '<a data-cta="m2-offer-annual" href="' + annualHref + '" class="m2-offer-more">Or go annual: $990/year, two months free &rarr;</a>'
             : (plansPanel ? '<a href="#m2-plans" class="m2-offer-more">See both plans, including annual &darr;</a>' : '')) +

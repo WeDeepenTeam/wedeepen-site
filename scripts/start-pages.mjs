@@ -24,7 +24,7 @@ export const PAGES = [
     h1: '&ldquo;I&rsquo;m dating again and it&rsquo;s so <em>different</em> now.&rdquo;',
     sub: 'Apps. Texts you can&rsquo;t read. A pace nobody explained. It&rsquo;s not that you&rsquo;re doing something wrong. Nobody teaches this part.',
     turnH2: 'Dating is a skill. <em>So is love.</em>',
-    turnP: 'WeDeepen is where you practice it, out loud, with expert faculty and people who are in it too. Come partnered, dating, or solo.',
+    turnP: 'WeDeepen is where you practice it, out loud, with expert faculty and people who are in it too. Come solo, dating, or partnered.',
     practice: [
       'Know what you&rsquo;re looking for, and say it early.',
       'Tell real interest from mixed signals.',
@@ -96,7 +96,7 @@ export const PAGES = [
     h1: '&ldquo;I got <em>lied to</em>, so I armored up.&rdquo;',
     sub: 'Armor protects you. It also keeps love out. Taking it off happens a little at a time, and it goes better with people who get it.',
     turnH2: 'Trust is a skill. <em>So is love.</em>',
-    turnP: 'Most of us start out open. Then we get hurt and armor up. There&rsquo;s a third stage, and it can be learned: skilled love. WeDeepen is where you practice it, with expert faculty and people who&rsquo;ve been there. Come partnered, dating, or solo.',
+    turnP: 'Most of us start out open. Then we get hurt and armor up. There&rsquo;s a third stage, and it can be learned: skilled love. WeDeepen is where you practice it, with expert faculty and people who&rsquo;ve been there. Come solo, dating, or partnered.',
     practice: [
       'Notice when the armor goes up, and what it&rsquo;s protecting.',
       'Take it off a little at a time, at your own pace.',
@@ -110,7 +110,7 @@ export const PAGES = [
     slug: 'chosen',
     group: 'Start Chosen',
     title: 'Not chosen doesn&rsquo;t mean not lovable | WeDeepen',
-    description: 'Practice choosing yourself, live with expert faculty and people doing the same work. Come partnered, dating, or solo. 14 days free, then $99/month.',
+    description: 'Practice choosing yourself, live with expert faculty and people doing the same work. Come solo, dating, or partnered. 14 days free, then $99/month.',
     h1: '&ldquo;I keep <em>not being chosen.</em>&rdquo;',
     sub: 'Not chosen doesn&rsquo;t mean not lovable. Sometimes the other person just isn&rsquo;t available. The ache is real, and you don&rsquo;t have to sit with it alone.',
     turnH2: 'Choosing yourself is a skill. <em>You can practice it.</em>',
@@ -150,7 +150,7 @@ export const PAGES = [
     h1: '&ldquo;The relationship ended. <em>Who am I now?</em>&rdquo;',
     sub: 'After a long relationship, the Saturdays can feel very quiet. That space is where you meet yourself again, and that person is worth getting to know.',
     turnH2: 'Rising again is a practice. <em>Nobody does it alone here.</em>',
-    turnP: 'Heartbreak can break you down, or it can refine you. Inside WeDeepen, you find out who you are on your own, with expert faculty and people asking the same questions. Come partnered, dating, or solo.',
+    turnP: 'Heartbreak can break you down, or it can refine you. Inside WeDeepen, you find out who you are on your own, with expert faculty and people asking the same questions. Come solo, dating, or partnered.',
     practice: [
       'Learn from what happened, without blaming yourself.',
       'Get to know who you are on your own.',

@@ -91,10 +91,23 @@
     var go = $('.m2-quiz-go', quiz);
     var result = $('.m2-quiz-result', quiz);
     var hint = $('.m2-quiz-hint', quiz);
-    quiz.addEventListener('change', function () {
+    var nudged = false;
+    quiz.addEventListener('change', function (e) {
+      // Mark the ticked option with a class too, not only :checked in CSS, so Clarity sees the
+      // change and stops logging these taps as dead/rage clicks (Nov 30, 2026).
+      var opt = e.target && e.target.closest ? e.target.closest('.m2-quiz-opt') : null;
+      if (opt) opt.classList.toggle('is-on', !!e.target.checked);
       var any = !!quiz.querySelector('input:checked');
       if (OPEN_GO) { go.classList.toggle('is-idle', !any); if (any && hint) hint.hidden = true; }
       else go.disabled = !any;
+      // Once something is ticked, Continue turns solid. On the first tick, if Continue is below
+      // the screen, bring it up: Clarity showed people ticking boxes and never seeing it.
+      go.classList.toggle('is-ready', any);
+      if (any && !nudged) {
+        nudged = true;
+        var r = go.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 70) go.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     });
     quiz.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -213,6 +226,29 @@
     }, { passive: true });
   }
 
+  // Hero text that opens the "See what's inside" story on the checkout, like the headline
+  // (inline script in index.html, Nov 27, 2026). Keeps the visitor's ad tags on the link.
+  function wireStoryTap(node, joinLink, position) {
+    if (!node) return;
+    node.style.cursor = 'pointer';
+    node.setAttribute('role', 'link');
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-label', 'See what’s inside WeDeepen');
+    var go = function () {
+      var u = new URL(joinLink ? joinLink.getAttribute('href') : '/checkout/?price_id=368281', location.href);
+      u.searchParams.set('story', '1');
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
+        if (q.get(k) && !u.searchParams.get(k)) u.searchParams.set(k, q.get(k));
+      });
+      track('hero_story_tap', { cta_position: position });
+      try { if (typeof window.clarity === 'function') window.clarity('event', 'hero_story_tap'); } catch (e) {}
+      location.href = u.toString();
+    };
+    node.addEventListener('click', go);
+    node.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  }
+
   // 8. Homepage hero on phones (Christina, Nov 5, 2026).
   function heroV2() {
     var hero = $('#hero');
@@ -240,9 +276,14 @@
       glanceInner.insertAdjacentElement('afterbegin', box);
     }
 
-    h1.insertAdjacentElement('afterend', el(
+    var synopsis = el(
       '<p class="m2-synopsis">Live weekly sessions with expert faculty on dating, desire, tantra, communication and jumping timelines. Ask the experts anytime in the private community, plus a new dare every Sunday.</p>'
-    ));
+    );
+    h1.insertAdjacentElement('afterend', synopsis);
+    // The synopsis is added after the inline hero-text script in index.html has wired the headline,
+    // so it never got the headline's tap action: Clarity showed it as the top dead tap on
+    // /membership/practice/ (11 in 7 days, Nov 30, 2026). Same action as the headline: open the story.
+    wireStoryTap(synopsis, cta, 'hero-synopsis');
 
     row.insertAdjacentElement('afterend', el(
       '<p class="m2-reassure">Way less than one private coaching session. Cancel anytime, on your own.</p>'

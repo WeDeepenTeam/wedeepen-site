@@ -153,6 +153,9 @@ html.m2 .m2-quiz-opt input:focus-visible + .box { outline: 2px solid #C9A277; ou
 html.m2 .m2-quiz-go { margin-top: 14px; width: 100%; padding: 13px 18px; border-radius: 9999px; border: 1px solid #C9A277; background: transparent; color: #C9A277; font-weight: 600; font-size: 15px; }
 html.m2 .m2-quiz-go:disabled { opacity: .4; }
 html.m2 .m2-quiz-go.is-idle { opacity: .4; }
+/* Ticked (class set by mobile-v2.js; also covers browsers without :has) and the solid Continue once something is ticked (Nov 30, 2026) */
+html.m2 .m2-quiz-opt.is-on { border-color: rgba(160,27,74,.8); background: rgba(160,27,74,.16); }
+html.m2 .m2-quiz-go.is-ready { background: #A01B4A; border-color: #A01B4A; color: #fff; opacity: 1; }
 html.m2 .m2-quiz-hint { margin: 10px 0 0; text-align: center; color: #C9A277; font-size: 14px; }
 html.m2 .m2-quiz-opts.m2-nudge { animation: m2-nudge .45s ease; }
 @keyframes m2-nudge { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }

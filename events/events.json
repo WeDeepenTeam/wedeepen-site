@@ -1,30 +1,8 @@
 {
-  "last_updated": "2026-12-01T03:09:32.727Z",
+  "last_updated": "2026-12-02T03:32:17.419Z",
   "source": "circle.wedeepen.com",
-  "event_count": 77,
+  "event_count": 76,
   "events": [
-    {
-      "id": "integration-session-practice-what-you-learned-e6faa6",
-      "title": "Integration & Bonding Session",
-      "date": "2026-12-01",
-      "end_date": null,
-      "time": "6:00 PM",
-      "starts_at_iso": "2026-12-02T00:00:00.000Z",
-      "ends_at_iso": "2026-12-02T01:00:00.000Z",
-      "location_type": "online",
-      "location_label": "Online",
-      "tag": "",
-      "topics": [
-        "Integration Session",
-        "Love Club",
-        "WeDeepen Members"
-      ],
-      "recurring": true,
-      "series": "integration-session-practice-what-you-learned",
-      "description": "Learning about love is one thing. Living it in your actual relationships is where it gets interesting. Integration Sessions are where WeDeepen members take what they learned at the last Love Mastermin",
-      "image_url": "https://assets-v2.circle.so/xg1chihtk4u3tzjer26gau1rzmjc",
-      "url": "https://circle.wedeepen.com/c/member-s-calendar/integration-session-practice-what-you-learned-e6faa6"
-    },
     {
       "id": "new-member-orientation-4babe5-41ecf0-3d5919",
       "title": "New Member Orientation",

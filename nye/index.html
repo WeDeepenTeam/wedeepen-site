@@ -568,9 +568,8 @@
         <p class="font-heading italic text-2xl md:text-3xl mt-4 mb-12" style="color:#9FB4FF;">Which one is&nbsp;yours?</p>
         <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-3">The modalities</p>
         <h3 class="font-heading text-3xl md:text-4xl text-white font-normal mb-3">Woven from many <span class="italic" style="color:#9FB4FF;">traditions.</span></h3>
-        <p class="text-white/50 text-sm mb-8">Tap any one to learn more.</p>
+        <p class="nye-mod-hint text-white/50 text-sm mb-8">Tap any one to learn more.</p>
         <ul class="flex flex-wrap justify-center gap-3" aria-label="Modalities woven into the celebration">
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="The practice of embracing all of life as a doorway to the divine.">Tantra</button></li>
           <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Vadim Zeland&rsquo;s philosophy that every possible life already exists, and you get to choose the track you live on.">Reality Transurfing</button></li>
           <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="A guided deep trance that helps you feel your future self in your body.">Transpersonal Hypnotherapy</button></li>
           <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Dr. Betty Martin&rsquo;s framework for knowing what you want, what you&rsquo;re willing to give, and how to ask.">Wheel of Consent</button></li>
@@ -608,15 +607,29 @@
             if (!box) return;
             var nameEl = box.querySelector('.nye-mod-desc-name');
             var textEl = box.querySelector('.nye-mod-desc-text');
+            var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            var hint = document.querySelector('.nye-mod-hint');
+            if (canHover && hint) hint.textContent = 'Hover over any one to learn more.';
+            function show(b) {
+              btns.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
+              b.setAttribute('aria-expanded', 'true');
+              nameEl.textContent = b.textContent;
+              textEl.textContent = b.getAttribute('data-desc');
+              box.hidden = false;
+            }
             btns.forEach(function (b) {
+              if (canHover) {
+                b.addEventListener('mouseenter', function () { show(b); });
+                b.addEventListener('focus', function () { show(b); });
+              }
               b.addEventListener('click', function () {
-                var open = b.getAttribute('aria-expanded') === 'true';
-                btns.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
-                if (open) { box.hidden = true; return; }
-                b.setAttribute('aria-expanded', 'true');
-                nameEl.textContent = b.textContent;
-                textEl.textContent = b.getAttribute('data-desc');
-                box.hidden = false;
+                if (canHover) { show(b); return; }
+                if (b.getAttribute('aria-expanded') === 'true') {
+                  b.setAttribute('aria-expanded', 'false');
+                  box.hidden = true;
+                  return;
+                }
+                show(b);
               });
             });
           })();

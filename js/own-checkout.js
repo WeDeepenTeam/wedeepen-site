@@ -299,6 +299,21 @@
         quoteCard.addEventListener('click', openQuotes);
         quoteCard.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuotes(); } });
       }
+      // Taps on the story's headline and intro did nothing (about 27 dead taps in Clarity, Dec 1-3, 2026):
+      // they now glide down to the next part of the story.
+      var hero = sell.querySelector('.co-sell-hero');
+      var afterHero = hero && hero.nextElementSibling;
+      if (hero && afterHero) {
+        hero.classList.add('co-sell-hero-tap');
+        hero.addEventListener('click', function (e) {
+          if (e.target.closest('a,button,video')) return;
+          track('checkout_story_hero_tap', null, { plan: plan });
+          try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_story_hero_tap'); } catch (er) {}
+          var bar = sell.querySelector('.co-sell-bar');
+          var top = afterHero.getBoundingClientRect().top - sell.getBoundingClientRect().top + sell.scrollTop - (bar ? bar.offsetHeight : 0) - 8;
+          try { sell.scrollTo({ top: top, behavior: 'smooth' }); } catch (er) { sell.scrollTop = top; }
+        });
+      }
       $('co-sell-start').addEventListener('click', function () {
         try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_story_start'); } catch (e) {}
         track('checkout_story_start', null, { plan: plan, story_video: storyVideo });
@@ -346,6 +361,22 @@
       } catch (e) {}
     }
     function clearDraft() { draftDone = true; try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+    // Arrived from the Facebook/Instagram "Open in Safari/Chrome" button: fill in what they typed there
+    // (the inline script at the top of checkout/index.html took it out of the address first). Dec 3, 2026.
+    try {
+      var hand = sessionStorage.getItem('wd_iab_handoff');
+      if (hand) {
+        sessionStorage.removeItem('wd_iab_handoff');
+        var hd = JSON.parse(decodeURIComponent(escape(atob(hand.replace(/-/g, '+').replace(/_/g, '/')))));
+        if (hd && typeof hd === 'object') {
+          var cur = {}; try { cur = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null') || {}; } catch (e) {}
+          var merged = { t: Date.now(), plan: plan };
+          DRAFT_FIELDS.forEach(function (n) { merged[n] = (typeof hd[n] === 'string' && hd[n]) ? hd[n].slice(0, 200) : (cur[n] || ''); });
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(merged));
+          track('checkout_iab_handoff', null, { plan: plan, fields: DRAFT_FIELDS.filter(function (n) { return hd[n]; }).join(',') });
+        }
+      }
+    } catch (e) {}
     try {
       var saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
       if (saved && Date.now() - saved.t < 86400000) {
@@ -360,7 +391,7 @@
           setPlan(saved.plan);
         }
         // came back after already getting past the email step: open it straight away
-        if ((saved.name || saved.phone) && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('co-email').value.trim())) openStep2(false);
+        if ((saved.name || saved.phone || qs.get('from_iab') === '1') && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('co-email').value.trim())) openStep2(false);
       } else if (saved) localStorage.removeItem(DRAFT_KEY);
     } catch (e) {}
     DRAFT_FIELDS.forEach(function (n) { $('co-' + n).addEventListener('input', saveDraft); });
@@ -472,7 +503,7 @@
           return api('/start', { email: email, name: name, phone: phone, plan: plan, promo: promo || undefined, utm: src.utm, source: src.source, fbp: cookie('_fbp'), fbc: cookie('_fbc') });
         }).then(function (r) {
           if (r.ok) { followUp(email, name); return r.data; }
-          if (r.status === 409) throw { shown: 'It looks like you\'re already a member. <a href="https://circle.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
+          if (r.status === 409) throw { stage: 'start_409', shown: 'It looks like you\'re already a member. <a href="https://circle.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
           if (r.status === 400 && r.data.field) throw { field: r.data.field, shown: r.data.message || 'Please check this.' };
           if (r.status === 429) throw { shown: 'That\'s a lot of tries in a short time. Please wait a little and try again.' };
           throw { fallback: true };
@@ -502,6 +533,22 @@
       express.mount('#co-express-el');
     }
 
+    // Why a Start tap didn't start a trial. Clarity hides the card form, so without this a visitor can tap Start
+    // six times and we never learn what stopped them (Clarity, Dec 3, 2026). Codes only: never what they typed.
+    var submitTries = 0;
+    function reportSubmitError(stage, code, decline) {
+      submitTries++;
+      var p = { plan: plan, stage: stage, error_code: String(code || 'none').slice(0, 60), attempt: submitTries };
+      if (decline) p.decline_code = String(decline).slice(0, 60);
+      track('checkout_card_error', null, p);
+      try {
+        if (typeof window.clarity === 'function') {
+          window.clarity('set', 'checkout_error', stage + ':' + p.error_code);
+          window.clarity('event', 'checkout_card_error');
+        }
+      } catch (e) {}
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       // Enter in the email field while step 2 is closed means Continue
@@ -514,9 +561,9 @@
       var name = $('co-name').value.trim();
       var phone = $('co-phone').value.trim();
       var promo = $('co-promo').value.trim();
-      if (!checkEmail()) return;
-      if (name.length < 2) return fieldErr('name', 'Enter your first and last name.');
-      if (phone.replace(/\D/g, '').length < 10) return fieldErr('phone', 'Enter a mobile number with its area code.');
+      if (!checkEmail()) return reportSubmitError('form', 'email');
+      if (name.length < 2) { reportSubmitError('form', 'name'); return fieldErr('name', 'Enter your first and last name.'); }
+      if (phone.replace(/\D/g, '').length < 10) { reportSubmitError('form', 'phone'); return fieldErr('phone', 'Enter a mobile number with its area code.'); }
 
       setBusy(true);
       var seenStory = ''; try { seenStory = sessionStorage.getItem('wd_story_seen') || ''; } catch (e) {}
@@ -527,14 +574,14 @@
       var src = window.wdSource ? window.wdSource(utm) : { utm: utm };
 
       elements.submit().then(function (r) {
-        if (r.error) throw { shown: r.error.message };
+        if (r.error) throw { shown: r.error.message, stage: 'card_check', code: r.error.code || r.error.type };
         return api('/start', { email: email, name: name, phone: phone, plan: plan, promo: promo || undefined, utm: src.utm, source: src.source, fbp: cookie('_fbp'), fbc: cookie('_fbc') });
       }).then(function (r) {
         if (r.ok) { followUp(email, name); return r.data; }
-        if (r.status === 409) throw { shown: 'It looks like you\'re already a member. <a href="https://circle.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
-        if (r.status === 400 && r.data.field) { fieldErr(r.data.field, r.data.message || 'Please check this.'); throw { shown: '' }; }
-        if (r.status === 429) throw { shown: 'That\'s a lot of tries in a short time. Please wait a little and try again.' };
-        throw { fallback: true };
+        if (r.status === 409) throw { stage: 'start_409', shown: 'It looks like you\'re already a member. <a href="https://circle.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
+        if (r.status === 400 && r.data.field) { fieldErr(r.data.field, r.data.message || 'Please check this.'); throw { shown: '', stage: 'start_400', code: r.data.field }; }
+        if (r.status === 429) throw { stage: 'start_429', shown: 'That\'s a lot of tries in a short time. Please wait a little and try again.' };
+        throw { fallback: true, stage: 'start_' + r.status };
       }).then(function (data) {
         return stripe.confirmSetup({
           elements: elements,
@@ -546,12 +593,13 @@
           }
         });
       }).then(function (r) {
-        if (r.error) throw { shown: r.error.message || 'Your card was not accepted. Please try another card.' };
+        if (r.error) throw { shown: r.error.message || 'Your card was not accepted. Please try another card.', stage: 'card_confirm', code: r.error.code || r.error.type, decline: r.error.decline_code };
         clearDraft();
         rememberEmail(email);
         location.href = '/checkout/welcome/?plan=' + plan + '&setup_intent=' + encodeURIComponent(r.setupIntent.id) + '&redirect_status=' + r.setupIntent.status;
       }).catch(function (err) {
         setBusy(false);
+        reportSubmitError(err && err.stage ? err.stage : 'unknown', err && err.code, err && err.decline);
         if (err && err.fallback) return fallback();
         if (err && typeof err.shown === 'string') return alertMsg(err.shown);
         alertMsg('Something went wrong on our side and you have not been charged. Please try again, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.');
@@ -655,7 +703,19 @@
       try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_open_browser'); } catch (er) {}
       // from_iab=1 marks the copy that opens in the phone's browser, so GA4 can count how many taps
       // actually arrive there (Clarity can't follow a visitor across browsers; Nov 30, 2026).
-      var u = new URL(location.href); u.searchParams.set('from_iab', '1');
+      var u = new URL(location.href); u.searchParams.set('from_iab', '1'); u.hash = '';
+      // Bring along what they already typed, so they don't start over in Safari/Chrome (Clarity, Dec 3, 2026:
+      // visitors arriving there left within seconds). It rides in the wdf= part of the address, which the
+      // page removes before any analytics load. iPhone: after # (never sent to any server). Android's
+      // Chrome hand-off can't carry a #, so there it goes in the query. Never the card.
+      var hand = '';
+      try {
+        var hd = {}, any = false;
+        ['email', 'name', 'phone'].forEach(function (n) { var el = $('co-' + n); var v = el ? el.value.trim() : ''; if (v) { hd[n] = v; any = true; } });
+        if (any) hand = btoa(unescape(encodeURIComponent(JSON.stringify(hd)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (er) { hand = ''; }
+      if (hand && IS_ANDROID) u.searchParams.set('wdf', hand);
+      if (hand && IS_IOS) u.hash = 'wdf=' + hand;
       var href = u.toString();
       var target = IS_IOS ? 'x-safari-' + href
         : 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(href) + ';end';

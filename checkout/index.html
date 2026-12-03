@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- "Open in Safari/Chrome" from Facebook/Instagram hands over what the visitor already typed (email, name, phone)
+       in a wdf= part of the address. This takes it out of the address before Google Analytics and Clarity load,
+       so it is never recorded; own-checkout.js fills the form from it. Dec 3, 2026. -->
+  <script>
+    (function () {
+      try {
+        var m = location.hash.match(/^#wdf=([^&]+)/) || location.search.match(/[?&]wdf=([^&]+)/);
+        if (!m) return;
+        sessionStorage.setItem('wd_iab_handoff', m[1]);
+        var q = location.search.replace(/([?&])wdf=[^&]*&?/, '$1').replace(/[?&]$/, '');
+        history.replaceState(history.state, '', location.pathname + q);
+      } catch (e) {}
+    })();
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LZ0EY5X593"></script>
   <script>
@@ -41,9 +55,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/own-checkout.css?v=6">
+  <link rel="stylesheet" href="/css/own-checkout.css?v=7">
   <script src="https://js.stripe.com/v3/" defer></script>
-  <script src="/js/own-checkout.js?v=18" defer></script>
+  <script src="/js/own-checkout.js?v=19" defer></script>
 </head>
 <body>
   <main class="co-wrap">

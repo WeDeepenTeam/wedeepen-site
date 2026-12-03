@@ -139,3 +139,9 @@ body.co-sell-on { overflow: hidden; }
 .co-iab p { margin: 0; font-size: 14px; line-height: 1.45; color: #EBDFE3; }
 .co-iab-btn { align-self: flex-start; padding: 10px 16px; border-radius: 999px; background: #C9A277; color: #1A1A1A; font-weight: 600; font-size: 15px; text-decoration: none; }
 .co-iab-help[hidden] { display: none; }
+
+/* The story's headline and intro scroll on to the next part when tapped (own-checkout.js); the small arrow says so. */
+.co-sell-hero-tap { cursor: pointer; }
+.co-sell-hero-tap::after { content: ''; align-self: center; width: 12px; height: 12px; margin-top: 6px; border-right: 2px solid #C9A277; border-bottom: 2px solid #C9A277; transform: rotate(45deg); opacity: .8; animation: co-sell-nudge 1.8s ease-in-out 3; }
+@keyframes co-sell-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
+@media (prefers-reduced-motion: reduce) { .co-sell-hero-tap::after { animation: none; } }

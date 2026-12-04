@@ -160,7 +160,22 @@
 
     // Email first (Nov 24, 2026): plan + email, then Continue opens name, phone and card.
     var step2 = $('co-step2'), next = $('co-next');
+    // Stripe Link (Dec 4, 2026, Rene: "turn on link"): Link is on in Stripe and its saved cards ride on "card", but
+    // Link only recognizes someone by email, and the card box doesn't ask for one (we collect it above). Handing it
+    // the typed email lets returning Link users fill their card with a text code, which also works inside
+    // Facebook/Instagram where saved cards and Apple Pay don't. Needs "link" in the payment types (here and on the server).
+    var linkEmail = '';
+    function shareEmailWithLink() {
+      var email = $('co-email').value.trim();
+      if (!paymentEl || email === linkEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
+      linkEmail = email;
+      try { paymentEl.update({ defaultValues: { billingDetails: { email: email } } }); } catch (e) {}
+    }
+    $('co-email').addEventListener('change', shareEmailWithLink);
+    $('co-email').addEventListener('blur', shareEmailWithLink);
+
     function openStep2(focus) {
+      shareEmailWithLink();
       if (!step2.hidden) return;
       step2.hidden = false;
       next.hidden = true;
@@ -409,9 +424,8 @@
       elements = stripe.elements({
         mode: 'setup',
         currency: 'usd',
-        // Card only, as on Circle's checkout: Apple Pay, Google Pay and Link's saved cards ride on card, and Link's
-        // "Bank" tab stays away. Must match the server's list.
-        paymentMethodTypes: ['card'],
+        // Card and Link (Dec 4, 2026, Rene: "turn on link"). Must match the server's list (connector src/checkout.ts).
+        paymentMethodTypes: ['card', 'link'],
         fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap' }],
         appearance: {
           theme: 'night',
@@ -429,6 +443,7 @@
       });
       payment.on('loaderror', fallback);
       payment.mount('#co-payment');
+      payment.on('ready', shareEmailWithLink);
       mountExpress();
     }).catch(fallback);
 

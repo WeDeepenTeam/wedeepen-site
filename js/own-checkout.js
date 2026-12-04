@@ -77,7 +77,7 @@
     var form = $('co-form');
     var plan = (qs.get('plan') === 'yearly' || qs.get('price_id') === '368282') ? 'yearly' : 'monthly';
     var busy = false;
-    var stripe, elements;
+    var stripe, elements, paymentEl;
 
     // Checkout funnel (Nov 25, 2026), each step named for what the person did:
     //   1. join_click        tapped a Join button (page handlers; Meta InitiateCheckout also fires there, see checkout-tracking.js)
@@ -423,7 +423,7 @@
           rules: { '.Input': { border: '1px solid #6B4A55', boxShadow: 'none' }, '.Tab': { border: '1px solid #6B4A55' } }
         }
       });
-      var payment = elements.create('payment', {
+      var payment = paymentEl = elements.create('payment', {
         layout: { type: 'tabs' },
         fields: { billingDetails: { name: 'never', email: 'never', phone: 'never' } }
       });
@@ -535,6 +535,36 @@
 
     // Why a Start tap didn't start a trial. Clarity hides the card form, so without this a visitor can tap Start
     // six times and we never learn what stopped them (Clarity, Dec 3, 2026). Codes only: never what they typed.
+    // A card problem (Dec 4, 2026): say what's wrong next to the button, then put them back in the card box. Inside
+    // Facebook / Instagram, also point at the "Finish in Safari/Chrome" offer right under the card box, where typing
+    // a card is hardest and Apple Pay / saved cards aren't available.
+    function cardTrouble(msg) {
+      alertMsg(msg || 'Please check your card details.');
+      setTimeout(function () {
+        var pay = $('co-payment');
+        if (pay) pay.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        try { if (paymentEl) paymentEl.focus(); } catch (e) {}
+        var offer = $('co-iab-pay');
+        if (offer && !offer.hidden) { offer.classList.remove('is-nudge'); void offer.offsetWidth; offer.classList.add('is-nudge'); }
+      }, 600);
+    }
+
+    // Taps on the heading and price line did nothing (Clarity, Dec 3, 2026): take them to the first empty field.
+    var head = document.querySelector('.co-head');
+    if (head) {
+      head.classList.add('co-head-tap');
+      head.addEventListener('click', function () {
+        track('checkout_head_tap', null, { plan: plan });
+        var order = $('co-step2') && !$('co-step2').hidden ? ['email', 'name', 'phone'] : ['email'];
+        for (var i = 0; i < order.length; i++) {
+          var el = $('co-' + order[i]);
+          if (el && !el.value.trim()) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus(); return; }
+        }
+        var pay = $('co-payment');
+        if (pay) pay.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
+    }
+
     var submitTries = 0;
     function reportSubmitError(stage, code, decline) {
       submitTries++;
@@ -601,6 +631,7 @@
         setBusy(false);
         reportSubmitError(err && err.stage ? err.stage : 'unknown', err && err.code, err && err.decline);
         if (err && err.fallback) return fallback();
+        if (err && (err.stage === 'card_check' || err.stage === 'card_confirm')) return cardTrouble(err.shown);
         if (err && typeof err.shown === 'string') return alertMsg(err.shown);
         alertMsg('Something went wrong on our side and you have not been charged. Please try again, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.');
       });
@@ -697,10 +728,25 @@
     btn.textContent = IS_IOS ? 'Open in Safari' : 'Open in Chrome';
     $('co-iab-wallet').textContent = IS_IOS ? 'Apple Pay' : 'Google Pay';
     box.hidden = false;
-    btn.addEventListener('click', function (e) {
+    // The same offer again under the card box (Dec 4, 2026), with its own button and help line.
+    var pay = $('co-iab-pay');
+    var buttons = [btn], helps = [help];
+    if (pay) {
+      pay.querySelectorAll('[data-iab-app]').forEach(function (el) { el.textContent = IN_APP === 'instagram' ? 'Instagram' : 'Facebook'; });
+      pay.querySelectorAll('[data-iab-browser]').forEach(function (el) { el.textContent = IS_IOS ? 'Safari' : 'Chrome'; });
+      pay.querySelectorAll('[data-iab-wallet]').forEach(function (el) { el.textContent = IS_IOS ? 'Apple Pay' : 'Google Pay'; });
+      var payBtn = pay.querySelector('[data-iab-open]');
+      payBtn.textContent = IS_IOS ? 'Finish in Safari' : 'Finish in Chrome';
+      payBtn.setAttribute('data-where', 'card');
+      buttons.push(payBtn); helps.push(pay.querySelector('[data-iab-help]'));
+      pay.hidden = false;
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', openBrowser); });
+    function openBrowser(e) {
+      var where = (e.currentTarget && e.currentTarget.getAttribute('data-where')) || 'top';
       e.preventDefault();
-      track('checkout_open_browser', null, { app: IN_APP });
-      try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_open_browser'); } catch (er) {}
+      track('checkout_open_browser', null, { app: IN_APP, where: where });
+      try { if (typeof window.clarity === 'function') { window.clarity('event', 'checkout_open_browser'); window.clarity('set', 'open_browser_from', where); } } catch (er) {}
       // from_iab=1 marks the copy that opens in the phone's browser, so GA4 can count how many taps
       // actually arrive there (Clarity can't follow a visitor across browsers; Nov 30, 2026).
       var u = new URL(location.href); u.searchParams.set('from_iab', '1'); u.hash = '';
@@ -725,8 +771,9 @@
       location.href = target;
       // Older phones ignore the jump: then say how to do it by hand. On Android the help shows at once
       // (a Clarity recording showed three taps on Open in Chrome and no visible result, Nov 30, 2026).
-      if (IS_ANDROID && help) help.hidden = false;
-      setTimeout(function () { if (!left && !document.hidden && help) help.hidden = false; }, 1500);
-    });
+      var myHelp = helps[buttons.indexOf(e.currentTarget)] || help;
+      if (IS_ANDROID && myHelp) myHelp.hidden = false;
+      setTimeout(function () { if (!left && !document.hidden && myHelp) myHelp.hidden = false; }, 1500);
+    }
   })();
 })();

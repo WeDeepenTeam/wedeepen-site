@@ -145,3 +145,11 @@ body.co-sell-on { overflow: hidden; }
 .co-sell-hero-tap::after { content: ''; align-self: center; width: 12px; height: 12px; margin-top: 6px; border-right: 2px solid #C9A277; border-bottom: 2px solid #C9A277; transform: rotate(45deg); opacity: .8; animation: co-sell-nudge 1.8s ease-in-out 3; }
 @keyframes co-sell-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
 @media (prefers-reduced-motion: reduce) { .co-sell-hero-tap::after { animation: none; } }
+
+/* Finish-in-Safari/Chrome offer under the card box (Facebook / Instagram only), and a nudge after a card error. */
+.co-iab-pay { margin-top: 12px; }
+.co-iab-pay.is-nudge { animation: co-iab-nudge .9s ease-in-out 2; }
+@keyframes co-iab-nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,162,119,0); } 50% { box-shadow: 0 0 0 4px rgba(201,162,119,.55); } }
+@media (prefers-reduced-motion: reduce) { .co-iab-pay.is-nudge { animation: none; } }
+/* Heading and price line take you to the first empty field. */
+.co-head-tap { cursor: pointer; }

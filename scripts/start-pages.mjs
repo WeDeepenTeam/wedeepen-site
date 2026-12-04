@@ -348,7 +348,7 @@ function extended(p, base) {
   h = replaceOnce(h, /content_group: 'Membership B', page_variant: 'B'/, `content_group: '${p.group}', page_variant: 'start_${p.slug}'`, 'GA4 config');
   h = h.replace(/content_name: 'WeDeepen Membership B'/, `content_name: 'WeDeepen ${p.group}'`);
   h = replaceOnce(h, /<\/head>/, `  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=1">
+  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=2">
   <link rel="stylesheet" href="/css/member-videos.css?v=3">
   <script>try { (window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments)})('set', 'start_page', '${p.slug}'); } catch (e) {}</script>
 </head>`, '</head>');
@@ -406,7 +406,8 @@ const SECTIONS = (p) => {
       <h1>${p.h1}</h1>
       <p class="sp-sub">${p.sub}</p>
       <a class="sp-btn" data-cta="hero" href="${CHECKOUT}">Start my 14 free days &rarr;</a>
-      <p class="sp-reassure">Free for 14 days &middot; Camera off is fine &middot; Cancel anytime</p>
+      <!-- A link, not plain text: people tapped this line over and over expecting it to start (Clarity, Dec 3, 2026). -->
+      <a class="sp-reassure" data-cta="hero-reassure" href="${CHECKOUT}">Free for 14 days &middot; Camera off is fine &middot; Cancel anytime</a>
       <a class="sp-more" href="#why" data-more>See how it works &darr;</a>
     </section>
 

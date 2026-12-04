@@ -55,9 +55,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/own-checkout.css?v=7">
+  <link rel="stylesheet" href="/css/own-checkout.css?v=8">
   <script src="https://js.stripe.com/v3/" defer></script>
-  <script src="/js/own-checkout.js?v=19" defer></script>
+  <script src="/js/own-checkout.js?v=20" defer></script>
 </head>
 <body>
   <main class="co-wrap">
@@ -153,6 +153,14 @@
       <div class="co-pay-label">Payment</div>
       <p class="co-pay-note">$0 today. You'll get a reminder before <span data-charge-date>your 14 free days end</span>.</p>
       <div id="co-payment"></div>
+      <!-- Facebook / Instagram only (Dec 4, 2026): typing a card in there fails (GA4 checkout_card_error:
+           incomplete_number, 4 times in a row for one visitor), so offer the phone's browser right at the card box,
+           where people are looking. Shown and filled in by own-checkout.js. -->
+      <div class="co-iab co-iab-pay" id="co-iab-pay" hidden>
+        <p>Typing a card inside <span data-iab-app>Facebook</span> can be fiddly. Finish in <span data-iab-browser>Safari</span> with <span data-iab-wallet>Apple Pay</span> or your saved card instead. What you&rsquo;ve typed comes with you.</p>
+        <a href="#" class="co-iab-btn" data-iab-open>Finish in Safari</a>
+        <p class="co-iab-help" data-iab-help hidden>Tap the &middot;&middot;&middot; menu at the top of the screen, then &ldquo;Open in browser.&rdquo; Or simply continue here.</p>
+      </div>
 
       <button type="button" class="co-code-toggle" id="co-code-toggle">Have a code?</button>
       <div class="co-field" id="co-code-field" hidden>

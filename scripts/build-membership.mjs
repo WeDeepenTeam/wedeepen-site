@@ -22,10 +22,11 @@
  * is a small redirect to /membership/b/ that keeps the query string (UTMs,
  * fbclid, gclid) and hash, so old links and bookmarks still land.
  *
- * /membership/practice/ (Perel + lookalike Meta ads) is the same homepage copy since Nov 19, 2026
- * (buildMembershipPractice: own canonical, GA4 group, ViewContent name, practice_ utm on checkout links).
+ * /membership/practice/ (Perel + lookalike Meta ads) was the homepage copy Nov 19 - Dec 4, 2026; since Dec 4 it is
+ * built by scripts/start-pages.mjs (PRACTICE) like the start pages. buildMembershipPractice is kept but unused.
+ * (buildMembershipPractice had: own canonical, GA4 group, ViewContent name, practice_ utm on checkout links.)
  *
- * Edit index.html, never membership/index.html, membership/b/index.html or membership/practice/index.html. Then run
+ * Edit index.html, never membership/index.html or membership/b/index.html (membership/practice/: edit PRACTICE in scripts/start-pages.mjs). Then run
  * `node scripts/build-membership.mjs` and `npm run nav:sync` (it marks the
  * active menu item). The membership-mirror workflow does both on push.
  * Add --check to exit non-zero if membership/index.html is out of date.
@@ -212,7 +213,7 @@ export function buildMembershipRedirect() {
 
 const CHECK = process.argv.includes('--check');
 const next = buildMembership(fs.readFileSync(SRC, 'utf8'));
-const outputs = [[OUT, buildMembershipRedirect(), 'membership'], [OUT_B, buildMembershipB(next), 'membership/b'], [OUT_P, buildMembershipPractice(next), 'membership/practice']];
+const outputs = [[OUT, buildMembershipRedirect(), 'membership'], [OUT_B, buildMembershipB(next), 'membership/b']];
 // Audience landing pages (scripts/membership-segments.mjs), built from the same page.
 for (const seg of SEGMENTS) {
   outputs.push([path.join(ROOT, 'membership', seg.slug, 'index.html'), buildSegment(audienceCopy(next), seg), `membership/${seg.slug}`]);

@@ -348,7 +348,7 @@ function extended(p, base) {
   h = replaceOnce(h, /content_group: 'Membership B', page_variant: 'B'/, `content_group: '${p.group}', page_variant: 'start_${p.slug}'`, 'GA4 config');
   h = h.replace(/content_name: 'WeDeepen Membership B'/, `content_name: 'WeDeepen ${p.group}'`);
   h = replaceOnce(h, /<\/head>/, `  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=2">
+  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=3">
   <link rel="stylesheet" href="/css/member-videos.css?v=3">
   <script>try { (window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments)})('set', 'start_page', '${p.slug}'); } catch (e) {}</script>
 </head>`, '</head>');
@@ -392,6 +392,49 @@ ${SECTIONS(p)}
         var a = e.target.closest && e.target.closest('a[data-more]');
         if (a) { ga('start_see_more'); try { clarity('event', 'start_see_more'); } catch (x) {} }
       }, true);
+
+      // "See how it works" (Dec 4, 2026): glide to the section, or for the bottom bar to the next section
+      // below what's on screen, so each tap walks one step further down the page.
+      var secs = [].slice.call(document.querySelectorAll('.sp-top section'));
+      function nextSection() {
+        for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top > 90) return secs[i]; }
+        return document.getElementById('offer');
+      }
+      function glide(el) {
+        if (!el) return;
+        var y = el.getBoundingClientRect().top + window.pageYOffset - 70;
+        try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, y); }
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-see]');
+        if (!a) return;
+        e.preventDefault();
+        var pos = a.getAttribute('data-cta') || 'see';
+        ga('start_see_how', { cta_position: pos });
+        try { clarity('event', 'start_see_how'); } catch (x) {}
+        glide(pos === 'sticky-see' ? nextSection() : document.querySelector(a.getAttribute('href')));
+      });
+
+      // Bottom bar: "See how it works" until they reach the member stories, then "Start my 14 free days".
+      // Runs on DOMContentLoaded, after js/mobile-v2.js (deferred) has rebuilt the bar's inside on phones.
+      function setupBar() {
+      var bar = document.getElementById('mobile-join-bar'), proof = document.querySelector('.sp-top .sp-proof');
+      if (bar && proof) {
+        var joinHref = bar.getAttribute('href'), joinHtml = bar.innerHTML, joined = false;
+        var mainEl = bar.querySelector('.m2-bar-main');
+        bar.setAttribute('href', '#why'); bar.setAttribute('data-cta', 'sticky-see'); bar.setAttribute('data-see', '');
+        if (mainEl) mainEl.innerHTML = 'See how it works &darr;'; else bar.innerHTML = 'See how it works &darr;';
+        function toJoin() {
+          if (joined) return; joined = true;
+          bar.setAttribute('href', joinHref); bar.setAttribute('data-cta', 'mobile-sticky'); bar.removeAttribute('data-see');
+          bar.innerHTML = joinHtml;
+          ga('start_bar_join_shown');
+        }
+        function check() { if (proof.getBoundingClientRect().top < window.innerHeight * 0.6) toJoin(); }
+        window.addEventListener('scroll', check, { passive: true }); check();
+      }
+      }
+      if (document.readyState === 'complete') setupBar(); else document.addEventListener('DOMContentLoaded', setupBar);
     })();
   </script>
 </body>`, '</body>');
@@ -405,10 +448,13 @@ const SECTIONS = (p) => {
       <p class="sp-kicker">What people tell us when they arrive</p>
       <h1>${p.h1}</h1>
       <p class="sp-sub">${p.sub}</p>
-      <a class="sp-btn" data-cta="hero" href="${CHECKOUT}">Start my 14 free days &rarr;</a>
-      <!-- A link, not plain text: people tapped this line over and over expecting it to start (Clarity, Dec 3, 2026). -->
-      <a class="sp-reassure" data-cta="hero-reassure" href="${CHECKOUT}">Free for 14 days &middot; Camera off is fine &middot; Cancel anytime</a>
-      <a class="sp-more" href="#why" data-more>See how it works &darr;</a>
+      <!-- "See how it works" first (Rene, Dec 4, 2026). Ad visitors tapped Join within ~15 s without scrolling (3-4%),
+           then on the checkout tapped "See what's inside" again and again: the Join tap was really "tell me more".
+           The main button now walks them through this page; the Join buttons further down (and the small link
+           below) go to checkout. Taps here don't fire Meta InitiateCheckout (not a /checkout/ link). -->
+      <a class="sp-btn" data-cta="hero-see" href="#why" data-see data-more>See how it works &darr;</a>
+      <a class="sp-reassure" data-cta="hero-reassure" href="#offer" data-see>Free for 14 days &middot; Camera off is fine &middot; Cancel anytime</a>
+      <a class="sp-ready" data-cta="hero" href="${CHECKOUT}">Ready? Start your 14 free days &rarr;</a>
     </section>
 
     <!-- 1b. Why it keeps happening (teach before the ask) -->

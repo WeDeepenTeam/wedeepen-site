@@ -279,8 +279,13 @@ def render_episode_page(ep: dict, related: list) -> str:
     # Link previews (WhatsApp, iMessage, social): Mastering Love video episodes
     # share the episode's YouTube thumbnail (Christina and the guest on set),
     # read live from YouTube so a thumbnail changed in Studio shows up here too.
-    # Episodes without a video keep the podcast artwork.
+    # Episodes without a video share the podcast artwork, from the small copy
+    # scripts/podcast/make-share-images.py makes: Libsyn's 1-3 MB PNGs are
+    # over WhatsApp's ~300 KB limit, so it showed the site icon instead.
     share_image, share_w, share_h, share_type = image_abs, 1400, 1400, "image/png"
+    if (ROOT / "images/podcast/share" / f"{slug}.jpg").exists():
+        share_image = "https://wedeepen.com" + quote(f"/images/podcast/share/{slug}.jpg")
+        share_w, share_h, share_type = 1200, 1200, "image/jpeg"
     if youtube_id and ep["title"].startswith("ML "):
         share_image = f"https://i.ytimg.com/vi/{youtube_id}/maxresdefault.jpg"
         share_w, share_h, share_type = 1280, 720, "image/jpeg"

@@ -47,13 +47,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Pillow (share images)
+        run: pip install pillow
+
       - name: Sync episodes and links from the feed
         run: python3 scripts/podcast/sync-feed.py --build
 
       - name: Commit and push if anything changed
         id: commit
         run: |
-          git add podcast deepen-with-christina sitemap.xml llms-full.txt
+          git add podcast deepen-with-christina sitemap.xml llms-full.txt images/podcast/share
           git add -u   # pages build-nav touched
           if git diff --cached --quiet; then
             echo "Nothing new."

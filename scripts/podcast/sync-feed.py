@@ -35,6 +35,7 @@ The "Podcast sync" GitHub Action (.github/workflows/podcast-sync.yml) runs
 `--build` daily and commits the result to main.
 
 After running it, rebuild:
+    python3 scripts/podcast/make-share-images.py
     python3 podcast/data/generate_episode_pages.py && node scripts/build-nav.mjs
     node scripts/build-podcast-archive.mjs && node scripts/build-llms-full.mjs
 """
@@ -288,6 +289,7 @@ def spotify_episodes():
 
 
 BUILD = [
+    ["python3", "scripts/podcast/make-share-images.py"],
     ["python3", "podcast/data/generate_episode_pages.py"],
     ["node", "scripts/build-nav.mjs"],
     ["node", "scripts/build-podcast-archive.mjs"],

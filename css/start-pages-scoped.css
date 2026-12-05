@@ -56,6 +56,7 @@
 .sp-top .sp-label-c { text-align: center; margin: 4px 0 10px; }
 .sp-top .sp-hero .mv-row { margin-bottom: 14px; justify-content: center; }
 .sp-top .sp-hero .mv-tile { flex-basis: 31%; }
+.sp-top .sp-ready { display: block; margin: 6px 0 0; padding: 10px 0; text-align: center; font-size: 15px; color: #E8C9A0; text-decoration: underline; text-underline-offset: 3px; }
 .sp-top .sp-reassure { display: block; font-size: 13px; color: #D9B68C; margin: 12px 0 0; padding: 6px 0; text-align: center; text-decoration: none; }
 .sp-top .sp-why h2, .sp-top .sp-big h2 { margin-top: 0; }
 .sp-top .sp-big .sp-btn { margin-top: 22px; }

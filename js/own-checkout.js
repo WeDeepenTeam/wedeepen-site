@@ -188,7 +188,40 @@
       followUpEarly();
       openStep2(true);
       try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_email_continue'); } catch (e) {}
-      track('checkout_email_continue', null, { plan: plan });
+      track('checkout_email_continue', null, { plan: plan, via: continueVia });
+      continueVia = 'button';
+    });
+
+    // Keep Continue reachable once the keyboard is up (Dec 4, 2026, Rene: "assume that's the problem and fix it").
+    // Clarity Dec 3-4: 18 people typed an email, only 7 pressed Continue; one typed for 2.5 minutes on the email
+    // screen and never pressed it. On phones the keyboard covers the button, so:
+    //  1. the keyboard's Return/Go key works as Continue,
+    //  2. the button is scrolled into view above the keyboard while the email field is in use,
+    //  3. closing the keyboard with a valid email moves on by itself (tracked as via: 'blur').
+    var continueVia = 'button';
+    var emailIn = $('co-email');
+    emailIn.setAttribute('enterkeyhint', 'next');
+    emailIn.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.keyCode === 13) && step2.hidden) { e.preventDefault(); continueVia = 'enter'; next.click(); }
+    });
+    function keepNextVisible() {
+      if (document.activeElement !== emailIn || !step2.hidden || next.hidden) return;
+      var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, top = vv ? vv.offsetTop : 0;
+      var r = next.getBoundingClientRect(), gap = 12;
+      if (r.bottom > top + h - gap) window.scrollBy(0, r.bottom - (top + h) + gap);
+    }
+    emailIn.addEventListener('focus', function () { setTimeout(keepNextVisible, 350); });
+    emailIn.addEventListener('input', keepNextVisible);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { setTimeout(keepNextVisible, 50); });
+    emailIn.addEventListener('blur', function () {
+      // wait so a tap on Continue (or on the "did you mean" fix) runs first
+      setTimeout(function () {
+        if (!step2.hidden || document.activeElement === emailIn) return;
+        var email = emailIn.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || emailSuggestion(email)) return;
+        continueVia = 'blur';
+        next.click();
+      }, 300);
     });
 
     // Follow-up emails for everyone who types an email, not only people who get as far as the card: most leave

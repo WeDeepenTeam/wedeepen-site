@@ -123,8 +123,25 @@
       var input = $('co-' + name), err = $('co-' + name + '-err');
       if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
       if (err) err.textContent = msg || '';
-      if (msg && input) input.focus();
+      if (msg && input) {
+        try { input.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+        input.focus();
+      }
     }
+    // Taps on a field's hint or error line did nothing (Clarity, Dec 6, 2026): a visitor pressed Continue with no
+    // email, then tapped "Start with your email." about 10 times in 10 seconds (rage + dead clicks) and left.
+    // Any tap inside a field's box now puts the cursor in that field, so the keyboard opens.
+    Array.prototype.forEach.call(document.querySelectorAll('.co-field'), function (box) {
+      var input = box.querySelector('input');
+      if (!input) return;
+      box.classList.add('co-field-tap');
+      box.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t === input || (t.closest && t.closest('button, a, label'))) return; // those already work on their own
+        input.focus();
+        track('checkout_field_tap', null, { field: (input.id || '').replace('co-', '') });
+      });
+    });
     var confirmedEmail = '';
     function showSuggestion(better) {
       var hint = $('co-email-hint');

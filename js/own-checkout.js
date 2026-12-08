@@ -200,6 +200,16 @@
     }
     next.addEventListener('click', function () {
       fieldErr('email', '');
+      // Continue never blocks on an empty email (Dec 8, 2026, Rene: "fix it"). Clarity Dec 5-8: Continue was the most
+      // tapped thing on checkout (38 taps) while the email box got 5; people pressed it expecting the next screen,
+      // got "Start with your email." and left. Now it opens name, phone and card; Start still needs the email.
+      if (!$('co-email').value.trim()) {
+        openStep2(false);
+        try { $('co-name').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+        try { if (typeof window.clarity === 'function') window.clarity('event', 'checkout_continue_no_email'); } catch (e) {}
+        track('checkout_continue_no_email', null, { plan: plan });
+        return;
+      }
       if (!checkEmail()) return;
       startCheckout('email'); // already counted when they typed; this catches an email the browser restored
       followUpEarly();

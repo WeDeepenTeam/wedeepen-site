@@ -388,6 +388,9 @@ function extended(p, base) {
   <link rel="stylesheet" href="/css/start-pages-scoped.css?v=3">
   <link rel="stylesheet" href="/css/member-videos.css?v=3">
   <script>try { (window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments)})('set', 'start_page', '${p.slug}'); } catch (e) {}</script>
+  <!-- Ad landing page: no site menu (Dec 8, 2026, Rene). Clarity Dec 5-8: the menu button was tapped 67 times on
+       these pages and ad visitors wandered to Events, NYE, Podcast... The logo and the page's own buttons stay. -->
+  <style>#mobile-toggle, #mobile-nav, #wd-header nav, #wd-header a[href*="circle.wedeepen.com"] { display: none !important; }</style>
 </head>`, '</head>');
   // Replace the homepage hero with the short, pain-matched sections.
   const top = `<div class="sp-top"><div class="sp-inner">

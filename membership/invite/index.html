@@ -370,7 +370,7 @@
       <div class="flex flex-1 items-center justify-end lg:justify-start lg:pl-10 gap-4">
 
         <!-- nav:cta -->
-        <a href="https://circle.wedeepen.com/c/member-s-calendar" class="text-white/80 hover:text-white transition text-sm font-medium whitespace-nowrap hidden sm:inline-block">Log In</a>
+        <a href="https://network.wedeepen.com/c/member-s-calendar" class="text-white/80 hover:text-white transition text-sm font-medium whitespace-nowrap hidden sm:inline-block">Log In</a>
         <a href="/checkout/?price_id=368281" class="btn-rose text-sm !py-2.5 !px-6 whitespace-nowrap hidden sm:inline-block">Join</a>
         <!-- /nav:cta -->
 
@@ -405,7 +405,7 @@
 
           <!-- nav:cta -->
           <a href="/checkout/?price_id=368281" class="btn-rose text-center mt-4">Join</a>
-          <a href="https://circle.wedeepen.com/c/member-s-calendar" class="text-white/70 hover:text-white transition text-center">Log In</a>
+          <a href="https://network.wedeepen.com/c/member-s-calendar" class="text-white/70 hover:text-white transition text-center">Log In</a>
           <!-- /nav:cta -->
     </nav>
   </div>
@@ -1318,7 +1318,7 @@
         var med = q.get('utm_medium') || 'email';
         var cmp = q.get('utm_campaign') || 'member_invite_oct26';
         var cnt = 'membership-invite' + (q.get('utm_content') ? '_' + q.get('utm_content') : '');
-        document.querySelectorAll('a[href*="circle.wedeepen.com/checkout/"], a[href*="wedeepen.com/checkout/"], a[href^="/checkout/"]').forEach(function (a) {
+        document.querySelectorAll('a[href*="network.wedeepen.com/checkout/"], a[href*="wedeepen.com/checkout/"], a[href^="/checkout/"]').forEach(function (a) {
           var u = new URL(a.href);
           u.searchParams.set('utm_source', src);
           u.searchParams.set('utm_medium', med);

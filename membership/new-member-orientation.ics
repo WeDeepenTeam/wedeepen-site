@@ -10,9 +10,9 @@ DTSTART:20261005T230000Z
 DTEND:20261006T000000Z
 SUMMARY:WeDeepen New Member Orientation
 DESCRIPTION:Welcome to WeDeepen. Meet the community and get oriented before
-  your first Tuesday session.\n\nJoin here: https://circle.wedeepen.com/c/member-s-calendar
+  your first Tuesday session.\n\nJoin here: https://network.wedeepen.com/c/member-s-calendar
 LOCATION:Online
-URL:https://circle.wedeepen.com/c/member-s-calendar
+URL:https://network.wedeepen.com/c/member-s-calendar
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M

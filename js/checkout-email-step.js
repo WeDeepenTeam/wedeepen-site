@@ -11,7 +11,7 @@
  * (MailerLite group "WeDeepen $99") before each email.
  *
  * Scope: only links to the Circle membership checkout
- * (circle.wedeepen.com/checkout/wedeepen-club-membership). Event, ticket and
+ * (network.wedeepen.com/checkout/wedeepen-club-membership). Event, ticket and
  * booking links are untouched.
  *
  * Tracking: checkout-tracking.js and the page's join_click handler still run
@@ -39,7 +39,7 @@
   function isMembershipCheckout(href) {
     try {
       var u = new URL(href, location.href);
-      return u.hostname === 'circle.wedeepen.com' && u.pathname.indexOf('/checkout/wedeepen-club-membership') === 0;
+      return u.hostname === 'network.wedeepen.com' && u.pathname.indexOf('/checkout/wedeepen-club-membership') === 0;
     } catch (e) { return false; }
   }
 

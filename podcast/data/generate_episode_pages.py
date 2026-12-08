@@ -254,6 +254,10 @@ def render_episode_page(ep: dict, related: list) -> str:
     if ep.get("description_html"):
         def style_link(m):
             href = m.group(1)
+            # Book links earn WeDeepen's Bookshop.org affiliate share: add our
+            # affiliate id to any bookshop.org link that doesn't carry one.
+            if "bookshop.org" in href and "affiliate=" not in href and "/a/132146/" not in href:
+                href += ("&amp;" if "?" in href else "?") + "affiliate=132146"
             ext = "" if re.match(r"https://(www\.)?wedeepen\.com", href) else ' target="_blank" rel="noopener"'
             return f'<a href="{href}"{ext} class="ep-link">'
         desc_long_html = re.sub(r'<a href="([^"]+)">', style_link, ep["description_html"])

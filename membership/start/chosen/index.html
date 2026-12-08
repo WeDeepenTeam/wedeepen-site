@@ -350,7 +350,7 @@
     .hero-video-wrap.has-poster.is-playing iframe { opacity: 1; }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=3">
+  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=4">
   <link rel="stylesheet" href="/css/member-videos.css?v=3">
   <script>try { (window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments)})('set', 'start_page', 'chosen'); } catch (e) {}</script>
   <!-- Ad landing page: no site menu (Dec 8, 2026, Rene). Clarity Dec 5-8: the menu button was tapped 67 times on
@@ -456,6 +456,62 @@
       <a class="sp-ready" data-cta="hero" href="/checkout/?price_id=368281">Ready? Start your 14 free days &rarr;</a>
     </section>
 
+    <!-- 1a. Which sounds like you? (situation picker, Dec 8, 2026) -->
+    <section class="sp-pick" id="pick">
+      <p class="sp-kicker">Which sounds most like you?</p>
+      <div class="sp-chips">
+        <button type="button" class="sp-chip" data-pick="chosen">Not being chosen</button>
+        <button type="button" class="sp-chip" data-pick="desire">We feel like roommates</button>
+        <button type="button" class="sp-chip" data-pick="fight">The same fight, again</button>
+        <button type="button" class="sp-chip" data-pick="stay">Stay or go?</button>
+        <button type="button" class="sp-chip" data-pick="dating">Dating again</button>
+        <button type="button" class="sp-chip" data-pick="pattern">New person, same ending</button>
+        <button type="button" class="sp-chip" data-pick="after">It ended. Who am I now?</button>
+      </div>
+      <div class="sp-pick-card" data-card="chosen" hidden>
+        <blockquote class="sp-quote">&ldquo;There&rsquo;s this new reclamation of claiming my worth, and knowing how worthy I am to receive the rich, deep, passionate love that I&rsquo;ve longed for so long.&rdquo;<cite>Hannah, WeDeepen community</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">Feel the ache without making it mean you&rsquo;re unlovable.</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>
+      <div class="sp-pick-card" data-card="desire" hidden>
+        <blockquote class="sp-quote">&ldquo;How do we be better in our relationship even if there isn&rsquo;t anything &ldquo;wrong&rdquo;? Everything is great, and how do we make it better?&rdquo;<cite>Jamie &amp; Lauri, WeDeepen community</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">Miss each other, and reunite.</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>
+      <div class="sp-pick-card" data-card="fight" hidden>
+        <blockquote class="sp-quote">&ldquo;When we get into any type of conflict, it doesn&rsquo;t really make any sense to us. So we&rsquo;re always wondering what really happened&hellip; It cleared up some of the challenges we didn&rsquo;t even know were there.&rdquo;<cite>Rod &amp; Sujey, WeDeepen community</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">Have hard conversations without losing the connection.</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>
+      <div class="sp-pick-card" data-card="stay" hidden>
+        <blockquote class="sp-quote">&ldquo;We were putting so much pressure on ourselves about the long term of our relationship&hellip; Now we&rsquo;re way more relaxed.&rdquo;<cite>Jamie &amp; Lauri, WeDeepen community</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">Tell a rough patch from a repeating pattern.</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>
+      <div class="sp-pick-card" data-card="dating" hidden>
+        <blockquote class="sp-quote">&ldquo;I just want to see what happens. I just want to have some fun. I just want to practice. And lo and behold, I met somebody who became very special to me.&rdquo;<cite>Jamie &amp; Lauri, WeDeepen community</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">Know what you&rsquo;re looking for, and say it early.</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>
+      <div class="sp-pick-card" data-card="pattern" hidden>
+        <blockquote class="sp-quote">&ldquo;What were we taught, from our parents, from our grandparents, around having a healthy, romantic, sexy relationship? Nothing. In fact, we modeled the wrong things.&rdquo;<cite>Rod &amp; Sujey, WeDeepen community</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">See the pattern while it&rsquo;s happening, not months later.</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>
+      <div class="sp-pick-card" data-card="after" hidden>
+        <blockquote class="sp-quote">&ldquo;I made a shift in my dating life, where I had taken a break for quite some time&hellip; I&rsquo;ve just learned so much.&rdquo;<cite>Sara, WeDeepen community</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">Learn from what happened, without blaming yourself.</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>
+    </section>
+
     <!-- 1b. Why it keeps happening (teach before the ask) -->
     <section class="sp-turn sp-why" id="why">
       <h2>Shrinking to be chosen <em>rarely works.</em></h2>
@@ -515,14 +571,19 @@
       <p class="sp-note">Give it the full 14 days. That&rsquo;s what they&rsquo;re for.</p>
     </section>
 
-    <!-- 4. What happens when you join -->
+    <!-- 4. What a Tuesday looks like (Rene, Dec 8, 2026): visitors used the checkout to find out what actually
+         happens. Said in words, since sessions are private (no footage). -->
     <section class="sp-how">
-      <h2>What happens when you <em>join</em></h2>
+      <h2>What a <em>Tuesday</em> looks like</h2>
       <div class="sp-steps">
-        <div><b>Live sessions</b><span>Love Masterminds with the faculty, built around your real questions, and Integration Sessions to practice what you learned.</span></div>
-        <div><b>Private member community</b><span>Ask the Experts Q&amp;A with our faculty, and private discussions on dating, sex, conflict and anything you&rsquo;re working through.</span></div>
-        <div><b>Practice + recordings</b><span>A new Sunday Dare by email, and recordings of Love Masterminds held after you join.</span></div>
+        <div><b>7pm ET, on Zoom</b><span>About 90 minutes. The link is in the member calendar.</span></div>
+        <div><b>Christina opens the room</b><span>Then a faculty member teaches one idea you can use that week.</span></div>
+        <div><b>Real questions, live</b><span>Members bring what they&rsquo;re working through. Camera off is fine, and you&rsquo;re welcome to just listen.</span></div>
+        <div><b>Missed it?</b><span>The recording is waiting in the member community.</span></div>
+        <div><b>Then, on Sunday</b><span>A Sunday Dare by email: one small thing to try with a real human.</span></div>
       </div>
+      <p class="sp-label">Between sessions</p>
+      <p class="sp-note sp-note-l">Ask the Experts Q&amp;A with our faculty, Integration Sessions to practice what you learned, and private discussions on dating, sex, conflict and anything you&rsquo;re working through.</p>
       <p class="sp-note">Come live when you can, catch the recording when you can&rsquo;t. Camera off is fine, and you&rsquo;re welcome to just listen.</p>
     </section>
 
@@ -530,7 +591,13 @@
     <section class="sp-offer" id="offer">
       <h2>Come practice with us.</h2>
       <p>Your first 14 days are free. After that it&rsquo;s $99/month, our founding member rate. Cancel anytime.</p>
+      <!-- Price context (Rene, Dec 8, 2026): people weighing this quote couples therapy at $120-150 an hour
+           (audience research, Nov 2026). Not a claim that it replaces therapy (see the FAQ below). -->
+      <p class="sp-compare">For a sense of scale: one hour of couples therapy often runs $120 to $150. A month here is $99.</p>
       <a class="sp-btn" data-cta="offer" href="/checkout/?price_id=368281">Start my 14 free days &rarr;</a>
+      <!-- No-chase line (Rene, Dec 8, 2026): a reply said she didn't want to take the free days "just to tell her
+           I can't yet". The trial read as a promise to Christina, not a free look. -->
+      <p class="sp-easy">No one will chase you. Come once, just listen, and if it&rsquo;s not your time, cancel on your own in a minute. No explanation needed.</p>
       <details><summary>Will this fix it?</summary><p>Honestly, nothing fixes love from the outside. What WeDeepen gives you is the room, the faculty and the reps. What you do with them is yours, and that&rsquo;s why the first 14 days are free.</p></details>
       <details><summary>Is this therapy?</summary><p>No. It&rsquo;s expert-led coaching and practice in a community. It isn&rsquo;t a replacement for therapy, and plenty of members do both.</p></details>
       <details><summary>Do I have to share?</summary><p>No. Camera off is fine, and you&rsquo;re welcome to just listen. Share when you&rsquo;re ready.</p></details>
@@ -2245,6 +2312,22 @@
         ga('start_see_how', { cta_position: pos });
         try { clarity('event', 'start_see_how'); } catch (x) {}
         glide(pos === 'sticky-see' ? nextSection() : document.querySelector(a.getAttribute('href')));
+      });
+
+      // Situation picker: show the matching card, tag the visit, carry the pick to checkout (utm_term).
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-pick]');
+        if (!b) return;
+        var k = b.getAttribute('data-pick');
+        document.querySelectorAll('.sp-chip').forEach(function (c) { c.classList.toggle('is-on', c === b); });
+        document.querySelectorAll('.sp-pick-card').forEach(function (c) { c.hidden = c.getAttribute('data-card') !== k; });
+        ga('start_situation_pick', { situation: k, page: 'chosen' });
+        try { clarity('set', 'situation_pick', k); clarity('event', 'start_situation_pick'); } catch (x) {}
+        try {
+          document.querySelectorAll('a[href*="/checkout/?"]').forEach(function (a) {
+            var u = new URL(a.href, location.href); u.searchParams.set('utm_term', 'pick_' + k); a.href = u.toString();
+          });
+        } catch (x) {}
       });
 
       // Bottom bar: "See how it works" until they reach the member stories, then "Start my 14 free days".

@@ -329,6 +329,49 @@ const SLATES = {
 
 const CHECKOUT = '/checkout/?price_id=368281';
 
+// Situation picker (Rene, Dec 8, 2026): in the guide email, people who tapped "which sounds like you?"
+// clicked the follow-ups at 8-19%; people who didn't pick clicked at under 2%. Recognizing yourself is the
+// moment interest starts, so every start page opens with the same one-tap choice. Picking shows a member's
+// words and one thing members practice for that situation (existing approved copy from SLATES / PAGES).
+const CHIPS = [
+  ['desire', 'We feel like roommates'],
+  ['fight', 'The same fight, again'],
+  ['stay', 'Stay or go?'],
+  ['dating', 'Dating again'],
+  ['pattern', 'New person, same ending'],
+  ['yourself', 'I keep shrinking'],
+  ['after', 'It ended. Who am I now?'],
+  ['trust', 'I got lied to'],
+  ['chosen', 'Not being chosen'],
+  ['practice', 'I&rsquo;ve read the books. Now what?'],
+];
+const PICK = (p) => {
+  const all = [...PAGES, PRACTICE];
+  // Six common situations (the email picker's most-picked first), plus this page's own one, shown first.
+  const SHOWN = ['desire', 'fight', 'stay', 'dating', 'pattern', 'after'];
+  const order = [...CHIPS.filter(([k]) => k === p.slug), ...CHIPS.filter(([k]) => k !== p.slug && SHOWN.includes(k))];
+  const chips = order.map(([k, label]) => `        <button type="button" class="sp-chip" data-pick="${k}">${label}</button>`).join('\n');
+  const cards = order.map(([k]) => {
+    const pg = all.find((x) => x.slug === k);
+    const q = SLATES[k][0];
+    return `      <div class="sp-pick-card" data-card="${k}" hidden>
+        <blockquote class="sp-quote">&ldquo;${q.text}&rdquo;<cite>${q.who}</cite></blockquote>
+        <p class="sp-label">One thing members practice here</p>
+        <p class="sp-pick-first">${pg.practice[0]}</p>
+        <a class="sp-btn" data-cta="pick-see" href="#why" data-see>See how it works &darr;</a>
+      </div>`;
+  }).join('\n');
+  return `    <!-- 1a. Which sounds like you? (situation picker, Dec 8, 2026) -->
+    <section class="sp-pick" id="pick">
+      <p class="sp-kicker">Which sounds most like you?</p>
+      <div class="sp-chips">
+${chips}
+      </div>
+${cards}
+    </section>
+`;
+};
+
 
 
 // ---------------------------------------------------------------------------
@@ -385,7 +428,7 @@ function extended(p, base) {
   h = replaceOnce(h, /content_group: 'Membership B', page_variant: 'B'/, `content_group: '${p.group}', page_variant: '${p.variant || 'start_' + p.slug}'`, 'GA4 config');
   h = h.replace(/content_name: 'WeDeepen Membership B'/, `content_name: 'WeDeepen ${p.group}'`);
   h = replaceOnce(h, /<\/head>/, `  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=3">
+  <link rel="stylesheet" href="/css/start-pages-scoped.css?v=4">
   <link rel="stylesheet" href="/css/member-videos.css?v=3">
   <script>try { (window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments)})('set', 'start_page', '${p.slug}'); } catch (e) {}</script>
   <!-- Ad landing page: no site menu (Dec 8, 2026, Rene). Clarity Dec 5-8: the menu button was tapped 67 times on
@@ -455,6 +498,22 @@ ${SECTIONS(p)}
         glide(pos === 'sticky-see' ? nextSection() : document.querySelector(a.getAttribute('href')));
       });
 
+      // Situation picker: show the matching card, tag the visit, carry the pick to checkout (utm_term).
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-pick]');
+        if (!b) return;
+        var k = b.getAttribute('data-pick');
+        document.querySelectorAll('.sp-chip').forEach(function (c) { c.classList.toggle('is-on', c === b); });
+        document.querySelectorAll('.sp-pick-card').forEach(function (c) { c.hidden = c.getAttribute('data-card') !== k; });
+        ga('start_situation_pick', { situation: k, page: '${p.slug}' });
+        try { clarity('set', 'situation_pick', k); clarity('event', 'start_situation_pick'); } catch (x) {}
+        try {
+          document.querySelectorAll('a[href*="/checkout/?"]').forEach(function (a) {
+            var u = new URL(a.href, location.href); u.searchParams.set('utm_term', 'pick_' + k); a.href = u.toString();
+          });
+        } catch (x) {}
+      });
+
       // Bottom bar: "See how it works" until they reach the member stories, then "Start my 14 free days".
       // Runs on DOMContentLoaded, after js/mobile-v2.js (deferred) has rebuilt the bar's inside on phones.
       function setupBar() {
@@ -497,6 +556,7 @@ const SECTIONS = (p) => {
       <a class="sp-ready" data-cta="hero" href="${CHECKOUT}">Ready? Start your 14 free days &rarr;</a>
     </section>
 
+${PICK(p)}
     <!-- 1b. Why it keeps happening (teach before the ask) -->
     <section class="sp-turn sp-why" id="why">
       <h2>${MORE[p.slug].whyH2}</h2>
@@ -549,14 +609,19 @@ ${SLATES[p.slug].map((q) => `      <blockquote class="sp-quote">&ldquo;${q.text}
       <p class="sp-note">Give it the full 14 days. That&rsquo;s what they&rsquo;re for.</p>
     </section>
 
-    <!-- 4. What happens when you join -->
+    <!-- 4. What a Tuesday looks like (Rene, Dec 8, 2026): visitors used the checkout to find out what actually
+         happens. Said in words, since sessions are private (no footage). -->
     <section class="sp-how">
-      <h2>What happens when you <em>join</em></h2>
+      <h2>What a <em>Tuesday</em> looks like</h2>
       <div class="sp-steps">
-        <div><b>Live sessions</b><span>Love Masterminds with the faculty, built around your real questions, and Integration Sessions to practice what you learned.</span></div>
-        <div><b>Private member community</b><span>Ask the Experts Q&amp;A with our faculty, and private discussions on dating, sex, conflict and anything you&rsquo;re working through.</span></div>
-        <div><b>Practice + recordings</b><span>A new Sunday Dare by email, and recordings of Love Masterminds held after you join.</span></div>
+        <div><b>7pm ET, on Zoom</b><span>About 90 minutes. The link is in the member calendar.</span></div>
+        <div><b>Christina opens the room</b><span>Then a faculty member teaches one idea you can use that week.</span></div>
+        <div><b>Real questions, live</b><span>Members bring what they&rsquo;re working through. Camera off is fine, and you&rsquo;re welcome to just listen.</span></div>
+        <div><b>Missed it?</b><span>The recording is waiting in the member community.</span></div>
+        <div><b>Then, on Sunday</b><span>A Sunday Dare by email: one small thing to try with a real human.</span></div>
       </div>
+      <p class="sp-label">Between sessions</p>
+      <p class="sp-note sp-note-l">Ask the Experts Q&amp;A with our faculty, Integration Sessions to practice what you learned, and private discussions on dating, sex, conflict and anything you&rsquo;re working through.</p>
       <p class="sp-note">Come live when you can, catch the recording when you can&rsquo;t. Camera off is fine, and you&rsquo;re welcome to just listen.</p>
     </section>
 
@@ -564,7 +629,13 @@ ${SLATES[p.slug].map((q) => `      <blockquote class="sp-quote">&ldquo;${q.text}
     <section class="sp-offer" id="offer">
       <h2>Come practice with us.</h2>
       <p>${TRIAL}</p>
+      <!-- Price context (Rene, Dec 8, 2026): people weighing this quote couples therapy at $120-150 an hour
+           (audience research, Nov 2026). Not a claim that it replaces therapy (see the FAQ below). -->
+      <p class="sp-compare">For a sense of scale: one hour of couples therapy often runs $120 to $150. A month here is $99.</p>
       <a class="sp-btn" data-cta="offer" href="${CHECKOUT}">Start my 14 free days &rarr;</a>
+      <!-- No-chase line (Rene, Dec 8, 2026): a reply said she didn't want to take the free days "just to tell her
+           I can't yet". The trial read as a promise to Christina, not a free look. -->
+      <p class="sp-easy">No one will chase you. Come once, just listen, and if it&rsquo;s not your time, cancel on your own in a minute. No explanation needed.</p>
       <details><summary>Will this fix it?</summary><p>Honestly, nothing fixes love from the outside. What WeDeepen gives you is the room, the faculty and the reps. What you do with them is yours, and that&rsquo;s why the first 14 days are free.</p></details>
       <details><summary>Is this therapy?</summary><p>No. It&rsquo;s expert-led coaching and practice in a community. It isn&rsquo;t a replacement for therapy, and plenty of members do both.</p></details>
       <details><summary>Do I have to share?</summary><p>No. Camera off is fine, and you&rsquo;re welcome to just listen. Share when you&rsquo;re ready.</p></details>

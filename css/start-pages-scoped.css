@@ -61,6 +61,15 @@
 .sp-top .sp-why h2, .sp-top .sp-big h2 { margin-top: 0; }
 .sp-top .sp-big .sp-btn { margin-top: 22px; }
 .sp-top .sp-note-l { text-align: left; }
+.sp-top .sp-pick { padding-top: 26px; text-align: center; }
+.sp-top .sp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sp-top .sp-chip { font: inherit; font-size: 15px; color: #F3EAED; background: #201519; border: 1px solid #6B4A55; border-radius: 9999px; padding: 10px 14px; cursor: pointer; }
+.sp-top .sp-chip.is-on { background: #A01B4A; border-color: #A01B4A; color: #fff; }
+.sp-top .sp-pick-card { margin-top: 20px; text-align: left; }
+.sp-top .sp-pick-card .sp-label { margin-top: 6px; }
+.sp-top .sp-pick-first { font-size: 17px; color: #F3EAED; }
+.sp-top .sp-compare { font-size: 15px; color: #E0D2D7; }
+.sp-top .sp-easy { margin-top: 14px; font-size: 15px; color: #E0D2D7; }
 
 .sp-top { padding-top: 64px; }
 .sp-top .sp-inner { padding-bottom: 24px; }

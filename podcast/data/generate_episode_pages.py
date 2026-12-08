@@ -154,7 +154,8 @@ def strip_em_dashes(text: str) -> str:
 # Search titles and descriptions. The on-page H1 and og:title keep the full
 # episode title with its number; <title> and the meta description are written
 # for the results page: guest first (that's what people search), 60 characters
-# max, and a description that ends on a whole sentence.
+# max, and a description that ends on a whole sentence. An episode can set
+# "page_title" in episodes.json to choose its <title> (the URL keeps "title").
 EP_CODE_RE = re.compile(r"^\s*(?:DWC|YLA|ML)\s*:?\s*\d{0,3}\s*:?\s*", re.I)
 
 def seo_title(title: str, show: str) -> str:
@@ -376,7 +377,7 @@ def render_episode_page(ep: dict, related: list) -> str:
   </script>
   <script src="/js/checkout-tracking.js?v=3" defer></script>
 
-  <title>{html.escape(seo_title(ep["title"], show))}</title>
+  <title>{html.escape(ep.get("page_title") or seo_title(ep["title"], show))}</title>
   <meta name="description" content="{seo_desc_esc}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://wedeepen.com{url_path}">

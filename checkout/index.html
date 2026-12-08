@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/own-checkout.css?v=9">
+  <link rel="stylesheet" href="/css/own-checkout.css?v=10">
   <script src="https://js.stripe.com/v3/" defer></script>
   <script src="/js/own-checkout.js?v=24" defer></script>
 </head>
@@ -91,12 +91,14 @@
       <summary>What you get
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
       </summary>
-      <ul>
-        <li>Live masterminds, bonding, and integration</li>
-        <li>Expert-led sessions on relationships and intimacy</li>
-        <li>Private Circle discussions + Ask the Experts</li>
-        <li>Sunday Dares delivered by email</li>
-        <li>Recordings of Love Masterminds held after you join</li>
+      <!-- Each line opens with one sentence of detail (Dec 8, 2026, Rene; copy approved): Clarity showed ~50 taps in
+           3 days on these lines (11 on recordings) when they were plain text. GA4/Clarity: checkout_inside_open (item). -->
+      <ul class="co-inside">
+        <li><details data-inside="live"><summary>Live masterminds, bonding, and integration</summary><p>Love Masterminds on Zoom, Tuesdays at 7pm ET, about 90 minutes. Plus Integration Sessions to practice what you learned. Camera off is fine, and you&rsquo;re welcome to just listen.</p></details></li>
+        <li><details data-inside="faculty"><summary>Expert-led sessions on relationships and intimacy</summary><p>Christina opens the room, then a faculty member teaches one idea you can use that week. The teachers change, so you hear more than one voice.</p></details></li>
+        <li><details data-inside="community"><summary>Private Circle discussions + Ask the Experts</summary><p>A private member community on Circle. Ask our faculty your own questions in Ask the Experts, and talk through dating, sex, conflict and whatever you&rsquo;re working on.</p></details></li>
+        <li><details data-inside="dare"><summary>Sunday Dares delivered by email</summary><p>Every Sunday, one small, brave thing to try with a real human, so the idea leaves the screen.</p></details></li>
+        <li><details data-inside="recordings"><summary>Recordings of Love Masterminds held after you join</summary><p>Every Love Mastermind from the day you join is recorded and posted in the member community. Missed one? Watch it when it suits you.</p></details></li>
       </ul>
     </details>
 
@@ -259,5 +261,14 @@
       <button type="button" class="co-btn" id="co-sell-start">Start my 14 free days</button>
     </div>
   </div>
+  <script>
+    // "What you get" lines: which ones people open (Dec 8, 2026).
+    document.addEventListener('toggle', function (e) {
+      var d = e.target; if (!d || !d.open || !d.getAttribute || !d.getAttribute('data-inside')) return;
+      var item = d.getAttribute('data-inside');
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'checkout_inside_open', { item: item }); } catch (x) {}
+      try { if (typeof window.clarity === 'function') { window.clarity('event', 'checkout_inside_open'); window.clarity('set', 'inside_open', item); } } catch (x) {}
+    }, true);
+  </script>
 </body>
 </html>

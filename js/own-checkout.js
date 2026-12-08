@@ -27,8 +27,8 @@
     } catch (e) {}
   }
   var CIRCLE = {
-    monthly: 'https://circle.wedeepen.com/checkout/wedeepen-club-membership?price_id=368281',
-    yearly: 'https://circle.wedeepen.com/checkout/wedeepen-club-membership?price_id=368282'
+    monthly: 'https://network.wedeepen.com/checkout/wedeepen-club-membership?price_id=368281',
+    yearly: 'https://network.wedeepen.com/checkout/wedeepen-club-membership?price_id=368282'
   };
   var PRICE = { monthly: 99, yearly: 990 };
   var IS_PROD = /(^|\.)wedeepen\.com$/.test(location.hostname);
@@ -578,7 +578,7 @@
           return api('/start', { email: email, name: name, phone: phone, plan: plan, promo: promo || undefined, utm: src.utm, source: src.source, fbp: cookie('_fbp'), fbc: cookie('_fbc') });
         }).then(function (r) {
           if (r.ok) { followUp(email, name); return r.data; }
-          if (r.status === 409) throw { stage: 'start_409', shown: 'It looks like you\'re already a member. <a href="https://circle.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
+          if (r.status === 409) throw { stage: 'start_409', shown: 'It looks like you\'re already a member. <a href="https://network.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
           if (r.status === 400 && r.data.field) throw { field: r.data.field, shown: r.data.message || 'Please check this.' };
           if (r.status === 429) throw { shown: 'That\'s a lot of tries in a short time. Please wait a little and try again.' };
           throw { fallback: true };
@@ -683,7 +683,7 @@
         return api('/start', { email: email, name: name, phone: phone, plan: plan, promo: promo || undefined, utm: src.utm, source: src.source, fbp: cookie('_fbp'), fbc: cookie('_fbc') });
       }).then(function (r) {
         if (r.ok) { followUp(email, name); return r.data; }
-        if (r.status === 409) throw { stage: 'start_409', shown: 'It looks like you\'re already a member. <a href="https://circle.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
+        if (r.status === 409) throw { stage: 'start_409', shown: 'It looks like you\'re already a member. <a href="https://network.wedeepen.com/c/member-s-calendar">Log in here</a>, or write to the team at <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.' };
         if (r.status === 400 && r.data.field) { fieldErr(r.data.field, r.data.message || 'Please check this.'); throw { shown: '', stage: 'start_400', code: r.data.field }; }
         if (r.status === 429) throw { stage: 'start_429', shown: 'That\'s a lot of tries in a short time. Please wait a little and try again.' };
         throw { fallback: true, stage: 'start_' + r.status };

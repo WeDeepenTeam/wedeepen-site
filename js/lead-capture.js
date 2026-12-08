@@ -72,7 +72,7 @@
       var q = new URLSearchParams(location.search);
       var ref = '';
       try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
-      if (/(^|\.)wedeepen\.com$/.test(ref)) ref = ''; // our own pages and circle.wedeepen.com
+      if (/(^|\.)wedeepen\.com$/.test(ref)) ref = ''; // our own pages and network.wedeepen.com
       var click = q.get('gclid') ? 'gclid' : q.get('fbclid') ? 'fbclid' : q.get('rdt_cid') ? 'rdt_cid' : '';
       var a = {
         t: Date.now(),

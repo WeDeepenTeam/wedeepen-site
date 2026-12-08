@@ -67,8 +67,8 @@
   // missing price/currency, 2026-10-05).
   var DESTINATIONS = [
     // Circle price IDs: 368282 = $990 annual; anything else (368281 or none) is the $99 monthly.
-    { type: 'membership', value: function (u) { return u.searchParams.get('price_id') === '368282' ? 990 : 99; }, test: function (u) { return u.hostname === 'circle.wedeepen.com' && u.pathname.indexOf('/checkout/wedeepen-club-membership') === 0; } },
-    { type: 'membership', test: function (u) { return u.hostname === 'circle.wedeepen.com' && u.pathname.indexOf('/checkout/') === 0; } },
+    { type: 'membership', value: function (u) { return u.searchParams.get('price_id') === '368282' ? 990 : 99; }, test: function (u) { return (u.hostname === 'network.wedeepen.com' || u.hostname === 'circle.wedeepen.com') && u.pathname.indexOf('/checkout/wedeepen-club-membership') === 0; } },
+    { type: 'membership', test: function (u) { return (u.hostname === 'network.wedeepen.com' || u.hostname === 'circle.wedeepen.com') && u.pathname.indexOf('/checkout/') === 0; } },
     // WeDeepen's own checkout on wedeepen.com (Nov 21, 2026): the homepage Join buttons now go here. Same price IDs.
     // GA4 skips this one (ga: false): a tap here is already counted as join_click, and on our own checkout GA4's
     // begin_checkout now fires when the person actually starts (types an email or taps Apple Pay / Google Pay; see

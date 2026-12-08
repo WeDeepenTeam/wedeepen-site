@@ -24,7 +24,7 @@ const JSON_OUT = path.join(ROOT, 'events/events.json');
 const API = 'https://oycfonjaufdihuwjecxu.supabase.co/functions/v1/circle-events';
 const SITE = 'https://wedeepen.com';
 const ORG = `${SITE}/#organization`;
-const CALENDAR = 'https://circle.wedeepen.com/c/member-s-calendar';
+const CALENDAR = 'https://network.wedeepen.com/c/member-s-calendar';
 // Same as the page script: grid shows three rows before "Load more".
 const PAGE_SIZE = 9;
 // Keep the JSON-LD list to a sensible size; the recurring series repeat.

@@ -155,3 +155,10 @@ body.co-sell-on { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .co-iab-pay.is-nudge { animation: none; } }
 /* Heading and price line take you to the first empty field. */
 .co-head-tap { cursor: pointer; }
+
+/* "What you get" lines open with one sentence of detail (Dec 8, 2026) */
+.co-inside details summary { display: block; min-height: 0; padding: 2px 22px 2px 0; position: relative; font-weight: 400; font-size: 14px; color: #EBDFE3; cursor: pointer; list-style: none; }
+.co-inside details summary::-webkit-details-marker { display: none; }
+.co-inside details summary::after { content: '+'; position: absolute; right: 0; top: 0; color: #C9A277; font-size: 16px; }
+.co-inside details[open] summary::after { content: '\2212'; }
+.co-inside details p { margin: 6px 0 4px; font-size: 13px; line-height: 1.5; color: #D9C8CE; }

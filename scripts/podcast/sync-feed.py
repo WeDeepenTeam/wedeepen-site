@@ -103,8 +103,11 @@ TIMESTAMP = r"(?:\d{1,2}:)?\d{1,2}:\d{2}"
 def to_html(desc_html):
     """Show notes as safe HTML for episodes.json "description_html", so the
     episode page keeps the feed's links and lists. Only p, ul, ol, li, a
-    (href), strong, em and br survive. Plain-text section labels are bolded,
-    and an "In this episode" paragraph of run-on timestamps becomes a list."""
+    (href), strong, em and br survive. Plain-text section labels are bolded
+    (matched in any case, so "GO FROM LISTENING TO PRACTICING" counts), an
+    "In this episode" paragraph of run-on timestamps becomes a list, and a
+    labeled paragraph of "•" bullets (Key Takeaways, Books and Frameworks
+    Mentioned) becomes a heading plus a real list, as on the ML 006 page."""
     t = re.sub(r"\s+", " ", desc_html).strip()
     t = re.sub(r"<a\s[^>]*?href=\s*\"([^\"]+)\"[^>]*>", lambda m: f'<a href="{m.group(1)}">', t, flags=re.I)
     t = re.sub(r"<(/?)b>", r"<\1strong>", t, flags=re.I)
@@ -119,11 +122,15 @@ def to_html(desc_html):
         body = m.group(1)
         text = re.sub(r"<[^>]+>", "", body).strip()
         for label in LABELS:
-            if not text.startswith(label):
+            if not text.lower().startswith(label.lower()):
                 continue
-            rest = re.sub(rf"^(?:<strong>)?\s*{re.escape(label)}:?\s*(?:</strong>)?\s*(?:<br>)?\s*", "", body).strip()
+            rest = re.sub(rf"^(?:<strong>)?\s*{re.escape(label)}:?\s*(?:</strong>)?\s*(?:<br>)?\s*", "", body, flags=re.I).strip()
             if not rest:
                 return f"<p><strong>{label}</strong></p>"
+            if rest.startswith("•"):
+                items = [re.sub(r"^(?:<br>|\s)+|(?:<br>|\s)+$", "", p) for p in rest.split("•")]
+                items = [i for i in items if i]
+                return f"<p><strong>{label}</strong></p><ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
             if label == "In this episode" and re.match(rf"{TIMESTAMP}\s", rest):
                 parts = [p.strip() for p in re.split(rf"(?:<br>)?\s*(?<![\d:])(?={TIMESTAMP}\s)", rest) if p.strip()]
                 if all(re.match(TIMESTAMP, p) for p in parts):
@@ -133,12 +140,14 @@ def to_html(desc_html):
             # A sentence that merely starts with a label ("In this episode of
             # Mastering Love...") is prose; leave it alone.
             return m.group(0)
-        m2 = re.match(r"(?:<strong>)?(Work with [^:<]+:)(?:</strong>)?\s*(.*)", body, re.S)
+        m2 = re.match(r"(?:<strong>)?(Work with [^:<]+?)\s*:(?:</strong>)?\s*(.*)", body, re.S)
         if m2:
-            return f"<p><strong>{m2.group(1)}</strong> {m2.group(2)}</p>"
+            return f"<p><strong>{m2.group(1)}:</strong> {m2.group(2)}</p>"
         return m.group(0)
 
-    return re.sub(r"<p>(.*?)</p>", label_para, t, flags=re.S)
+    t = re.sub(r"<p>(.*?)</p>", label_para, t, flags=re.S)
+    # Circle moved to network.wedeepen.com; old show notes still say circle.
+    return t.replace("circle.wedeepen.com", "network.wedeepen.com")
 
 
 def norm(s):

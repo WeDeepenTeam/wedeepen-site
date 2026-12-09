@@ -112,7 +112,8 @@ body.co-sell-on { overflow: hidden; }
 .co-sell-skills { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; color: #EBDFE3; }
 .co-sell-skills li::marker { color: #C9A277; font-weight: 600; }
 .co-sell-how { display: flex; flex-direction: column; gap: 10px; }
-.co-sell-how div { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 14px; background: #201519; border: 1px solid #4A3039; }
+/* Plain text with a thin gold rule, not a bordered box: the boxes looked like buttons and got repeated taps (Clarity, Dec 9). */
+.co-sell-how div { display: flex; flex-direction: column; gap: 4px; padding: 2px 0 2px 14px; border-left: 2px solid #C9A277; }
 .co-sell-how span { font-size: 14px; color: #E0D2D7; }
 .co-sell-quotes blockquote { margin: 0; padding: 16px; border-radius: 14px; border: 1px solid #C9A277; background: #201519; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.45; }
 .co-sell-quotes cite { display: block; margin-top: 8px; font-family: 'DM Sans', system-ui, sans-serif; font-style: normal; font-size: 13px; color: #D9C8CE; }

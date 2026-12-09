@@ -2313,7 +2313,22 @@
         if (!b) return;
         var k = b.getAttribute('data-pick');
         document.querySelectorAll('.sp-chip').forEach(function (c) { c.classList.toggle('is-on', c === b); });
-        document.querySelectorAll('.sp-pick-card').forEach(function (c) { c.hidden = c.getAttribute('data-card') !== k; });
+        var shown = null;
+        document.querySelectorAll('.sp-pick-card').forEach(function (c) { c.hidden = c.getAttribute('data-card') !== k; if (!c.hidden) shown = c; });
+        // Dec 9, 2026 (Rene): on a phone the card opened below the screen, under the bottom bar, so a tap looked
+        // like it did nothing (48 dead taps on /membership/practice/ in 24h). Glide just far enough to show it,
+        // never so far that the chips' top goes under the header.
+        if (shown) {
+          (window.requestAnimationFrame || setTimeout)(function () {
+            var r = shown.getBoundingClientRect(), bar = document.getElementById('mobile-join-bar');
+            var barH = bar && bar.offsetHeight && getComputedStyle(bar).position === 'fixed' ? bar.offsetHeight : 0;
+            var room = window.innerHeight - barH - 12;
+            if (r.bottom <= room) return;
+            var dy = Math.min(r.bottom - room, r.top - 80);
+            if (dy <= 0) return;
+            try { window.scrollBy({ top: dy, behavior: 'smooth' }); } catch (x) { window.scrollBy(0, dy); }
+          });
+        }
         ga('start_situation_pick', { situation: k, page: 'after' });
         try { clarity('set', 'situation_pick', k); clarity('event', 'start_situation_pick'); } catch (x) {}
         try {

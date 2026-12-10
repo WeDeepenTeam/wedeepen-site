@@ -1,30 +1,8 @@
 {
-  "last_updated": "2026-12-09T11:58:33.607Z",
+  "last_updated": "2026-12-10T03:37:23.131Z",
   "source": "network.wedeepen.com",
-  "event_count": 76,
+  "event_count": 75,
   "events": [
-    {
-      "id": "reality-transurfing-office-hours-with-bootsy-greenwood-90200f",
-      "title": "Reality Transurfing Office Hours with Bootsy Greenwood",
-      "date": "2026-12-09",
-      "end_date": null,
-      "time": "12:00 PM",
-      "starts_at_iso": "2026-12-09T18:00:00.000Z",
-      "ends_at_iso": "2026-12-09T19:00:00.000Z",
-      "location_type": "online",
-      "location_label": "Online",
-      "tag": "",
-      "topics": [
-        "Office Hours",
-        "Love Club",
-        "WeDeepen Members"
-      ],
-      "recurring": true,
-      "series": "reality-transurfing-office-hours-with-bootsy-greenwood",
-      "description": "Second Wednesday monthly, 12 to 1pm Central  What if the moments that knock you off balance in love are the exact moments you get to choose what’s next?  Reality Transurfing is a framework from author",
-      "image_url": "https://assets-v2.circle.so/0b1f89j7ghnpkclg8ubdfi9rb8vx",
-      "url": "https://network.wedeepen.com/c/member-s-calendar/reality-transurfing-office-hours-with-bootsy-greenwood-90200f"
-    },
     {
       "id": "integration-session-practice-what-you-learned-f35a38",
       "title": "Integration & Bonding Session",

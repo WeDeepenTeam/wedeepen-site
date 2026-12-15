@@ -308,6 +308,19 @@ def render_episode_page(ep: dict, related: list) -> str:
   </section>
 """ if youtube_id else ""
 
+    # Audio player: Apple Podcasts' embed when the episode has an Apple link (René, Dec 15, 2026:
+    # it looks better than Libsyn's player and the plain audio bar); otherwise the native player.
+    apple_m = re.search(r"[?&]i=(\d+)", ep.get("apple") or "")
+    if apple_m:
+        audio_player = f"""<iframe src="https://embed.podcasts.apple.com/us/podcast/id1267527313?i={apple_m.group(1)}&amp;theme=dark" title="Listen to {title_esc} on Apple Podcasts" height="175" frameborder="0" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" style="width:100%; max-width:100%; overflow:hidden; border-radius:12px; background:transparent;"></iframe>"""
+    else:
+        audio_player = f"""<div class="rounded-xl p-5 md:p-6" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 40px rgba(0,0,0,0.25);">
+        <audio controls preload="none" class="w-full" style="height: 54px;">
+          <source src="{audio_url}" type="audio/mpeg">
+          Your browser doesn't support HTML5 audio. <a href="{audio_url}" class="text-gold underline">Download the MP3</a>.
+        </audio>
+      </div>"""
+
     # Native audio URL from RSS enclosure (reliable, no external embed dependency)
     libsyn_slug = libsyn_embed_slug(ep.get("link", ""))
 
@@ -568,12 +581,7 @@ def render_episode_page(ep: dict, related: list) -> str:
   <!-- AUDIO PLAYER -->
   <section class="pb-12 md:pb-16 px-6">
     <div class="max-w-4xl mx-auto">
-      <div class="rounded-xl p-5 md:p-6" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 40px rgba(0,0,0,0.25);">
-        <audio controls preload="none" class="w-full" style="height: 54px;">
-          <source src="{audio_url}" type="audio/mpeg">
-          Your browser doesn't support HTML5 audio. <a href="{audio_url}" class="text-gold underline">Download the MP3</a>.
-        </audio>
-      </div>
+{audio_player}
     </div>
   </section>
 

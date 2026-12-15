@@ -229,7 +229,7 @@
     .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
     /* Closed: drop the bottom padding too, or its 24px shows the answer's first line. */
     .faq-item:not(.open) .faq-answer { padding-bottom: 0; }
-    .faq-item.open .faq-answer { max-height: 1400px; }
+    .faq-item.open .faq-answer { max-height: 2400px; }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
     .faq-icon { transition: transform 0.3s ease; }
 
@@ -637,6 +637,49 @@
           })();
         </script>
         <div class="mt-10"><button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PODCAST: ML 010 with Yossef Sagi, the curriculum explained -->
+  <section id="podcast" class="bg-ink px-6 pb-20 md:pb-28 scroll-mt-20">
+    <div class="max-w-site mx-auto reveal grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
+      <div class="text-center lg:text-left">
+        <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">Mastering Love Podcast &middot; ML&nbsp;010</p>
+        <p class="text-white font-heading italic text-xl md:text-2xl mb-5">When Your Life Falls Apart, with Yossef&nbsp;Sagi</p>
+        <h2 class="font-heading text-4xl md:text-5xl font-normal leading-tight">Hear the journey from the man who <span class="italic" style="color:#9FB4FF;">designed&nbsp;it.</span></h2>
+        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-6">Yossef Sagi sat down with Christina Weber on <em>Mastering Love with Christina Weber</em> to walk through the four stages behind this New Year&rsquo;s: egg, caterpillar, chrysalis,&nbsp;butterfly.</p>
+        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-4">You&rsquo;ll hear why falling apart can be the chrysalis doing its work, why you can&rsquo;t skip steps, and why this celebration is&nbsp;substance-free.</p>
+        <blockquote class="mt-8 pl-5 text-left" style="border-left:2px solid #E0BC78;">
+          <p class="font-heading italic text-white text-xl md:text-2xl leading-snug">&ldquo;Only you can reject your own desire. They can reject your request, but they can&rsquo;t reject your&nbsp;desire.&rdquo;</p>
+          <footer class="text-gold text-sm mt-3">Yossef Sagi</footer>
+        </blockquote>
+      </div>
+      <div>
+        <div class="rounded-2xl overflow-hidden" style="aspect-ratio:16/9; border:1px solid rgba(224,188,120,0.35); box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+          <button type="button" id="pod-play" data-yt="c0ACC2CA4EI" class="relative block w-full h-full group" aria-label="Play the podcast episode: When Your Life Falls Apart with Yossef Sagi">
+            <img src="https://i.ytimg.com/vi/c0ACC2CA4EI/maxresdefault.jpg" alt="" class="w-full h-full object-cover" loading="lazy">
+            <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-20 h-20 transition group-hover:scale-110" style="filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));"><circle cx="12" cy="12" r="11" fill="#E0BC78"/><path fill="#070B1F" d="M10 8.2v7.6l6-3.8z"/></svg>
+            </span>
+          </button>
+        </div>
+        <p class="text-white/50 text-xs tracking-[0.2em] uppercase font-semibold mt-6 mb-2">Jump to</p>
+        <ul class="divide-y divide-white/10 border-y border-white/10">
+          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="337"><span class="nye-time" style="width:3.5rem;">5:37</span><span class="text-white/80 group-hover:text-white">The four stages, egg to&nbsp;butterfly</span></button></li>
+          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="991"><span class="nye-time" style="width:3.5rem;">16:31</span><span class="text-white/80 group-hover:text-white">Intention over goals: your North&nbsp;Star</span></button></li>
+          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="1617"><span class="nye-time" style="width:3.5rem;">26:57</span><span class="text-white/80 group-hover:text-white">Why this New Year&rsquo;s is&nbsp;substance-free</span></button></li>
+          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="2088"><span class="nye-time" style="width:3.5rem;">34:48</span><span class="text-white/80 group-hover:text-white">Waiting to be invited for New Year&rsquo;s? Desire vs.&nbsp;request</span></button></li>
+        </ul>
+        <p class="text-sm mt-5 text-center lg:text-left">
+          <a href="https://open.spotify.com/episode/70cu4wwrKgA1xsppfKLXNd" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">Spotify</a>
+          <span class="text-white/30 mx-2">&middot;</span>
+          <a href="https://podcasts.apple.com/us/podcast/ml-010-when-your-life-falls-apart-with-yossef-sagi/id1267527313?i=1000807667286" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">Apple Podcasts</a>
+          <span class="text-white/30 mx-2">&middot;</span>
+          <a href="https://www.youtube.com/watch?v=c0ACC2CA4EI" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">YouTube</a>
+          <span class="text-white/30 mx-2">&middot;</span>
+          <a href="/deepen-with-christina/ml-010-when-your-life-falls-apart-with-yossef-sagi/" class="text-gold font-semibold hover:underline">Show&nbsp;notes</a>
+        </p>
       </div>
     </div>
   </section>
@@ -1244,6 +1287,10 @@
           <div class="faq-answer pb-6 text-white/65 leading-relaxed">Anyone who wants to start 2027 clear, connected, and celebrated. People stepping into a new chapter. Couples ready to go deeper. And anyone who wants to welcome the new year surrounded by love.</div>
         </div>
         <div class="faq-item">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Will I go through all four stages in one weekend?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
+          <div class="faq-answer pb-6 text-white/65 leading-relaxed">That&rsquo;s not the intention. Real change doesn&rsquo;t happen overnight, and you can&rsquo;t skip steps. Over these two days you get a taste of each stage, notice where you are right now, and set your intention for the year ahead. Different parts of your life may be in different stages, and the practices meet you wherever you are. It&rsquo;s a map you&rsquo;ll come back to again and again. <a href="#podcast" class="pod-jump text-gold hover:underline" data-t="337">Hear Yossef walk through it</a>.</div>
+        </div>
+        <div class="faq-item">
           <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">What if I take time to open up around new people?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
           <div class="faq-answer pb-6 text-white/65 leading-relaxed">We understand. You won&rsquo;t be asked to manufacture vulnerability beyond what you&rsquo;re comfortable with. The celebration begins with a shared dinner, play, and conversation so trust can build naturally, and every practice is optional. Many people arrive a bit guarded. Watching others go first makes it easier to open up in their own time.</div>
         </div>
@@ -1252,8 +1299,23 @@
           <div class="faq-answer pb-6 text-white/65 leading-relaxed">No. Every practice is opt-in, and you choose your level of contact each time. If you come with a significant other, you&rsquo;ll be paired together for partner practices. If you&rsquo;re open to it, you can practice with others too. Clothes stay on at all times.</div>
         </div>
         <div class="faq-item">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">I heard Yossef mention sex magic on the podcast. What does that mean, and what can I expect?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
+          <div class="faq-answer pb-6 text-white/65 leading-relaxed">
+            <p class="mb-1">Underneath the charged name is something simple. Sexual energy is life force, the most creative current moving through you, and sex magic is the art of pointing that current somewhere meaningful. You&rsquo;ll use it to breathe life into the intentions you set earlier in the celebration, so they don&rsquo;t stay ideas on paper and start to feel alive in your&nbsp;body.</p>
+            <p class="text-white font-medium mt-5 mb-1">Will I be doing this with anyone else?</p>
+            <p>No. This is a solo practice. You won&rsquo;t partner up or interact with anyone, and you don&rsquo;t share anything. It&rsquo;s you, your breath, your body and your intention, meeting the new year&nbsp;together.</p>
+            <p class="text-white font-medium mt-5 mb-1">I&rsquo;ve never done anything like this. Is that okay?</p>
+            <p>More than okay. This is a beginner-friendly practice, and you&rsquo;ll be guided through every step. If the words &ldquo;sex magic&rdquo; make your stomach flutter a little, you&rsquo;re exactly who this was designed&nbsp;for.</p>
+            <p class="text-white font-medium mt-5 mb-1">What if I&rsquo;m not comfortable going all the way there?</p>
+            <p>Then you don&rsquo;t go there. As with everything at WeDeepen, this is 100% consensual and nothing is ever forced. You choose how deeply you engage, and that choice stays yours from moment to moment. Going slower or softer won&rsquo;t make your practice any less&nbsp;potent.</p>
+            <p class="text-white font-medium mt-5 mb-1">What if I feel awkward, or nothing much happens?</p>
+            <p>There&rsquo;s nothing to perform and no state you&rsquo;re supposed to reach. Awkwardness, giggles and quiet are all welcome. Very often the energy shows up as warmth, tingling or a sense of aliveness more than anything overtly sexual, and that&nbsp;counts.</p>
+            <p class="mt-5"><a href="#podcast" class="pod-jump text-gold hover:underline" data-t="1617">Hear Yossef talk about it on the podcast (26:57)</a>.</p>
+          </div>
+        </div>
+        <div class="faq-item">
           <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Is it really sober?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">Yes. No alcohol, cannabis, psychedelics, or recreational substances from arrival to departure. You&rsquo;ll be surprised how high a room can get on connection alone.</div>
+          <div class="faq-answer pb-6 text-white/65 leading-relaxed">Yes. No alcohol, cannabis, psychedelics, or recreational substances from arrival to departure. You&rsquo;ll be surprised how high a room can get on connection alone.<br><br>Yossef explains why on the podcast: this celebration is a chance to reach self-awareness through everything already available in your own body, through meditation, visualization and your own creative energy, without anything that lets you bypass what you feel. <a href="#podcast" class="pod-jump text-gold hover:underline" data-t="1617">Listen at 26:57</a>.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Where do I sleep?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
@@ -1506,6 +1568,33 @@
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
         f.allowFullscreen = true;
         btn.replaceWith(f);
+      });
+    })();
+
+    // Podcast: cover until tapped, then the YouTube player; "Jump to" buttons start it at a time
+    (function () {
+      const btn = document.getElementById('pod-play');
+      if (!btn) return;
+      const id = btn.dataset.yt;
+      let frame = null;
+      function play(t) {
+        const src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1' + (t ? '&start=' + t : '');
+        if (frame) { frame.src = src; return; }
+        frame = document.createElement('iframe');
+        frame.className = 'w-full h-full';
+        frame.src = src;
+        frame.title = 'ML 010: When Your Life Falls Apart with Yossef Sagi';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.allowFullscreen = true;
+        btn.replaceWith(frame);
+      }
+      btn.addEventListener('click', () => play(0));
+      document.querySelectorAll('.pod-jump').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          play(parseInt(el.dataset.t, 10) || 0);
+          document.getElementById('podcast').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
       });
     })();
 

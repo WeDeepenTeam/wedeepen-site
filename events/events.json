@@ -1,30 +1,8 @@
 {
-  "last_updated": "2026-12-15T14:25:04.265Z",
+  "last_updated": "2026-12-16T08:49:00.766Z",
   "source": "network.wedeepen.com",
-  "event_count": 76,
+  "event_count": 75,
   "events": [
-    {
-      "id": "integration-session-practice-what-you-learned-f35a38",
-      "title": "Integration & Bonding Session",
-      "date": "2026-12-15",
-      "end_date": null,
-      "time": "6:00 PM",
-      "starts_at_iso": "2026-12-16T00:00:00.000Z",
-      "ends_at_iso": "2026-12-16T01:00:00.000Z",
-      "location_type": "online",
-      "location_label": "Online",
-      "tag": "",
-      "topics": [
-        "Integration Session",
-        "Love Club",
-        "WeDeepen Members"
-      ],
-      "recurring": true,
-      "series": "integration-session-practice-what-you-learned",
-      "description": "Learning about love is one thing. Living it in your actual relationships is where it gets interesting. Integration Sessions are where WeDeepen members take what they learned at the last Love Mastermin",
-      "image_url": "https://assets-v2.circle.so/xg1chihtk4u3tzjer26gau1rzmjc",
-      "url": "https://network.wedeepen.com/c/member-s-calendar/integration-session-practice-what-you-learned-f35a38"
-    },
     {
       "id": "love-mastermind-melanie-wild",
       "title": "Love Mastermind: Melanie Wild",

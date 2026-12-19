@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LZ0EY5X593"></script>
   <script>
@@ -25,244 +24,34 @@
   <script src="/js/checkout-tracking.js?v=3" defer></script>
   <script src="/js/lead-capture.js?v=60" data-quiet defer></script>
   
-  <title>New Year's at the Gatsby | Sober NYE in Austin | WeDeepen</title>
-  <meta name="description" content="A completely sober New Year&#39;s for 30 people at the Gatsby Mansion in Austin, Dec 30 to Jan 1. Get high on life and take flight into 2027. Book your spot.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://wedeepen.com/nye/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://wedeepen.com/nye/">
-  <meta property="og:title" content="New Year&#39;s at the Gatsby: Get high on life.">
-  <meta property="og:description" content="Get high on life this New Year&#39;s. At The Gatsby Mansion in Austin, Dec 30 to Jan 1, name what you really want, clear out 2026, and surf onto the timeline you choose for 2027. Walk in. Fly out. Celebrate with people who know how to have a ridiculously good time.">
-  <meta property="og:image" content="https://wedeepen.com/images/og/nye-og-2.jpg?v=6">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:site_name" content="WeDeepen">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="New Year&#39;s at the Gatsby: Get high on life.">
-  <meta name="twitter:description" content="Get high on life this New Year&#39;s. At The Gatsby Mansion in Austin, Dec 30 to Jan 1, name what you really want, clear out 2026, and surf onto the timeline you choose for 2027. Walk in. Fly out. Celebrate with people who know how to have a ridiculously good time.">
-  <meta name="twitter:image" content="https://wedeepen.com/images/og/nye-og-2.jpg?v=6">
-
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;1,500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            rose:    { deep: '#A01B4A', light: '#C4577A' },
-            pink:    { hot: '#D92B6F', bright: '#FF4F8C' },
-            teal:    { DEFAULT: '#C9A277', light: '#D4B78C', dark: '#A8855C' },
-            gold:    { DEFAULT: '#C9A277', light: '#D4B78C', dark: '#A8855C' },
-            charcoal: '#141C3A',
-            cream:   '#F4EDE0',
-            ink:     '#070B1F',
-            black:   '#070B1F',
-          },
-          fontFamily: {
-            heading: ['"Playfair Display"', 'Georgia', 'serif'],
-            body:    ['"DM Sans"', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          maxWidth: { site: '1200px' },
-        },
-      },
-    }
-  </script>
-
-  <style>
-    /* Vilonti self-hosted — all weights referenced across site */
-    @font-face {
-      font-family: 'Vilonti';
-      src: url('/fonts/Vilonti-Regular.ttf') format('truetype');
-      font-weight: 400; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Vilonti';
-      src: url('/fonts/Vilonti-Italic.ttf') format('truetype');
-      font-weight: 400; font-style: italic; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Vilonti';
-      src: url('/fonts/Vilonti-Medium.ttf') format('truetype');
-      font-weight: 500; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Vilonti';
-      src: url('/fonts/Vilonti-Bold.ttf') format('truetype');
-      font-weight: 700; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Vilonti';
-      src: url('/fonts/Vilonti-ExtraBlack.ttf') format('truetype');
-      font-weight: 900; font-style: normal; font-display: swap;
-    }
-
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', 'Inter', system-ui, sans-serif; }
-
-    .font-vilonti {
-      font-family: 'Vilonti', 'Archivo Black', 'Helvetica Neue', sans-serif;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-      line-height: 0.95;
-    }
-
-    .nye-strip li {
-      font-size: 0.8rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.9);
-      padding: 0.45rem 0.9rem; border-radius: 9999px;
-      background: rgba(7,11,31,0.55); border: 1px solid rgba(224,188,120,0.45);
-      backdrop-filter: blur(4px);
-    }
-    @media (min-width: 768px) { .nye-strip li { font-size: 0.9rem; } }
-    .nye-daytab {
-      border-radius: 14px; padding: 0.75rem 0.5rem; text-align: center; line-height: 1.2;
-      color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.1); transition: all 0.2s ease;
-    }
-    .nye-daytab:hover { color: #fff; border-color: rgba(224,188,120,0.45); }
-    .nye-daytab[aria-selected="true"] { color: #fff; background: rgba(224,188,120,0.12); border-color: rgba(224,188,120,0.7); }
-    .nye-daytab[aria-selected="true"] span:first-child { color: #E0BC78; }
-
-    /* Hero (Nov 2026 restyle): indigo fireworks, Lora + Poppins */
-    .nye-hero {
-      background-color: #140239;
-      background-image:
-        radial-gradient(ellipse 42% 62% at 50% 52%, rgba(12,2,34,0.88) 0%, rgba(12,2,34,0.7) 55%, rgba(12,2,34,0) 100%),
-        url('/images/nye/nye-hero-bg.jpg');
-      background-image:
-        radial-gradient(ellipse 42% 62% at 50% 52%, rgba(12,2,34,0.88) 0%, rgba(12,2,34,0.7) 55%, rgba(12,2,34,0) 100%),
-        image-set(url('/images/nye/nye-hero-bg.webp') type('image/webp'), url('/images/nye/nye-hero-bg.jpg') type('image/jpeg'));
-      background-size: cover; background-position: center; background-repeat: no-repeat;
-      color: #f4ede0;
-    }
-    .nye-hero p, .nye-hero h1 { text-wrap: balance; }
-    .nye-hero h1, .nye-hero p { text-shadow: 0 1px 14px rgba(12,2,34,0.9); }
-    @media (max-width: 1023px) {
-      /* Narrow screens: text spans the width, so dim the whole starfield. */
-      .nye-hero::before { content: ''; position: absolute; inset: 0; background: rgba(12,2,34,0.62); pointer-events: none; }
-    }
-    .nye-hero-h1 { font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 500; font-size: 78px; line-height: 1.1; color: #f4ede0; margin: 0; }
-    .nye-hero-rule { width: 140px; height: 1px; background: #d4b78c; margin: 26px auto; border: 0; }
-    .nye-hero-tag { font-family: 'Lora', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.3; color: #f4ede0; margin: 0 0 30px; }
-    .nye-hero-caps { font-family: 'Poppins', 'DM Sans', sans-serif; font-weight: 400; font-size: 15px; letter-spacing: 0.25em; text-transform: uppercase; color: #d4b78c; margin: 0 0 18px; }
-    .nye-hero-body { font-family: 'Poppins', 'DM Sans', sans-serif; font-weight: 300; color: #f4ede0; }
-    .nye-hero-body strong { font-weight: 400; }
-    .nye-hero-h2 { font-size: 60px; }
-    .nye-hero .btn-pink { font-family: 'Poppins', 'DM Sans', sans-serif; font-weight: 400; }
-    @media (max-width: 767px) {
-      .nye-hero-h1 { font-size: 40px; }
-      .nye-hero-rule { margin: 20px auto; }
-      .nye-hero-tag { font-size: 20px; }
-      .nye-hero-h2 { font-size: 36px; }
-      .nye-hero-caps { margin-bottom: 14px; font-size: 13px; letter-spacing: 0.2em; }
-      .nye-hero-tag { margin-bottom: 24px; }
-    }
-
-    .wd-header {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .wd-header.scrolled {
-      background-color: rgba(7,11,31,0.95);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
-    }
-
-    .gold-line-center::after {
-      content: ''; display: block;
-      width: 60px; height: 2px;
-      background: #C9A277;
-      margin: 16px auto 0;
-    }
-
-    .btn-pink {
-      background: #E0BC78; color: #0A0F2A;
-      padding: 14px 32px; border-radius: 12px;
-      font-weight: 600; font-size: 0.95rem;
-      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
-      display: inline-block; text-decoration: none;
-    }
-    .btn-pink:hover { background: #ECCB8F; transform: translateY(-1px); box-shadow: 0 4px 24px rgba(224,188,120,0.45); }
-
-    .btn-rose {
-      background: #4C6EF5; color: #fff;
-      padding: 14px 32px; border-radius: 9999px;
-      font-weight: 600; font-size: 0.95rem;
-      transition: background 0.3s, transform 0.2s;
-      display: inline-block; text-decoration: none;
-    }
-    .btn-rose:hover { background: #3B5BDB; transform: translateY(-1px); }
-
-    .btn-outline {
-      border: 1.5px solid #C9A277; color: #C9A277;
-      padding: 14px 32px; border-radius: 9999px;
-      font-weight: 600; font-size: 0.95rem;
-      transition: background 0.3s, color 0.3s, transform 0.2s;
-      display: inline-block; text-decoration: none;
-    }
-    .btn-outline:hover { background: #C9A277; color: #1A1A1A; transform: translateY(-1px); }
-
-    .press-logo { filter: brightness(0) invert(1); opacity: 0.55; transition: opacity 0.3s; }
-    .press-logo:hover { opacity: 0.9; }
-
-    .pillar-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      transition: border-color 0.3s, background 0.3s;
-    }
-    .pillar-card:hover { border-color: rgba(201,162,119,0.3); background: rgba(255,255,255,0.05); }
-
-    .day-block {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 2rem;
-    }
-
-    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-    /* Closed: drop the bottom padding too, or its 24px shows the answer's first line. */
-    .faq-item:not(.open) .faq-answer { padding-bottom: 0; }
-    .faq-item.open .faq-answer { max-height: 2400px; }
-    .faq-item.open .faq-icon { transform: rotate(45deg); }
-    .faq-icon { transition: transform 0.3s ease; }
-
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    .mobile-nav {
-      transform: translateX(100%);
-      transition: transform 0.35s ease;
-      background-color: #070B1F;
-      background-image:
-        radial-gradient(circle at 30% 20%, rgba(76,110,245,0.22), transparent 55%),
-        radial-gradient(circle at 70% 80%, rgba(201,162,119,0.10), transparent 55%);
-    }
-    .mobile-nav.open { transform: translateX(0); }
-
-    .nye-tile { display:block; overflow:hidden; border-radius:16px; position:relative; box-shadow:0 18px 40px rgba(0,0,0,0.45); }
-    .nye-tile img { width:100%; height:100%; object-fit:cover; transition: transform 0.6s ease, filter 0.6s ease; filter: saturate(1.08); }
-    .nye-tile:hover img { transform: scale(1.06); filter: saturate(1.25) brightness(1.05); }
-    .nye-tile img.nye-flip { transform: scaleX(-1); }
-    .nye-tile:hover img.nye-flip { transform: scaleX(-1) scale(1.06); }
-    .nye-time { flex-shrink:0; width:6.5rem; color:#E0BC78; font-size:0.8rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; padding-top:0.15rem; }
-    /* Typographic polish — balance headings, prevent widow/orphan lines */
-    h1, h2, h3, h4 { text-wrap: balance; }
-    p, li, blockquote { text-wrap: pretty; }
-      #ag-dialog::backdrop { background: rgba(7,11,31,0.8); backdrop-filter: blur(3px); }
-  </style>
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="shortcut icon" href="/favicon.ico">
+<title>New Year’s at the Gatsby | Sober NYE in Austin | WeDeepen</title>
+<meta name="description" content="Ring in 2027 clear-headed, fully awake, and activated into the life you truly want to live next. A substance-free New Year’s celebration at the Gatsby Mansion in Austin, Dec 30 to Jan 1. 30 people max.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wedeepen.com/nye/">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WeDeepen">
+<meta property="og:url" content="https://wedeepen.com/nye/">
+<meta property="og:title" content="New Year’s at the Gatsby | WeDeepen">
+<meta property="og:description" content="Who will you become in 2027? A substance-free, wildly alive New Year’s at a private Austin mansion. Dec 30 to Jan 1 · 30 people max.">
+<meta property="og:image" content="https://wedeepen.com/images/og/nye-short.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Gatsby Mansion's front doors at night. New Year's at the Gatsby, Austin, Dec 30 to Jan 1.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Year’s at the Gatsby | WeDeepen">
+<meta name="twitter:description" content="Who will you become in 2027? A substance-free, wildly alive New Year’s at a private Austin mansion. Dec 30 to Jan 1 · 30 people max.">
+<meta name="twitter:image" content="https://wedeepen.com/images/og/nye-short.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+<script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -282,7 +71,7 @@
     "name": "The Gatsby Mansion",
     "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" }
   },
-  "image": "https://wedeepen.com/images/og/nye-og-2.jpg?v=6",
+  "image": "https://wedeepen.com/images/og/nye-short.jpg",
   "organizer": { "@type": "Organization", "name": "WeDeepen", "url": "https://wedeepen.com/" },
   "maximumAttendeeCapacity": 30
 }
@@ -308,1375 +97,381 @@
   ]
 }
   </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://wedeepen.com/nye/#faq",
-  "url": "https://wedeepen.com/nye/",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Who is this for?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Anyone who wants to start 2027 clear, connected, and celebrated. People stepping into a new chapter. Couples ready to go deeper. And anyone who wants to welcome the new year surrounded by love."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What if I take time to open up around new people?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We understand. You won’t be asked to manufacture vulnerability beyond what you’re comfortable with. The celebration begins with a shared dinner, play, and conversation so trust can build naturally, and every practice is optional. Many people arrive a bit guarded. Watching others go first makes it easier to open up in their own time."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will I have to kiss or touch anyone?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Every practice is opt-in, and you choose your level of contact each time. If you come with a significant other, you’ll be paired together for partner practices. If you’re open to it, you can practice with others too. Clothes stay on at all times."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is it really sober?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. No alcohol, cannabis, psychedelics, or recreational substances from arrival to departure. You’ll be surprised how high a room can get on connection alone."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where do I sleep?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The Egg wraps at 9:45pm, so you can head home or stay in a private bedroom. On New Year’s night the party goes until morning, and a communal lounge is open the whole time for resting, cuddling up, or a nap. Bring a pillow and blanket if you like. Private bedrooms are available as an add-on, from $745 for both nights. Most sleep two."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to bring a partner?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Many people come solo, and everyone arrives open to meeting new people. If you'd like to bring a friend, a date or a partner, two tickets are $3,495."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What do I wear?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Come comfortable for the day and bring a swimsuit for the pool. For New Year’s night our dress code is velvet or silk. Nothing is required: wear whatever makes you feel gorgeous."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What should I bring?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "One object you’re ready to release for the altar. A look for each part of the celebration: something comfortable for the day, and velvet or silk for New Year’s Eve. A swimsuit for the pool and the optional cold water ritual, plus a change of clothes for after (towels provided). A pillow and blanket if you’re sleeping communally."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a payment plan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Choose a payment plan at checkout and spread the cost out in monthly payments."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What if I can’t make it?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Tickets are non-refundable, but they are transferable. If plans change, you can pass your spot to someone else. Email team@wedeepen.com and we’ll move it over."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to be a WeDeepen member?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. This celebration is open to everyone. If you’ve been curious about WeDeepen, it’s a beautiful way to meet us."
-      }
-    }
-  ]
-}
-  </script>
   <!-- /seo:schema -->
 </head>
-<body class="bg-ink text-white">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- STICKY HEADER -->
-  <header id="wd-header" class="wd-header fixed top-0 left-0 right-0 z-50" style="background: rgba(7,11,31,0.92); border-bottom: 1px solid rgba(255,255,255,0.06);">
-    <div class="max-w-site mx-auto flex items-center justify-between px-6 py-4">
-      <a href="/" class="flex flex-1 items-center">
-        <img src="/images/deepen-logo-white.png" width="1916" height="349" alt="DeePeN" class="h-7 w-auto">
-      </a>
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
-
-        <!-- nav:links -->
-        <a href="/" class="text-white/80 hover:text-white transition">Home</a>
-        <div class="relative group">
-          <a href="/events/" class="text-white hover:text-white transition inline-flex items-center gap-1" aria-haspopup="true">Events<svg class="w-3 h-3 opacity-70 transition group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
-          <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 hidden group-hover:block group-focus-within:block z-50">
-            <div class="min-w-[230px] rounded-xl border border-white/10 bg-ink shadow-2xl py-2">
-              <a href="/events/" class="flex items-center px-5 py-2.5 whitespace-nowrap text-white/75 hover:text-white hover:bg-white/5 transition">Full Calendar</a>
-              <a href="/nye/" class="flex items-center px-5 py-2.5 whitespace-nowrap text-white hover:text-white hover:bg-white/5 transition">NYE<span class="ml-2.5 inline-block align-middle text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">New</span></a>
-              <a href="/love-immersion/" class="flex items-center px-5 py-2.5 whitespace-nowrap text-white/75 hover:text-white hover:bg-white/5 transition">Love Immersion 2027</a>
-            </div>
-          </div>
-        </div>
-        <a href="/faculty/" class="text-white/80 hover:text-white transition">Faculty</a>
-        <a href="/reviews/" class="text-white/80 hover:text-white transition">Reviews</a>
-        <a href="/gallery/" class="text-white/80 hover:text-white transition">Photos</a>
-        <a href="/podcast/" class="text-white/80 hover:text-white transition">Podcast</a>
-        <a href="/about/" class="text-white/80 hover:text-white transition">About</a>
-        <!-- /nav:links -->
-      </nav>
-      <div class="flex flex-1 items-center justify-end lg:justify-start lg:pl-10 gap-4">
-
-        <!-- nav:cta -->
-        <a href="https://network.wedeepen.com/c/member-s-calendar" class="text-white/80 hover:text-white transition text-sm font-medium whitespace-nowrap hidden sm:inline-block">Log In</a>
-        <a href="/checkout/?price_id=368281" class="btn-rose text-sm !py-2.5 !px-6 whitespace-nowrap hidden sm:inline-block">Join</a>
-        <!-- /nav:cta -->
-        <button id="mobile-toggle" class="lg:hidden text-white p-2" aria-label="Open menu">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div id="mobile-nav" class="mobile-nav fixed inset-0 z-[60] flex flex-col pt-20 px-8">
-    <button id="mobile-close" class="absolute top-5 right-5 text-white p-2" aria-label="Close menu">
-      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <nav class="flex flex-col gap-6 text-lg font-medium">
-
-      <!-- nav:links -->
-      <a href="/" class="text-white hover:text-gold transition">Home</a>
-      <div class="flex flex-col gap-3">
-        <span class="text-white/45 text-xs uppercase tracking-[0.2em]">Events</span>
-        <a href="/events/" class="text-white hover:text-gold transition pl-4">Full Calendar</a>
-        <a href="/nye/" class="text-white hover:text-gold transition pl-4">NYE<span class="ml-2.5 inline-block align-middle text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">New</span></a>
-        <a href="/love-immersion/" class="text-white hover:text-gold transition pl-4">Love Immersion 2027</a>
-      </div>
-      <a href="/faculty/" class="text-white hover:text-gold transition">Faculty</a>
-      <a href="/reviews/" class="text-white hover:text-gold transition">Reviews</a>
-      <a href="/gallery/" class="text-white hover:text-gold transition">Photos</a>
-      <a href="/podcast/" class="text-white hover:text-gold transition">Podcast</a>
-      <a href="/about/" class="text-white hover:text-gold transition">About</a>
-      <!-- /nav:links -->
-      <!-- nav:cta -->
-      <a href="/checkout/?price_id=368281" class="btn-rose text-center mt-4">Join</a>
-      <a href="https://network.wedeepen.com/c/member-s-calendar" class="text-white/70 hover:text-white transition text-center">Log In</a>
-      <!-- /nav:cta -->
-    </nav>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="https://wedeepen.com/" aria-label="WeDeepen home"></a>
+  <div>
+    <a href="https://wedeepen.com/">Home</a>
+    <a href="https://wedeepen.com/events/">Events</a>
+    <a href="https://wedeepen.com/faculty/">Faculty</a>
+    <a href="https://wedeepen.com/reviews/">Reviews</a>
+    <a href="https://wedeepen.com/gallery/">Photos</a>
+    <a href="https://wedeepen.com/podcast/">Podcast</a>
+    <a href="https://wedeepen.com/about/">About</a>
+    <button type="button" class="btn btn-sm ag-trigger">Sign Me Up</button>
   </div>
+</nav>
 
+<main id="main">
 
-
-  <main id="main">
-  <!-- HERO -->
-  <section class="nye-hero relative md:min-h-[90vh] flex items-center justify-center overflow-hidden">
-    <canvas class="nye-fw absolute inset-0 w-full h-full pointer-events-none" style="z-index:1;" aria-hidden="true"></canvas>
-    <div class="relative z-10 text-center px-6 max-w-6xl mx-auto pt-28 md:pt-36 pb-20 md:pb-28">
-      <h1 class="nye-hero-h1">New Year&rsquo;s at the&nbsp;Gatsby</h1>
-      <hr class="nye-hero-rule">
-      <p class="nye-hero-caps">Austin, TX&nbsp;&middot; Dec 30 to Jan&nbsp;1</p>
-      <p class="nye-hero-tag">Who will you become in&nbsp;2027?</p>
-      <div class="nye-hero-body">
-        <p class="text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-2">Ring in the new year clear-headed, fully awake, and activated into the life you truly want to live&nbsp;next.</p>
-        <p class="text-sm md:text-base tracking-wide leading-relaxed max-w-xl mx-auto mt-3" style="opacity:.85;">Substance-free. Wildly&nbsp;alive.</p>
-        <p class="bf-hide text-sm mt-5 mb-8" style="opacity:.9;">$1,995 per person&nbsp;&middot; 30 people&nbsp;max</p>
-        <div><button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button></div>
-        <p class="bf-only text-base mt-5"><span style="opacity:.6;text-decoration:line-through;">$1,995</span> <strong style="color:#d4b78c;">$997</strong> &middot; 30 people&nbsp;max</p>
-        <p class="eb-only text-sm mt-2">Early bird: $200 off with code <strong style="color:#d4b78c;">EARLYBIRD</strong> until Nov&nbsp;18 &middot; <span class="eb-countdown"></span></p>
-        <p class="bf-only text-sm mt-2">Black Friday, 50% off with code <strong style="color:#d4b78c;">BLACKFRIDAY</strong> &middot; ends Nov&nbsp;30 &middot; <span class="bf-countdown"></span></p>
-        <p class="mt-3"><a href="/reviews/" class="inline-flex items-center gap-2 text-sm transition-opacity hover:opacity-100" style="color:#f4ede0;opacity:.85;"><span style="color:#d4b78c;letter-spacing:0.1em;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.0 on Google &middot; 26&nbsp;reviews</span></a></p>
+<!-- HERO: the outcome leads; a guest fully alive on the gold glow; the mansion is the venue card -->
+<header class="hero hero2 on-dark">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <img class="hero-fig" src="img/hero-dancer.webp" alt="A guest laughing mid-dance at a WeDeepen celebration" fetchpriority="high">
+  <div class="hero-in wide">
+    <div class="hero-text">
+      <p class="when">Dec 30 to Jan 1 · Austin, TX</p>
+      <h1 class="stack"><span>Who will you</span> <span>become in <em>2027?</em></span></h1>
+      <p class="hero-lead">Ring in the new year clear-headed, fully awake, and activated into the life you truly want to live next.</p>
+      <p class="alive">Substance-free. Wildly alive.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-two ag-trigger">Sign Me Up<small>$1,995 per person · 30 people max</small></button>
+        <a class="rating" href="https://wedeepen.com/reviews/"><span class="stars" aria-hidden="true">★★★★★</span>5.0 on Google · 26 reviews</a>
       </div>
     </div>
-  </section>
+  </div>
+  <a class="venue-chip" href="#venue">
+    <img src="img/gatsby-entrance-night.webp" alt="" loading="lazy">
+    <span><small>The venue</small><b>New Year’s at the Gatsby</b>A private Austin estate, all ours for the celebration.</span>
+  </a>
+</header>
 
-  <!-- THE NIGHT -->
-  <section id="night" class="py-20 md:py-28 px-6" style="background: linear-gradient(180deg, #0E1636 0%, #070B1F 100%);">
-    <div class="max-w-3xl mx-auto text-center reveal">
-      <h2 class="font-heading text-4xl md:text-5xl font-normal mb-8 leading-tight gold-line-center">2027 is <span class="italic" style="color:#9FB4FF;">yours to&nbsp;choose.</span></h2>
-      <div class="text-white/70 text-base md:text-lg leading-relaxed font-light space-y-5 mt-10 text-left md:text-center">
-        <p>Reality Transurfing, a philosophy developed by Vadim Zeland, describes life as an infinite number of possible tracks, like versions of a film already shot. Imagine that the life and love you deeply desire already exist among&nbsp;them.</p>
-        <p class="font-heading text-3xl md:text-4xl" style="color:#E0BC78;">You get to choose&nbsp;it.</p>
-        <p>Through a faculty-led curriculum woven throughout the celebration, get specific about what you deeply desire, discover where you may be creating your own resistance and feel in your body what it&rsquo;s like to live the life you want&nbsp;now.</p>
-        <p>You&rsquo;ll do it in a beautiful mansion full of curious, warm, open-hearted people who are genuinely excited to get to know&nbsp;you.</p>
-        <p>Imagine sharing what you really want for your life without feeling the need to explain it or make it smaller. Entering 2027 with people who are celebrating what you&rsquo;re dreaming of and genuinely want to see you&nbsp;win.</p>
-        <p>Some of them may become part of the very life you&rsquo;re&nbsp;envisioning.</p>
-        <p>Come close out 2026 with gratitude. Laugh until your face hurts. Flirt. Get lost in a fascinating conversation. Dance like nobody&rsquo;s&nbsp;filming.</p>
-        <p>Expect sexy, heart-opening experiences, a little kink, plenty of play and the opportunity to discover just how high you can get on your own natural&nbsp;chemistry.</p>
-        <p class="text-white">Let&rsquo;s play our hearts out and take flight into&nbsp;2027.</p>
-        <p class="text-white text-xl md:text-2xl font-heading italic">Love is the key. Fun is the&nbsp;way.</p>
+<!-- LEAD CARD: 2027 is yours -->
+<section class="pale">
+  <div class="wrap wide">
+    <div class="lead-card rv">
+      <div class="lead-l">
+        <h2 class="script-h">2027 is yours to choose.</h2>
+        <p>Through a faculty-led curriculum woven throughout the celebration, get specific about what you deeply desire, discover where you may be creating your own resistance and feel in your body what it’s like to live the life you want now.</p>
+        <p>You’ll do it in a beautiful mansion full of curious, warm, open-hearted people who are genuinely excited to get to know you.</p>
       </div>
-      <div class="mt-10"><button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button></div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="py-20 md:py-28 px-6 bg-ink">
-    <div class="max-w-site mx-auto reveal">
-      <div class="text-center mb-12 max-w-2xl mx-auto">
-        <h2 class="font-heading text-4xl md:text-5xl font-normal gold-line-center">Walk in. <span class="italic" style="color:#9FB4FF;">Fly&nbsp;out.</span></h2>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-8">A guarded heart doesn&rsquo;t open just because the mind wants it to. It opens when it feels safe enough.</p>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-4">So you start by building trust. Then comes the wildly fun, <em>I-didn&rsquo;t-know-sober-could-feel-this-good</em>&nbsp;adventure.</p>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-4">Master facilitator Yossef Sagi designed this New Year&rsquo;s celebration around one of nature&rsquo;s most extraordinary transformations: caterpillar to&nbsp;butterfly.</p>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-4">Here&rsquo;s the part most people don&rsquo;t know. The cells that become the butterfly are inside the caterpillar the whole time. They just can&rsquo;t take over until the old shape lets&nbsp;go.</p>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-4">Each stage meets you where you are and invites you closer to who you&rsquo;re becoming in&nbsp;2027.</p>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-        <div class="pillar-card rounded-2xl p-6 md:p-8 text-left">
-          <div class="nye-tile h-44 mb-6"><img src="https://photos.wedeepen.com/love-immersion-viii/full/0345c9cc8babdc14.webp" alt="Two women resting their hands on a man's shoulders during a practice" style="object-position: center 40%;" loading="lazy"></div>
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Stage 1 &middot; The Egg</p>
-          <h3 class="font-heading text-2xl md:text-3xl text-white mb-3">Born Into Abundance</h3>
-          <p class="font-heading italic text-lg" style="color:#9FB4FF;">It begins with enough.</p><p class="text-white/65 text-sm leading-relaxed mt-3">A butterfly lays her egg exactly where there&rsquo;s plenty to eat. You started there&nbsp;too.</p><p class="text-white/65 text-sm leading-relaxed mt-3">Reconnect with that abundance, then meet the masculine and feminine within and let them become allies, so whatever you call in has a steady&nbsp;home.</p>
-        </div>
-        <div class="pillar-card rounded-2xl p-6 md:p-8 text-left">
-          <div class="nye-tile h-44 mb-6"><img src="https://photos.wedeepen.com/love-immersion-viii/full/f4e9eae75114c164.webp" alt="Women laughing together on the floor" loading="lazy"></div>
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Stage 2 &middot; The Caterpillar</p>
-          <h3 class="font-heading text-2xl md:text-3xl text-white mb-3">Your Want, Your Yes, Your&nbsp;No</h3>
-          <p class="font-heading italic text-lg" style="color:#9FB4FF;">What do you really want? And where is your clear&nbsp;no?</p><p class="text-white/65 text-sm leading-relaxed mt-3">Caterpillars grow by doing, and so do you. Doing gets you far, until it hits a&nbsp;ceiling.</p><p class="text-white/65 text-sm leading-relaxed mt-3">Get specific about your desires, hear your boundaries, and practice asking for what you want with consent at the&nbsp;center.</p>
-        </div>
-        <div class="pillar-card rounded-2xl p-6 md:p-8 text-left">
-          <div class="nye-tile h-44 mb-6"><img src="https://photos.wedeepen.com/love-immersion-viii/full/8859cfdc847d41ef.webp" style="object-position: center 30%;" alt="A quiet, meditative moment" loading="lazy"></div>
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Stage 3 &middot; The Chrysalis</p>
-          <h3 class="font-heading text-2xl md:text-3xl text-white mb-3">Letting the Old You&nbsp;Go</h3>
-          <p class="font-heading italic text-lg" style="color:#9FB4FF;">What are you ready to leave in&nbsp;2026?</p><p class="text-white/65 text-sm leading-relaxed mt-3">Inside the chrysalis, the caterpillar dissolves completely. It can feel like falling apart. That&rsquo;s the&nbsp;point.</p><p class="text-white/65 text-sm leading-relaxed mt-3">Through emotional release and de-armoring, let go of the identities that got you here, so the version of you that&rsquo;s waiting has room to&nbsp;grow.</p>
-        </div>
-        <div class="pillar-card rounded-2xl p-6 md:p-8 text-left">
-          <div class="nye-tile h-44 mb-6"><img src="https://photos.wedeepen.com/love-immersion-viii/full/9f2029245d31c970.webp" alt="A couple kissing under the trees" loading="lazy"></div>
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Stage 4 &middot; The Butterfly</p>
-          <h3 class="font-heading text-2xl md:text-3xl text-white mb-3">The Power of Pleasure</h3>
-          <p class="font-heading italic text-lg" style="color:#9FB4FF;">Now you get to&nbsp;receive.</p><p class="text-white/65 text-sm leading-relaxed mt-3">A caterpillar&rsquo;s life is doing. A butterfly&rsquo;s life is&nbsp;being.</p><p class="text-white/65 text-sm leading-relaxed mt-3">Feel your 2027 as if it&rsquo;s already unfolding, in your body and in the eyes of the people around you. Then let joy take over the dance&nbsp;floor.</p>
-        </div>
-      </div>
-      <div class="text-center mt-12 max-w-3xl mx-auto">
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light">Most people get stuck in one stage. Some can&rsquo;t believe there&rsquo;s enough. Some can&rsquo;t get moving. Some can&rsquo;t let go. And some can&rsquo;t let themselves&nbsp;receive.</p>
-        <p class="font-heading italic text-2xl md:text-3xl mt-4 mb-12" style="color:#9FB4FF;">Which one is&nbsp;yours?</p>
-        <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-3">The modalities</p>
-        <h3 class="font-heading text-3xl md:text-4xl text-white font-normal mb-3">Woven from many <span class="italic" style="color:#9FB4FF;">traditions.</span></h3>
-        <p class="nye-mod-hint text-white/50 text-sm mb-8">Tap any one to learn more.</p>
-        <ul class="flex flex-wrap justify-center gap-3" aria-label="Modalities woven into the celebration">
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Practice of embracing all of life as a doorway to the divine.">Tantra</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Vadim Zeland&rsquo;s philosophy that every possible life already exists, and you get to choose the track you live on.">Reality Transurfing</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="A guided deep trance that helps you feel your future self in your body.">Transpersonal Hypnotherapy</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Dr. Betty Martin&rsquo;s framework for knowing what you want, what you&rsquo;re willing to give, and how to ask.">Wheel of Consent</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Gentle bodywork and movement that release tension your body has been holding, sometimes for years.">De-armoring</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Practices that let stuck feelings move through you with sound, breath and movement.">Emotional Release</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Listening to your body&rsquo;s signals and letting it lead.">Somatic Work</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Intentional breathing patterns that shift your state and open the body.">Breathwork</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Practices that move life force through your body and between people.">Energy Work</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Channeling erotic and creative energy toward what you&rsquo;re calling into your life.">Eros &amp; Life Force Magik</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Contemplative practices from Tibetan Buddhist traditions that steady the mind and open the heart.">Tibetan Meditation</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Earth-based ritual, rhythm and ceremony to mark a transformation.">Shamanic Practices</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Art of transformation, turning what feels heavy into something golden.">Alchemy</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Free-form dancing with no steps to learn, led by DJ Sharu.">Ecstatic Dance</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Intentional ceremonies that mark the threshold into the new year.">Ritual</button></li>
-          <li><button type="button" class="nye-mod" aria-expanded="false" aria-controls="nye-mod-desc" data-desc="Practical coaching that turns insight into action for 2027.">Professional Coaching</button></li>
-        </ul>
-        <div id="nye-mod-desc" class="nye-mod-desc" role="region" aria-live="polite" hidden>
-          <p class="nye-mod-desc-name"></p>
-          <p class="nye-mod-desc-text"></p>
-        </div>
-        <style>
-          .nye-mod { padding:.5rem 1rem; border-radius:9999px; font-size:.875rem; color:rgba(255,255,255,.9); border:1px solid rgba(212,183,140,.55); background:rgba(212,183,140,.06); white-space:nowrap; cursor:pointer; transition:background .2s,border-color .2s,color .2s; }
-          @media (min-width:768px) { .nye-mod { font-size:1rem; } }
-          .nye-mod:hover { background:rgba(212,183,140,.16); border-color:rgba(212,183,140,.9); }
-          .nye-mod:focus-visible { outline:2px solid #9FB4FF; outline-offset:2px; }
-          .nye-mod[aria-expanded="true"] { background:#d4b78c; border-color:#d4b78c; color:#070B1F; }
-          .nye-mod-desc { margin:1.5rem auto 0; max-width:36rem; padding:1.25rem 1.5rem; border-radius:1rem; border:1px solid rgba(212,183,140,.35); background:rgba(212,183,140,.05); }
-          .nye-mod-desc-name { color:#d4b78c; font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; font-weight:600; margin-bottom:.4rem; }
-          .nye-mod-desc-text { color:rgba(255,255,255,.85); font-size:1rem; line-height:1.6; }
-        </style>
-        <script>
-          (function () {
-            var btns = document.querySelectorAll('.nye-mod');
-            var box = document.getElementById('nye-mod-desc');
-            if (!box) return;
-            var nameEl = box.querySelector('.nye-mod-desc-name');
-            var textEl = box.querySelector('.nye-mod-desc-text');
-            var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-            var hint = document.querySelector('.nye-mod-hint');
-            if (canHover && hint) hint.textContent = 'Hover over any one to learn more.';
-            function show(b) {
-              btns.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
-              b.setAttribute('aria-expanded', 'true');
-              nameEl.textContent = b.textContent;
-              textEl.textContent = b.getAttribute('data-desc');
-              box.hidden = false;
-            }
-            btns.forEach(function (b) {
-              if (canHover) {
-                b.addEventListener('mouseenter', function () { show(b); });
-                b.addEventListener('focus', function () { show(b); });
-              }
-              b.addEventListener('click', function () {
-                if (canHover) { show(b); return; }
-                if (b.getAttribute('aria-expanded') === 'true') {
-                  b.setAttribute('aria-expanded', 'false');
-                  box.hidden = true;
-                  return;
-                }
-                show(b);
-              });
-            });
-          })();
-        </script>
-        <div class="mt-10"><button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button></div>
+      <div class="lead-r">
+        <p class="big">Imagine sharing what you really want for your life without feeling the need to explain it or make it smaller. Entering 2027 with people who are celebrating what you’re dreaming of and genuinely want to see you win.</p>
+        <p>Come close out 2026 with gratitude. Laugh until your face hurts. Flirt. Get lost in a fascinating conversation. Dance like nobody’s filming.</p>
+        <p>Expect sexy, heart-opening experiences, a little kink, plenty of play and the opportunity to discover just how high you can get on your own natural chemistry.</p>
+        <p class="motto">Love is the key. Fun is the way.</p>
+        <button type="button" class="btn ag-trigger">Sign Me Up</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- PODCAST: ML 010 with Yossef Sagi, the curriculum explained -->
-  <section id="podcast" class="bg-ink px-6 pb-20 md:pb-28 scroll-mt-20">
-    <div class="max-w-site mx-auto reveal grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
-      <div class="text-center lg:text-left">
-        <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">Mastering Love Podcast &middot; ML&nbsp;010</p>
-        <h2 class="font-heading text-4xl md:text-5xl font-normal leading-tight">What if falling apart is <span class="italic" style="color:#9FB4FF;">the&nbsp;point?</span></h2>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-6">Christina Weber and Yossef Sagi share the plans for WeDeepen&rsquo;s New Year&rsquo;s gathering and what to&nbsp;expect.</p>
-        <blockquote class="mt-8 pl-5 text-left" style="border-left:2px solid #E0BC78;">
-          <p class="font-heading italic text-white text-xl md:text-2xl leading-snug">&ldquo;Only you can reject your own desire. They can reject your request, but they can&rsquo;t reject your&nbsp;desire.&rdquo;</p>
-          <footer class="text-gold text-sm mt-3">Yossef Sagi</footer>
-        </blockquote>
-      </div>
-      <div>
-        <div class="rounded-2xl overflow-hidden" style="aspect-ratio:16/9; border:1px solid rgba(224,188,120,0.35); box-shadow:0 20px 60px rgba(0,0,0,0.5);">
-          <button type="button" id="pod-play" data-yt="c0ACC2CA4EI" class="relative block w-full h-full group" aria-label="Play the podcast episode: When Your Life Falls Apart with Yossef Sagi">
-            <img src="https://i.ytimg.com/vi/c0ACC2CA4EI/maxresdefault.jpg" alt="" class="w-full h-full object-cover" loading="lazy">
-            <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="w-20 h-20 transition group-hover:scale-110" style="filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));"><circle cx="12" cy="12" r="11" fill="#E0BC78"/><path fill="#070B1F" d="M10 8.2v7.6l6-3.8z"/></svg>
-            </span>
-          </button>
+<!-- WHAT YOU GET: the ticket, up front -->
+<section class="gets pale">
+  <div class="wrap wide">
+    <h2 class="stack rv"><span>What your</span> <span><em>ticket includes.</em></span></h2>
+    <div class="get-grid">
+      <article class="get rv"><span class="tick" aria-hidden="true"></span><h3>The Gatsby Mansion, all yours for the celebration</h3><p>Dec 30 to Jan 1 at a gorgeous private Austin estate. Pool, hot tub, theater, game room, and plenty of beautiful spaces to get lost in conversation.</p></article>
+      <article class="get rv" style="--d:.08s"><span class="tick" aria-hidden="true"></span><h3>Three guides who live and breathe love</h3><p>Christina Weber, Yossef Sagi, and Melissa D. will guide you through the experience, each bringing their own flavor of love, connection, and play.</p></article>
+      <article class="get rv" style="--d:.16s"><span class="tick" aria-hidden="true"></span><h3>Yossef’s four-stage experience</h3><p>From inner union to the dance floor. Get clear on what you’re calling into your life and explore what it feels like to embody that vision for 2027.</p></article>
+      <article class="get rv"><span class="tick" aria-hidden="true"></span><h3>Four delicious meals, shared with beautiful humans</h3><p>Welcome dinner on Dec 30, followed by breakfast, lunch, and a celebration dinner on Dec 31. Good food tastes even better in great company.</p></article>
+      <article class="get rv" style="--d:.08s"><span class="tick" aria-hidden="true"></span><h3>The company you want to keep</h3><p>A gathering of people who value friendship, celebrate couples in love, practice love, own their sh*t, and know how to have a ridiculously good time.</p></article>
+      <article class="get rv" style="--d:.16s"><span class="tick" aria-hidden="true"></span><h3>From the dance floor to sunrise</h3><p>Games, Truth or Dare, dancing, midnight together, and a communal lounge to keep the connection going into the early hours.</p></article>
+    </div>
+    <div class="center rv"><button type="button" class="btn btn-two ag-trigger">Sign Me Up<small>$1,995 per person · 30 people max</small></button></div>
+  </div>
+</section>
+
+<!-- FOUR STAGES -->
+<section class="stages-sec cream">
+  <div class="wrap wide">
+    <div class="stages-head rv">
+      <h2 class="stack"><span>Walk in.</span> <span><em>Fly out.</em></span></h2>
+      <p class="lede">A guarded heart doesn’t open just because the mind wants it to. It opens when it feels safe enough.</p>
+      <p>Master facilitator Yossef Sagi designed this New Year’s celebration around one of nature’s most extraordinary transformations: caterpillar to butterfly. Each stage meets you where you are and invites you closer to who you’re becoming in 2027.</p>
+    </div>
+    <div class="stages">
+      <article class="stage rv">
+        <img src="img/li-0345c9cc8babdc14.webp" alt="Two women resting their hands on a man's shoulders during a practice" loading="lazy">
+        <div>
+          <p class="kicker"><b>1</b>Stage 1 · The Egg</p>
+          <h3>Born Into Abundance</h3>
+          <p class="bold">It begins with enough.</p>
+          <p>A butterfly lays her egg exactly where there’s plenty to eat. You started there too.</p>
+          <p>Reconnect with that abundance, then meet the masculine and feminine within and let them become allies, so whatever you call in has a steady home.</p>
         </div>
-        <p class="text-white/50 text-xs tracking-[0.2em] uppercase font-semibold mt-6 mb-2">Jump to</p>
-        <ul class="divide-y divide-white/10 border-y border-white/10">
-          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="337"><span class="nye-time" style="width:3.5rem;">5:37</span><span class="text-white/80 group-hover:text-white">The four stages, egg to&nbsp;butterfly</span></button></li>
-          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="991"><span class="nye-time" style="width:3.5rem;">16:31</span><span class="text-white/80 group-hover:text-white">Intention over goals: your North&nbsp;Star</span></button></li>
-          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="1617"><span class="nye-time" style="width:3.5rem;">26:57</span><span class="text-white/80 group-hover:text-white">Why this New Year&rsquo;s is&nbsp;substance-free</span></button></li>
-          <li><button type="button" class="pod-jump w-full flex gap-4 py-3 text-left group" data-t="2088"><span class="nye-time" style="width:3.5rem;">34:48</span><span class="text-white/80 group-hover:text-white">Waiting to be invited for New Year&rsquo;s? Desire vs.&nbsp;request</span></button></li>
-        </ul>
-        <p class="text-sm mt-5 text-center lg:text-left">
-          <a href="https://open.spotify.com/episode/70cu4wwrKgA1xsppfKLXNd" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">Spotify</a>
-          <span class="text-white/30 mx-2">&middot;</span>
-          <a href="https://podcasts.apple.com/us/podcast/ml-010-when-your-life-falls-apart-with-yossef-sagi/id1267527313?i=1000807667286" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">Apple Podcasts</a>
-          <span class="text-white/30 mx-2">&middot;</span>
-          <a href="https://www.youtube.com/watch?v=c0ACC2CA4EI" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">YouTube</a>
-          <span class="text-white/30 mx-2">&middot;</span>
-          <a href="/deepen-with-christina/ml-010-when-your-life-falls-apart-with-yossef-sagi/" class="text-gold font-semibold hover:underline">Show&nbsp;notes</a>
-        </p>
-      </div>
+      </article>
+      <article class="stage rv" style="--d:.08s">
+        <img src="img/li-f4e9eae75114c164.webp" alt="Women laughing together on the floor" loading="lazy">
+        <div>
+          <p class="kicker"><b>2</b>Stage 2 · The Caterpillar</p>
+          <h3>Your Want, Your Yes, Your No</h3>
+          <p class="bold">What do you really want? And where is your clear no?</p>
+          <p>Caterpillars grow by doing, and so do you. Doing gets you far, until it hits a ceiling.</p>
+          <p>Get specific about your desires, hear your boundaries, and practice asking for what you want with consent at the center.</p>
+        </div>
+      </article>
+      <article class="stage rv">
+        <img src="img/li-8859cfdc847d41ef.webp" alt="A quiet, meditative moment" loading="lazy" class="top">
+        <div>
+          <p class="kicker"><b>3</b>Stage 3 · The Chrysalis</p>
+          <h3>Letting the Old You Go</h3>
+          <p class="bold">What are you ready to leave in 2026?</p>
+          <p>Inside the chrysalis, the caterpillar dissolves completely. It can feel like falling apart. That’s the point.</p>
+          <p>Through emotional release and de-armoring, let go of the identities that got you here, so the version of you that’s waiting has room to grow.</p>
+        </div>
+      </article>
+      <article class="stage rv" style="--d:.08s">
+        <img src="img/li-9f2029245d31c970.webp" alt="A couple kissing under the trees" loading="lazy">
+        <div>
+          <p class="kicker"><b>4</b>Stage 4 · The Butterfly</p>
+          <h3>The Power of Pleasure</h3>
+          <p class="bold">Now you get to receive.</p>
+          <p>A caterpillar’s life is doing. A butterfly’s life is being.</p>
+          <p>Feel your 2027 as if it’s already unfolding, in your body and in the eyes of the people around you. Then let joy take over the dance floor.</p>
+        </div>
+      </article>
     </div>
-  </section>
 
-  <!-- PHOTO BENTO: the people -->
-  <section class="bg-ink px-6 pb-16 md:pb-24">
-    <div class="max-w-site mx-auto reveal">
-      <div class="text-center mb-10">
-        <h2 class="font-heading text-4xl md:text-5xl font-normal gold-line-center">Good people. Magnetic energy. <span class="italic" style="color:#9FB4FF;">Beautiful&nbsp;possibilities.</span></h2>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light max-w-2xl mx-auto mt-8">You may arrive among strangers or familiar faces, but never random ones. Everyone here chose to invest in loving better and to celebrate with their whole&nbsp;heart.</p>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light max-w-2xl mx-auto mt-4">There&rsquo;s something sexy about being surrounded by people who are curious, open-hearted, and genuinely interested in getting to know you. The conversations go deeper. The flirting gets playful. The chemistry might surprise&nbsp;you.</p>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light max-w-2xl mx-auto mt-4">By New Year&rsquo;s morning, you&rsquo;ve shared more than a party. You&rsquo;ve laughed together, danced together, and crossed into 2027 side by side. Some of these connections may become friendships, creative collaborations, or something deliciously&nbsp;unexpected.</p>
-        <p class="font-heading italic text-white text-xl mt-6">This is the company you want to&nbsp;keep.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-3 md:gap-4">
-        <a href="/gallery/love-immersion-viii/" class="nye-tile h-[240px] md:h-[360px]"><img src="https://photos.wedeepen.com/love-immersion-viii/full/6836de32655090a0.webp" class="nye-flip" style="object-position: 10% center;" alt="Christina laughing with two guests during a practice" loading="lazy"></a>
-        <a href="/gallery/love-immersion-viii/" class="nye-tile h-[240px] md:h-[360px]"><img src="https://photos.wedeepen.com/love-immersion-viii/full/8d27c50d8dea9ed3.webp" alt="Friends holding space for a woman as she rests" loading="lazy"></a>
-        <a href="/gallery/love-immersion-viii/" class="nye-tile h-[240px] md:h-[360px]"><img src="https://photos.wedeepen.com/love-immersion-viii/full/50f074d9bef749e6.webp" style="object-position: 45% center;" alt="Laughing while writing love notes" loading="lazy"></a>
-      </div>
+    <div class="stuck rv">
+      <p class="big-say">Most people get stuck in one stage. Some can’t believe there’s enough. Some can’t get moving. Some can’t let go. And some can’t let themselves receive.</p>
+      <p class="say-sub">Which one is yours?</p>
     </div>
-  </section>
 
-  <!-- VIDEO -->
-  <section class="bg-ink px-6 pb-16 md:pb-24">
-    <div class="max-w-4xl mx-auto reveal grid md:grid-cols-2 gap-10 items-center">
-      <div class="text-center md:text-left">
-        <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">Feel the vibe</p>
-        <h2 class="font-heading text-4xl md:text-5xl font-normal leading-tight">This is what WeDeepen looks like <span class="italic" style="color:#9FB4FF;">fully&nbsp;alive.</span></h2>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light mt-6">A few seconds from a recent gathering. Now picture it in a mansion, on New Year&rsquo;s&nbsp;Eve.</p>
-        <div class="mt-8 hidden md:block"><button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button></div>
+  </div>
+</section>
+
+<!-- VIBE -->
+<section class="notes dark">
+  <div class="wrap wide">
+    <div class="vibe">
+      <div class="vibe-copy rv">
+        <p class="eyebrow left">Feel the vibe</p>
+        <h2 class="stack left"><span>This is what</span> <span>WeDeepen looks</span> <span>like <em>fully alive.</em></span></h2>
+        <p class="pod-sub">A few seconds from a recent gathering. Now picture it in a mansion, on New Year’s Eve.</p>
+        <button type="button" class="btn ag-trigger hide-sm">Sign Me Up</button>
       </div>
-      <div class="mx-auto w-full max-w-[300px] rounded-2xl overflow-hidden" style="aspect-ratio: 9 / 16; border: 1px solid rgba(224,188,120,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
-        <button type="button" id="vibe-play" data-yt="_7Zx-du47yM" class="relative block w-full h-full group" aria-label="Play the video: the vibe of the WeDeepen community">
-          <img src="/images/nye/vibe-cover.jpg" alt="" class="w-full h-full object-cover" loading="lazy">
-          <span class="absolute inset-x-0 top-0 h-24" style="background:linear-gradient(180deg,rgba(0,0,0,0.55),transparent);" aria-hidden="true"></span>
-          <span class="absolute inset-x-0 bottom-0 h-28" style="background:linear-gradient(0deg,rgba(0,0,0,0.5),transparent);" aria-hidden="true"></span>
-          <span class="absolute top-3 left-3 flex items-center gap-1.5 text-white font-semibold text-lg tracking-tight" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="#fff"><path d="M17.8 9.6 16 8.6l1.4-.8a3.6 3.6 0 0 0-3.5-6.3L6.9 5.3a3.6 3.6 0 0 0 .1 6.3l1.8 1-1.4.8a3.6 3.6 0 0 0 3.5 6.3l7-3.8a3.6 3.6 0 0 0-.1-6.3zM10 15V9l5 3z"/></svg>Shorts
-          </span>
-          <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="w-20 h-20 transition group-hover:scale-110" style="filter:drop-shadow(0 6px 18px rgba(0,0,0,0.45));"><path fill="#FF0033" d="M17.8 9.6 16 8.6l1.4-.8a3.6 3.6 0 0 0-3.5-6.3L6.9 5.3a3.6 3.6 0 0 0 .1 6.3l1.8 1-1.4.8a3.6 3.6 0 0 0 3.5 6.3l7-3.8a3.6 3.6 0 0 0-.1-6.3z"/><path fill="#fff" d="M10 15V9l5 3z"/></svg>
-          </span>
-          <span class="absolute left-3 right-3 bottom-4 text-left" aria-hidden="true">
-            <span class="flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-white flex items-center justify-center overflow-hidden"><img src="/images/wedeepen-mark.png" alt="" class="w-6 h-6 object-contain"></span><span class="text-white text-sm font-semibold">WeDeepen</span></span>
-            <span class="block text-white text-[15px] font-medium mt-2">Vibe of WeDeepen Community</span>
-          </span>
+      <div class="phone rv" id="vibe" style="--d:.1s">
+        <button type="button" class="poster" aria-label="Play the video: the vibe of the WeDeepen community">
+          <img src="img/vibe-cover-2.webp" alt="" loading="lazy">
+          <span class="play big" aria-hidden="true"></span>
         </button>
       </div>
     </div>
-  </section>
 
-  <!-- TESTIMONIALS -->
-  <section id="love-notes" class="bg-ink px-6 pb-20 md:pb-28">
-    <div class="max-w-site mx-auto reveal">
-      <div class="text-center mb-10">
-        <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">Love Notes from Past Gatherings</p>
-        <p><a href="/reviews/" class="inline-flex items-center gap-2 text-white/75 hover:text-white text-sm transition-colors"><span style="color:#E0BC78;letter-spacing:0.1em;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.0 on Google &middot; 26 reviews</span></a></p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5 items-stretch max-w-5xl mx-auto">
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;I was nervous about coming alone, but I&rsquo;m leaving with lifelong friends.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Love Immersion participant</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;The party at the end was just the best time! I left with resources, books, friends, feeling comfortable and close with everyone.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Christine Smith, Google review</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;We came as total strangers and left as friends with deep connections. Highly recommend this for singles, couples and anyone willing to open their hearts and minds.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Hayley Foster, Google review</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;I didn&rsquo;t think I belonged. But within a day, I felt flooded with love. I felt home.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Eva Mullen</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;I&rsquo;m lighter, more playful, and more myself than ever.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Josh, Love Immersion participant</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;In just 72 hours, I felt more belonging than I have in two years after moving to a new city. This was the best investment I&rsquo;ve ever made in myself.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Roza, Dallas, TX</figcaption>
-        </figure>
-      </div>
-      <div id="more-notes" class="hidden grid md:grid-cols-3 gap-5 items-stretch max-w-5xl mx-auto mt-5">
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;It is where I met so many of my close friends&hellip; women who became my sisters, men who became safe, and the love of my life.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Ilanit M.</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;I brought my skepticism with me and reached out anyway, and I&rsquo;m so glad I did.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Rex Loyer, Google review</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;I&rsquo;ve been to countless personal growth events, but nothing compares to this. The trust, connection, and transformation were beyond words.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Allan H., Love Immersion participant</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;Wow! What a powerful experience!&hellip; So glad I invested the time and money. I feel so free!&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Colleen Schell, Google review</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;I never felt so held and supported in my life. In just three days, I felt more love than I ever imagined possible.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Dorota, Love Immersion participant</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;Some of the best work in the love/intimacy space, and I&rsquo;ve experienced quite a bit.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Jordan Maurice Bowditch, Google review</figcaption>
-        </figure>
-      </div>
-      <div class="text-center mt-10">
-        <button type="button" id="more-notes-btn" aria-controls="more-notes" aria-expanded="false" class="inline-flex items-center gap-2 rounded-full border border-[#E0BC78]/60 text-[#E0BC78] hover:bg-[#E0BC78]/10 text-sm font-semibold px-6 py-3 transition">Read more love notes</button>
-        <p class="mt-4"><a href="/reviews/" target="_blank" rel="noopener" class="text-white/60 hover:text-white text-sm underline underline-offset-4">See all 114 reviews &rarr;</a></p>
-      </div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="itin cream" id="itinerary">
+  <div class="wrap">
+    <p class="eyebrow rv">Tentative Itinerary</p>
+    <h2 class="stack rv"><span>Here’s how the</span> <span><em>magic unfolds.</em></span></h2>
+    <p class="sub rv">Structure, play, stillness, and celebration. The flow may shift as the celebration unfolds.</p>
+    <div class="toggle rv" role="tablist" aria-label="Days">
+      <button type="button" role="tab" id="day-tab-0" aria-controls="day-0" aria-selected="true"><b>Wed, Dec 30</b>The Egg</button>
+      <button type="button" role="tab" id="day-tab-1" aria-controls="day-1" aria-selected="false" tabindex="-1"><b>Thu, Dec 31</b>New Year’s Eve</button>
+      <button type="button" role="tab" id="day-tab-2" aria-controls="day-2" aria-selected="false" tabindex="-1"><b>Fri, Jan 1</b>First Flight</button>
     </div>
-  </section>
-
-  <!-- SCHEDULE -->
-  <section id="schedule" class="py-20 md:py-28 px-6" style="background: linear-gradient(180deg, #070B1F 0%, #0E1636 100%);">
-    <div class="max-w-site mx-auto reveal">
-      <div class="text-center mb-14">
-        <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">Tentative Itinerary</p>
-        <h2 class="font-heading text-4xl md:text-5xl font-normal gold-line-center">Here&rsquo;s how the magic <span class="italic" style="color:#9FB4FF;">unfolds.</span></h2>
-        <p class="text-white/55 text-sm md:text-base mt-8">Structure, play, stillness, and celebration. The flow may shift as the celebration&nbsp;unfolds.</p>
-      </div>
-      <div role="tablist" aria-label="Itinerary by day" class="grid grid-cols-3 gap-2 md:gap-3 max-w-2xl mx-auto mb-6">
-        <button type="button" role="tab" id="day-tab-0" aria-controls="day-panel-0" aria-selected="true" class="nye-daytab"><span class="block text-xs tracking-[0.2em] uppercase">Wed, Dec&nbsp;30</span><span class="block font-heading text-lg md:text-xl mt-0.5">The Egg</span></button>
-        <button type="button" role="tab" id="day-tab-1" aria-controls="day-panel-1" aria-selected="false" class="nye-daytab"><span class="block text-xs tracking-[0.2em] uppercase">Thu, Dec&nbsp;31</span><span class="block font-heading text-lg md:text-xl mt-0.5">New Year&rsquo;s Eve</span></button>
-        <button type="button" role="tab" id="day-tab-2" aria-controls="day-panel-2" aria-selected="false" class="nye-daytab"><span class="block text-xs tracking-[0.2em] uppercase">Fri, Jan&nbsp;1</span><span class="block font-heading text-lg md:text-xl mt-0.5">First Flight</span></button>
-      </div>
-      <div class="max-w-2xl mx-auto">
-      <div role="tabpanel" id="day-panel-0" aria-labelledby="day-tab-0" class="nye-daypanel">
-        <div class="pillar-card rounded-2xl p-6 md:p-10">
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Dec 30 &middot; The Egg</p>
-          <h3 class="font-heading text-2xl md:text-3xl text-white mb-1">The Egg</h3>
-          <p class="text-white/50 text-sm mb-4">4:30pm to 9:45pm</p>
-          <ol>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">4:30pm</span><div><p class="text-white font-semibold">Arrive and settle in</p><p class="text-white/60 text-sm leading-relaxed mt-1">Check in, find your room, get&nbsp;comfortable.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">5:45pm</span><div><p class="text-white font-semibold">Meet and greet</p><p class="text-white/60 text-sm leading-relaxed mt-1">Meet each other and the agreements that free everyone to go all&nbsp;in.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">6:00pm</span><div><p class="text-white font-semibold">Opening</p><p class="text-white/60 text-sm leading-relaxed mt-1">The butterfly story begins at the dinner table, with a few reflective prompts and a guided&nbsp;visualization.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">6:35pm</span><div><p class="text-white font-semibold">Welcome dinner</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">7:35pm</span><div><p class="text-white font-semibold">Your universal blueprint</p><p class="text-white/60 text-sm leading-relaxed mt-1">Yossef&rsquo;s teaching on how you call in what you want, plus&nbsp;Q&amp;A.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">8:25pm</span><div><p class="text-white font-semibold">Paired energy practice</p><p class="text-white/60 text-sm leading-relaxed mt-1">Awaken the masculine and feminine within, one partner at a&nbsp;time.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">9:15pm</span><div><p class="text-white font-semibold">Integrate and close</p><p class="text-white/60 text-sm leading-relaxed mt-1">Share in small groups, then&nbsp;dance.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">9:45pm</span><div><p class="text-white font-semibold">Rest up</p><p class="text-white/60 text-sm leading-relaxed mt-1">Head home or to your&nbsp;room.</p></div></li>
-          </ol>
-        </div>
-      </div>
-      <div role="tabpanel" id="day-panel-1" aria-labelledby="day-tab-1" class="nye-daypanel">
-        <div class="pillar-card rounded-2xl p-6 md:p-10">
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Dec 31 &middot; Caterpillar, Chrysalis, Butterfly</p>
-          <h3 class="font-heading text-2xl md:text-3xl text-white mb-1">New Year&rsquo;s Eve</h3>
-          <p class="text-white/50 text-sm mb-4">8am through the night</p>
-          <ol>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">8:00am</span><div><p class="text-white font-semibold">Morning movement</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">8:30am</span><div><p class="text-white font-semibold">Breakfast</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">9:15am</span><div><p class="text-white font-semibold">The Caterpillar</p><p class="text-white/60 text-sm leading-relaxed mt-1">Desires, boundaries, and the Wheel of&nbsp;Consent.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">11:15am</span><div><p class="text-white font-semibold">Lunch and free time</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">12:30pm</span><div><p class="text-white font-semibold">The Chrysalis</p><p class="text-white/60 text-sm leading-relaxed mt-1">De-armoring and emotional&nbsp;release.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">3:00pm</span><div><p class="text-white font-semibold">Realign With Your North Star</p><p class="text-white/60 text-sm leading-relaxed mt-1">Anna&rsquo;s cold water ritual, opt-in. Hot tea and towels&nbsp;waiting.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">3:45pm</span><div><p class="text-white font-semibold">Rest and get gorgeous</p><p class="text-white/60 text-sm leading-relaxed mt-1">Shower, nap, dress in velvet or&nbsp;silk.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">5:45pm</span><div><p class="text-white font-semibold">The Butterfly: Vision</p><p class="text-white/60 text-sm leading-relaxed mt-1">Future pacing hypnosis with Melissa, then create your personal&nbsp;sigil.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">8:30pm</span><div><p class="text-white font-semibold">New Year&rsquo;s Eve dinner</p><p class="text-white/60 text-sm leading-relaxed mt-1">A feast together, then step into your&nbsp;as-if.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">10:00pm</span><div><p class="text-white font-semibold">Dance party</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">11:15pm</span><div><p class="text-white font-semibold">Midnight magick</p><p class="text-white/60 text-sm leading-relaxed mt-1">A guided practice that carries your vision into 2027 at midnight. Clothes stay&nbsp;on.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">Midnight</span><div><p class="text-white font-semibold">Dance into your as-if</p><p class="text-white/60 text-sm leading-relaxed mt-1">Then DJ Sharu takes&nbsp;over.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">Late</span><div><p class="text-white font-semibold">Party on</p><p class="text-white/60 text-sm leading-relaxed mt-1">Future Self Truth or Dare, and the communal lounge is open all&nbsp;night.</p></div></li>
-          </ol>
-        </div>
-      </div>
-      <div role="tabpanel" id="day-panel-2" aria-labelledby="day-tab-2" class="nye-daypanel">
-        <div class="pillar-card rounded-2xl p-6 md:p-10">
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Jan 1 &middot; First Flight</p>
-          <h3 class="font-heading text-2xl md:text-3xl text-white mb-1">First Flight</h3>
-          <p class="text-white/50 text-sm mb-4">Out the door by 9:40am</p>
-          <ol>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">7:30am</span><div><p class="text-white font-semibold">Wake up and pack</p><p class="text-white/60 text-sm leading-relaxed mt-1">Coffee and&nbsp;snacks.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">8:00am</span><div><p class="text-white font-semibold">Gentle morning movement</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">8:20am</span><div><p class="text-white font-semibold">First Flight</p><p class="text-white/60 text-sm leading-relaxed mt-1">Reflect, integrate, and leave with practices to take home. Closing dance and&nbsp;blessing.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">9:40am</span><div><p class="text-white font-semibold">Out the door</p><p class="text-white/60 text-sm leading-relaxed mt-1">Into&nbsp;2027.</p></div></li>
-          </ol>
-        </div>
-      </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PHOTO STRIP -->
-  <section class="px-6 py-4 md:py-8" style="background:#0E1636;">
-    <div class="max-w-site mx-auto grid grid-cols-3 gap-3 md:gap-4 reveal">
-      <a href="/gallery/love-immersion-viii/" class="nye-tile h-[130px] sm:h-[200px] md:h-[280px]"><img src="https://photos.wedeepen.com/love-immersion-viii/full/3ebbe44953ebe951.webp" alt="Two friends laughing mid-practice" loading="lazy"></a>
-      <a href="/gallery/love-immersion-viii/" class="nye-tile h-[130px] sm:h-[200px] md:h-[280px]"><img src="https://photos.wedeepen.com/love-immersion-viii/full/0a696c43424b0437.webp" alt="A couple dancing close by the fireplace" loading="lazy"></a>
-      <a href="/gallery/love-immersion-viii/" class="nye-tile h-[130px] sm:h-[200px] md:h-[280px]"><img src="https://photos.wedeepen.com/love-immersion-viii/full/7d94797754833802.webp" class="nye-flip" alt="A moment of connection" loading="lazy"></a>
-    </div>
-  </section>
-
-  <!-- HOSTS -->
-  <section id="hosts" class="py-20 md:py-28 px-6 bg-ink">
-    <div class="max-w-site mx-auto reveal">
-      <div class="text-center mb-12">
-        <h2 class="font-heading text-4xl md:text-5xl font-normal gold-line-center">Your Guides for <span class="italic" style="color:#9FB4FF;">New Year&rsquo;s</span></h2>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light max-w-xl mx-auto mt-8">Three guides holding the space, so you can let go and&nbsp;play.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5 items-stretch max-w-5xl mx-auto">
-        <div class="pillar-card rounded-2xl overflow-hidden text-center flex flex-col">
-          <img src="/images/strategists/christina-weber.jpg" alt="Christina Weber" loading="lazy" class="w-full aspect-[4/5] object-cover object-top">
-          <div class="p-6 md:p-7 flex flex-col flex-1">
-            <h3 class="font-heading text-2xl md:text-3xl text-white mb-2">Christina Weber</h3>
-            <p class="text-gold text-sm font-medium leading-snug mb-2">Love Strategist and Founder of WeDeepen</p>
-            <p class="text-white/60 text-sm leading-relaxed flex-1">Guiding the Evolution of the Relationship Industry</p>
-            <a href="https://www.instagram.com/christinaweber/" target="_blank" rel="noopener" class="inline-block text-gold text-sm font-semibold mt-4 hover:underline">@christinaweber</a>
-          </div>
-        </div>
-        <div class="pillar-card rounded-2xl overflow-hidden text-center flex flex-col">
-          <img src="/images/strategists/yossef-sagi.jpg" alt="Yossef Sagi" loading="lazy" class="w-full aspect-[4/5] object-cover object-top">
-          <div class="p-6 md:p-7 flex flex-col flex-1">
-            <h3 class="font-heading text-2xl md:text-3xl text-white mb-2">Yossef Sagi</h3>
-            <p class="text-gold text-sm font-medium leading-snug mb-2">Master Coach and Intimacy Guide</p>
-            <p class="text-white/60 text-sm leading-relaxed flex-1">Deep Connection, Trust, and Embodied Partnership</p>
-            <a href="https://www.instagram.com/yossefsagi/" target="_blank" rel="noopener" class="inline-block text-gold text-sm font-semibold mt-4 hover:underline">@yossefsagi</a>
-          </div>
-        </div>
-        <div class="pillar-card rounded-2xl overflow-hidden text-center flex flex-col">
-          <img src="/images/nye/melissa-d.jpg" alt="Melissa D." loading="lazy" class="w-full aspect-[4/5] object-cover object-top">
-          <div class="p-6 md:p-7 flex flex-col flex-1">
-            <h3 class="font-heading text-2xl md:text-3xl text-white mb-2">Melissa D.</h3>
-            <p class="text-gold text-sm font-medium leading-snug mb-2">Sexological Bodyworker and Hypnotherapist</p>
-            <p class="text-white/60 text-sm leading-relaxed flex-1">Founder of BodyJoy Intimacy School &amp; Sensuous Society</p>
-            <a href="https://www.instagram.com/bodyjoyintimacyschool/" target="_blank" rel="noopener" class="inline-block text-gold text-sm font-semibold mt-4 hover:underline">@bodyjoyintimacyschool</a>
-          </div>
-        </div>
-      </div>
-      <div class="max-w-5xl mx-auto mt-10">
-        <p class="text-center text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-5">Also joining&nbsp;us</p>
-        <div class="grid md:grid-cols-3 gap-5">
-          <div class="pillar-card rounded-2xl p-5 flex items-start gap-4 text-left">
-            <img src="/images/nye/anna-magulyan.jpg?v=3" alt="Anna Magulyan" loading="lazy" width="96" height="96" class="w-24 h-24 rounded-full object-cover flex-shrink-0">
-            <div>
-              <h3 class="font-heading text-xl text-white">Anna Magulyan</h3>
-              <p class="text-gold text-sm font-medium leading-snug mt-0.5">Realign With Your North Star: A Sacred Cold Water&nbsp;Ritual</p>
-              <p class="text-white/60 text-sm leading-relaxed mt-1">A 45-minute ritual inspired by Misogi, the ancient Japanese practice of purification, weaving visualization, breath, mantra, movement, and music as you step into 2027 fully alive. Fully opt-in: pour cold water over yourself, or stay with the breath and movement. Towels&nbsp;provided.</p>
-              <a href="https://www.instagram.com/anna.magulyan/" target="_blank" rel="noopener" class="inline-block text-gold text-sm font-semibold mt-2 hover:underline">@anna.magulyan</a>
-            </div>
-          </div>
-          <div class="pillar-card rounded-2xl p-5 flex items-start gap-4 text-left">
-            <img src="/images/nye/dj-sharu.jpg?v=2" alt="DJ Sharu" loading="lazy" width="96" height="96" class="w-24 h-24 rounded-full object-cover flex-shrink-0">
-            <div>
-              <h3 class="font-heading text-xl text-white">DJ Sharu</h3>
-              <p class="text-gold text-sm font-medium leading-snug mt-0.5">New Year&rsquo;s Eve DJ</p>
-              <p class="text-white/60 text-sm leading-relaxed mt-1">On rotation at ecstatic dances worldwide since 2011, with bass-heavy journeys and a Vedic astrologer&rsquo;s sense of&nbsp;timing.</p>
-              <p class="mt-2 text-sm"><a href="https://www.instagram.com/sharusoulvision/" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">@sharusoulvision</a> <span class="text-white/30">&middot;</span> <a href="https://soundcloud.com/sharu-us" target="_blank" rel="noopener" class="text-gold font-semibold hover:underline">SoundCloud</a></p>
-            </div>
-          </div>
-          <div class="pillar-card rounded-2xl p-5 flex items-start gap-4 text-left">
-            <img src="/images/nye/allison-powers.jpg" alt="Allison Powers" loading="lazy" width="96" height="96" class="w-24 h-24 rounded-full object-cover flex-shrink-0">
-            <div>
-              <h3 class="font-heading text-xl text-white">Allison Powers</h3>
-              <p class="text-gold text-sm font-medium leading-snug mt-0.5">Photographer and Filmmaker</p>
-              <p class="text-white/60 text-sm leading-relaxed mt-1">Capturing the whole celebration, so you can stay fully present and still take the magic&nbsp;home.</p>
-              <a href="https://www.instagram.com/alli_empowers/" target="_blank" rel="noopener" class="inline-block text-gold text-sm font-semibold mt-2 hover:underline">@alli_empowers</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="text-center mt-12"><button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button></div>
-    </div>
-  </section>
-
-  <!-- AGREEMENTS -->
-  <section id="agreements" class="py-20 md:py-28 px-6" style="background: linear-gradient(180deg, #070B1F 0%, #0E1636 100%);">
-    <div class="max-w-3xl mx-auto reveal">
-      <div class="text-center mb-10">
-        <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">Agreements</p>
-        <h2 class="font-heading text-4xl md:text-5xl font-normal gold-line-center">Freedom feels better <span class="italic" style="color:#9FB4FF;">with&nbsp;care.</span></h2>
-        <div class="text-white/70 text-base md:text-lg leading-relaxed font-light space-y-4 mt-8">
-          <p>The magic of a WeDeepen gathering comes from how you show up for yourself and one another.</p>
-          <p>These shared agreements are part of what makes this celebration so special. Imagine being surrounded by people who value friendship, practice love, own their sh*t, and know how to have a ridiculously good time.</p>
-          <p class="text-white">Here&rsquo;s what you&rsquo;re saying yes to.</p>
-        </div>
-      </div>
-      <div class="pillar-card rounded-2xl p-6 md:p-8">
-        <ol>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">1</span><div><p class="text-white font-semibold">High on life. 100% substance-free.</p><p class="text-white/60 text-sm leading-relaxed mt-1">You&rsquo;re bringing your own natural chemistry! No alcohol, cannabis, psychedelics, or recreational substances from arrival on Dec 30 through departure on Jan 1.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">2</span><div><p class="text-white font-semibold">Come ready to celebrate.</p><p class="text-white/60 text-sm leading-relaxed mt-1">Fasting, ceremonies, plant medicine, cleansing, or deep healing work are best completed before you arrive, with plenty of time to integrate. Then come enjoy the fruits of your inner work and have some serious fun!</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">3</span><div><p class="text-white font-semibold">Friends first. Love always wins.</p><p class="text-white/60 text-sm leading-relaxed mt-1">The best connections begin with genuine curiosity. Get to know each other. Flirt if the sparks fly. Celebrate couples in love, honor their partnerships, and cheer each other on. Be the kind of friend you&rsquo;d love to have.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">4</span><div><p class="text-white font-semibold">Be here for all of it.</p><p class="text-white/60 text-sm leading-relaxed mt-1">From the opening circle to the last dance, give yourself the gift of being fully present. Put your phone away during sessions. The memories are yours to make.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">5</span><div><p class="text-white font-semibold">Keep the magic sacred.</p><p class="text-white/60 text-sm leading-relaxed mt-1">What&rsquo;s shared personally stays private. Ask before photographing or posting anyone, and respect their answer. Some moments are even sweeter when they&rsquo;re just yours.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">6</span><div><p class="text-white font-semibold">Own your sh*t. Love yourself through it.</p><p class="text-white/60 text-sm leading-relaxed mt-1">You&rsquo;re the CEO of your emotional landscape. Honor your needs, speak your truth with kindness, and take responsibility for your experience. All feelings are welcome, and you&rsquo;re responsible for how you express them.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">7</span><div><p class="text-white font-semibold">Bring your sense of humor. And your heart.</p><p class="text-white/60 text-sm leading-relaxed mt-1">Life is one big rom-com, and you&rsquo;re the star. Laugh at yourself, give others the benefit of the doubt, and celebrate each other&rsquo;s wins. Bring the kind of energy you&rsquo;d love to be surrounded by.</p></div></li>
-          <li class="flex gap-4 py-4 border-b border-white/10 last:border-0"><span class="nye-time">8</span><div><p class="text-white font-semibold">Treat the mansion like it&rsquo;s yours. In the best way.</p><p class="text-white/60 text-sm leading-relaxed mt-1">Enjoy this beautiful home and care for it as you would your own. Respect the property, follow the house rules, and be ready to depart by 9:40am on Jan 1.</p></div></li>
+    <div class="day-card rv">
+      <div class="day" role="tabpanel" id="day-0" aria-labelledby="day-tab-0">
+        <div class="day-head"><p class="kick">Dec 30 · The Egg</p><h3>The Egg</h3><p>4:30pm to 9:45pm</p></div>
+        <ol class="sched">
+          <li><time>4:30pm</time><div><h4>Arrive and settle in</h4><p>Check in, find your room, get comfortable.</p></div></li>
+          <li><time>5:45pm</time><div><h4>Meet and greet</h4><p>Meet each other and the agreements that free everyone to go all in.</p></div></li>
+          <li><time>6:00pm</time><div><h4>Opening</h4><p>The butterfly story begins at the dinner table, with a few reflective prompts and a guided visualization.</p></div></li>
+          <li><time>6:35pm</time><div><h4>Welcome dinner</h4></div></li>
+          <li><time>7:35pm</time><div><h4>Your universal blueprint</h4><p>Yossef’s teaching on how you call in what you want, plus Q&amp;A.</p></div></li>
+          <li><time>8:25pm</time><div><h4>Paired energy practice</h4><p>Awaken the masculine and feminine within, one partner at a time.</p></div></li>
+          <li><time>9:15pm</time><div><h4>Integrate and close</h4><p>Share in small groups, then dance.</p></div></li>
+          <li><time>9:45pm</time><div><h4>Rest up</h4><p>Head home or to your room.</p></div></li>
         </ol>
       </div>
-      <p class="font-heading italic text-white text-xl md:text-2xl text-center mt-10">The magic is in what you create&nbsp;together.</p>
-    </div>
-  </section>
-
-  <!-- VENUE -->
-  <section class="py-20 md:py-28 px-6" style="background: linear-gradient(180deg, #070B1F 0%, #0E1636 100%);">
-    <div class="max-w-3xl mx-auto text-center reveal">
-      <div id="havan-carousel" class="relative rounded-2xl overflow-hidden shadow-2xl mb-4" style="aspect-ratio: 3/2;">
-        <div class="hc-track flex h-full transition-transform duration-500 ease-out" style="will-change: transform;">
-          <img src="/images/nye/gatsby-helipad-dusk.webp" width="1440" height="1080" alt="The Gatsby Mansion at dusk, lit up from the front lawn" loading="eager" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-entrance-night.webp" width="1440" height="962" alt="The front entrance at night" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-foyer-piano.webp" width="1440" height="958" alt="The marble foyer with a grand piano" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-aerial.webp" width="1440" height="1080" alt="Aerial view of the estate" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-pool-twilight.webp" width="1440" height="1080" alt="The pool and back of the mansion at twilight" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-living-spiral.webp" width="1440" height="958" alt="The living room with its spiral staircase" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-upper-gallery.webp" width="1440" height="958" alt="The upstairs gallery overlooking the living room" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-foyer-balcony.webp" width="1440" height="958" alt="The foyer seen from the upstairs balcony" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-lobby-bar.webp" width="1440" height="958" alt="The lobby with its champagne cart and grand piano" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-dining.webp" width="1440" height="958" alt="The formal dining room" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-theater.webp" width="1440" height="959" alt="The private theater" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-game-room.webp" width="1440" height="960" alt="The game room" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-games-room.webp" width="1440" height="958" alt="The games room with shuffleboard, air hockey and arcade games" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-basement-lounge.webp" width="1440" height="958" alt="The basement lounge" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-garage-lounge.webp" width="1440" height="958" alt="The garage lounge with a vintage car and arcade games" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/gatsby-string-lights.webp" width="1440" height="960" alt="The patio under string lights" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-        </div>
-        <button type="button" class="hc-prev absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center text-white transition hover:scale-105" style="background: rgba(26,26,26,0.55); backdrop-filter: blur(4px);" aria-label="Previous photo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <button type="button" class="hc-next absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center text-white transition hover:scale-105" style="background: rgba(26,26,26,0.55); backdrop-filter: blur(4px);" aria-label="Next photo">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
+      <div class="day" role="tabpanel" id="day-1" aria-labelledby="day-tab-1" hidden>
+        <div class="day-head"><p class="kick">Dec 31 · Caterpillar, Chrysalis, Butterfly</p><h3>New Year’s Eve</h3><p>8am through the night</p></div>
+        <ol class="sched">
+          <li><time>8:00am</time><div><h4>Morning movement</h4></div></li>
+          <li><time>8:30am</time><div><h4>Breakfast</h4></div></li>
+          <li><time>9:15am</time><div><h4>The Caterpillar</h4><p>Desires, boundaries, and the Wheel of Consent.</p></div></li>
+          <li><time>11:15am</time><div><h4>Lunch and free time</h4></div></li>
+          <li><time>12:30pm</time><div><h4>The Chrysalis</h4><p>De-armoring and emotional release.</p></div></li>
+          <li><time>3:00pm</time><div><h4>Realign With Your North Star</h4><p>Anna’s cold water ritual, opt-in. Hot tea and towels waiting.</p></div></li>
+          <li><time>3:45pm</time><div><h4>Rest and get gorgeous</h4><p>Shower, nap, dress in velvet or silk.</p></div></li>
+          <li><time>5:45pm</time><div><h4>The Butterfly: Vision</h4><p>Future pacing hypnosis with Melissa, then create your personal sigil.</p></div></li>
+          <li><time>8:30pm</time><div><h4>New Year’s Eve dinner</h4><p>A feast together, then step into your as-if.</p></div></li>
+          <li><time>10:00pm</time><div><h4>Dance party</h4></div></li>
+          <li><time>11:15pm</time><div><h4>Midnight magick</h4><p>A guided practice that carries your vision into 2027 at midnight. Clothes stay on.</p></div></li>
+          <li class="midnight"><time>Midnight</time><div><h4>Dance into your as-if</h4><p>Then DJ Sharu takes over.</p></div></li>
+          <li><time>Late</time><div><h4>Party on</h4><p>Future Self Truth or Dare, and the communal lounge is open all night.</p></div></li>
+        </ol>
       </div>
-      <div class="hc-dots flex items-center justify-center gap-2 mb-10" role="group" aria-label="Choose a slide"></div>
-      <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">The Venue</p>
-      <h2 class="font-heading text-4xl md:text-5xl font-normal mb-6">The Gatsby Mansion</h2>
-      <p class="text-white/65 text-lg mb-6">Austin, TX</p>
-      <p class="font-heading italic text-white text-xl md:text-2xl mb-4">Oh, we&rsquo;re going to have some fun&nbsp;here.</p>
-      <p class="text-white/65 text-base leading-relaxed mb-2">A private Austin estate, all ours for the celebration. A pool, a theater, a game room, and plenty of beautiful spaces to get lost in conversation.</p>
-      <p class="text-white/65 text-base leading-relaxed mb-10">Picture yourself here, surrounded by incredible people, making memories as you ring in&nbsp;2027.</p>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto text-left">
-        <div class="pillar-card rounded-xl p-5 text-center">
-          <p class="text-gold text-xs uppercase tracking-wider mb-2">The Egg</p>
-          <p class="text-white font-semibold">Dec 30, 4:30 to 9:45pm</p>
-        </div>
-        <div class="pillar-card rounded-xl p-5 text-center">
-          <p class="text-gold text-xs uppercase tracking-wider mb-2">NYE</p>
-          <p class="text-white font-semibold">Dec 31, 8am on</p>
-        </div>
-        <div class="pillar-card rounded-xl p-5 text-center">
-          <p class="text-gold text-xs uppercase tracking-wider mb-2">Guests</p>
-          <p class="text-white font-semibold">30 max</p>
-        </div>
-        <div class="pillar-card rounded-xl p-5 text-center">
-          <p class="text-gold text-xs uppercase tracking-wider mb-2">Vibe</p>
-          <p class="text-white font-semibold">Fully alive. Substance-free.</p>
-        </div>
-      </div>
-      <p class="text-white/45 text-xs italic mt-8">Venue photos courtesy of the Gatsby Mansion.</p>
-
-      <div id="rooms" class="mt-20 scroll-mt-24">
-        <p class="text-gold text-sm tracking-[0.2em] uppercase font-medium mb-4">Stay overnight &middot; Accommodations available</p>
-        <h2 class="font-heading text-4xl md:text-5xl font-normal mb-6">Wake up in the <span class="italic" style="color:#9FB4FF;">mansion.</span></h2>
-        <p class="text-white/65 text-base md:text-lg leading-relaxed mb-8">Add a private bedroom when you check out and stay both nights, Dec 30 to Jan&nbsp;1. Most sleep two, and there are only&nbsp;ten.</p>
-      </div>
-      <div id="rooms-carousel" class="relative rounded-2xl overflow-hidden shadow-2xl mb-4" style="aspect-ratio: 3/2;">
-        <div class="hc-track flex h-full transition-transform duration-500 ease-out" style="will-change: transform;">
-          <img src="/images/nye/room-king-suite-pool-table.webp" width="1200" height="800" alt="A king suite with its own pool table and fireplace" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-king-teal.webp" width="1200" height="800" alt="A king bedroom with a velvet headboard and treetop views" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-suite-balcony.webp" width="1200" height="800" alt="A private balcony looking out over the trees" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-jazz-lounge.webp" width="1200" height="800" alt="A jazz-themed bedroom with a velvet sofa" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-art-king.webp" width="1200" height="800" alt="A bright bedroom with bold art" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-portrait-queen.webp" width="1200" height="800" alt="A bedroom with a portrait and a balcony" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-navy-ceiling.webp" width="1200" height="800" alt="A queen bedroom under a navy ceiling" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-room10-two-fulls.webp" width="1200" height="802" alt="Room 10, with two full beds and its own bathroom" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-seating-level3.webp" width="1200" height="802" alt="The 3rd-floor seating area" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-bath-deco.webp" width="1200" height="802" alt="A bathroom with gold art-deco wallpaper" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-bath-red.webp" width="1200" height="802" alt="A bathroom with a red ceiling and bold wallpaper" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-          <img src="/images/nye/room-bath-gold-mirror.webp" width="1200" height="802" alt="A bright bathroom with a gold mirror" loading="lazy" draggable="false" class="w-full h-full object-cover flex-shrink-0 select-none">
-        </div>
-        <button type="button" class="hc-prev absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center text-white transition hover:scale-105" style="background: rgba(26,26,26,0.55); backdrop-filter: blur(4px);" aria-label="Previous bedroom">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <button type="button" class="hc-next absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center text-white transition hover:scale-105" style="background: rgba(26,26,26,0.55); backdrop-filter: blur(4px);" aria-label="Next bedroom">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="hc-dots flex items-center justify-center gap-2 mb-8" role="group" aria-label="Choose a bedroom photo"></div>
-      <div class="pillar-card rounded-2xl p-6 md:p-8 max-w-xl mx-auto">
-        <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Private bedroom add-on</p>
-        <p class="font-heading text-3xl md:text-4xl text-white">$745 to $2,195</p>
-        <p class="text-white/60 text-sm mt-2">For both nights, per room. Choose yours on the ticket page, right after your&nbsp;ticket.</p>
-        <div class="mt-6"><button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button></div>
-      </div>
-
-      <div class="mt-14 max-w-xl mx-auto">
-        <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Find your room</p>
-        <p class="text-white/65 text-base mb-6">The room numbers match the bedrooms on the ticket&nbsp;page. Prices are for both nights.</p>
-        <div role="tablist" aria-label="Bedrooms by floor" class="grid grid-cols-3 gap-2 md:gap-3 mb-5">
-          <button type="button" role="tab" id="floor-tab-0" aria-controls="floor-panel-0" aria-selected="true" class="nye-floortab nye-daytab"><span class="block font-heading text-base md:text-lg">Main floor</span><span class="block text-xs text-white/50 mt-0.5">2 rooms</span></button>
-          <button type="button" role="tab" id="floor-tab-1" aria-controls="floor-panel-1" aria-selected="false" class="nye-floortab nye-daytab"><span class="block font-heading text-base md:text-lg">2nd floor</span><span class="block text-xs text-white/50 mt-0.5">5 rooms</span></button>
-          <button type="button" role="tab" id="floor-tab-2" aria-controls="floor-panel-2" aria-selected="false" class="nye-floortab nye-daytab"><span class="block font-heading text-base md:text-lg">3rd floor</span><span class="block text-xs text-white/50 mt-0.5">3 rooms</span></button>
-        </div>
-        <div class="pillar-card rounded-2xl p-4 md:p-6">
-          <div role="tabpanel" id="floor-panel-0" aria-labelledby="floor-tab-0" class="nye-floorpanel">
-            <img src="/images/nye/plan-main.webp" width="1100" height="1086" alt="Floor plan of the main floor with the bedrooms numbered" loading="lazy" class="w-full h-auto rounded-xl bg-[#ECECEC]">
-            <ul class="mt-5 text-left">
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 1</span>Green Light</span><span class="text-white/80 text-sm whitespace-nowrap">$1,095</span></li>
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 2</span>West Egg</span><span class="text-white/80 text-sm whitespace-nowrap">$1,095</span></li>
-            </ul>
-          </div>
-          <div role="tabpanel" id="floor-panel-1" aria-labelledby="floor-tab-1" class="nye-floorpanel">
-            <img src="/images/nye/plan-l2.webp" width="1100" height="886" alt="Floor plan of the 2nd floor with the bedrooms numbered" loading="lazy" class="w-full h-auto rounded-xl bg-[#ECECEC]">
-            <ul class="mt-5 text-left">
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 3</span>Deco</span><span class="text-white/80 text-sm whitespace-nowrap">$745</span></li>
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 4</span>East Egg</span><span class="text-white/80 text-sm whitespace-nowrap">$795</span></li>
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 5</span>Jazz</span><span class="text-white/80 text-sm whitespace-nowrap">$795</span></li>
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 6</span>Daisy</span><span class="text-white/80 text-sm whitespace-nowrap">$1,895</span></li>
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 7</span>Gatsby Suite</span><span class="text-white/80 text-sm whitespace-nowrap">$2,195</span></li>
-            </ul>
-          </div>
-          <div role="tabpanel" id="floor-panel-2" aria-labelledby="floor-tab-2" class="nye-floorpanel">
-            <img src="/images/nye/plan-l3.webp" width="1100" height="936" alt="Floor plan of the 3rd floor with the bedrooms numbered" loading="lazy" class="w-full h-auto rounded-xl bg-[#ECECEC]">
-            <ul class="mt-5 text-left">
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 8</span>Pearl</span><span class="text-white/80 text-sm whitespace-nowrap">$1,095</span></li>
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 9</span>Gold</span><span class="text-white/80 text-sm whitespace-nowrap">$1,095</span></li>
-              <li class="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/10 last:border-0"><span class="text-white"><span class="text-gold text-xs font-semibold tracking-wider uppercase mr-2">Room 10</span>Midnight</span><span class="text-white/80 text-sm whitespace-nowrap">$1,495</span></li>
-            </ul>
-          </div>
-        </div>
-        <p class="text-white/45 text-xs italic mt-4">The basement holds the game room and theater, no&nbsp;bedrooms.</p>
-      </div>
-      <p class="text-white/45 text-xs italic mt-6">Bedroom photos courtesy of the Gatsby Mansion. Rooms shown are a sample.</p>
-    </div>
-  </section>
-
-  <!-- PAST GALLERIES -->
-  <section class="py-20 md:py-28 px-6 bg-ink">
-    <div class="max-w-site mx-auto reveal">
-      <div class="text-center mb-10">
-        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-normal mb-4 gold-line-center">See the <span class="italic" style="color:#9FB4FF;">goodness</span> for yourself.</h2>
-        <p class="text-white/65 text-base md:text-lg leading-relaxed font-light max-w-xl mx-auto">Good people, big laughs, and the kind of connection that keeps you coming&nbsp;back.</p>
-        <p class="text-white/65 text-base md:text-lg leading-relaxed font-light max-w-xl mx-auto mt-3">Take a peek at the beautiful humans and memorable moments from our WeDeepen&nbsp;gatherings.</p>
-        <p class="text-white/45 text-sm mt-2">Photos from our recent gatherings.</p>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-4xl mx-auto">
-        <a href="/gallery/love-immersion-viii/" class="group block aspect-square overflow-hidden rounded-xl relative bg-charcoal">
-          <img src="https://photos.wedeepen.com/love-immersion-viii/thumb/c42d3cf2995ceca7.webp" alt="Love Immersion VIII" style="object-position: 65% center;" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent flex items-end p-3">
-            <div>
-              <p class="text-white font-heading text-sm md:text-base leading-tight">Love Immersion VIII</p>
-              <p class="text-white/55 text-xs mt-0.5">Oct 2026</p>
-            </div>
-          </div>
-        </a>
-        <a href="/gallery/wedeepen-in-person-august-2026/" class="group block aspect-square overflow-hidden rounded-xl relative bg-charcoal">
-          <img src="https://photos.wedeepen.com/wedeepen-in-person-august-2026/thumb/4a5ed1245eb0a646.webp" alt="WeDeepen In-Person" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent flex items-end p-3">
-            <div>
-              <p class="text-white font-heading text-sm md:text-base leading-tight">WeDeepen In-Person</p>
-              <p class="text-white/55 text-xs mt-0.5">Aug 2026</p>
-            </div>
-          </div>
-        </a>
-        <a href="/gallery/love-immersion-vii/" class="group block aspect-square overflow-hidden rounded-xl relative bg-charcoal">
-          <img src="https://photos.wedeepen.com/love-immersion-vii/thumb/88460298560e3452.webp" alt="Love Immersion VII" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent flex items-end p-3">
-            <div>
-              <p class="text-white font-heading text-sm md:text-base leading-tight">Love Immersion VII</p>
-              <p class="text-white/55 text-xs mt-0.5">Jun 2026</p>
-            </div>
-          </div>
-        </a>
-        <a href="/gallery/biohacking-love-may-2026/" class="group block aspect-square overflow-hidden rounded-xl relative bg-charcoal">
-          <img src="https://photos.wedeepen.com/biohacking-love-may-2026/thumb/e030ba18d7f3fa0c.webp" alt="Biohacking Love" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent flex items-end p-3">
-            <div>
-              <p class="text-white font-heading text-sm md:text-base leading-tight">Biohacking Love</p>
-              <p class="text-white/55 text-xs mt-0.5">May 2026</p>
-            </div>
-          </div>
-        </a>
-        <a href="/gallery/love-immersion-v/" class="group block aspect-square overflow-hidden rounded-xl relative bg-charcoal">
-          <img src="https://photos.wedeepen.com/love-immersion-v/thumb/WeDeepen_Love_Immersion_V_Allison_Powers_002.webp" alt="Love Immersion V" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent flex items-end p-3">
-            <div>
-              <p class="text-white font-heading text-sm md:text-base leading-tight">Love Immersion V</p>
-              
-            </div>
-          </div>
-        </a>
-        <a href="/gallery/love-immersion-march-2026/" class="group block aspect-square overflow-hidden rounded-xl relative bg-charcoal">
-          <img src="https://photos.wedeepen.com/love-immersion-march-2026/thumb/WeDeepen_Love_Immersion_VI_356.webp" alt="Love Immersion VI" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent flex items-end p-3">
-            <div>
-              <p class="text-white font-heading text-sm md:text-base leading-tight">Love Immersion VI</p>
-              <p class="text-white/55 text-xs mt-0.5">Mar 2026</p>
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="text-center mt-10">
-        <a href="/gallery/" class="btn-outline">See all photo galleries &rarr;</a>
+      <div class="day" role="tabpanel" id="day-2" aria-labelledby="day-tab-2" hidden>
+        <div class="day-head"><p class="kick">Jan 1 · First Flight</p><h3>First Flight</h3><p>Out the door by 9:40am</p></div>
+        <ol class="sched">
+          <li><time>7:30am</time><div><h4>Wake up and pack</h4><p>Coffee and snacks.</p></div></li>
+          <li><time>8:00am</time><div><h4>Gentle morning movement</h4></div></li>
+          <li><time>8:20am</time><div><h4>First Flight</h4><p>Reflect, integrate, and leave with practices to take home. Closing dance and blessing.</p></div></li>
+          <li><time>9:40am</time><div><h4>Out the door</h4><p>Into 2027.</p></div></li>
+        </ol>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- TICKETS -->
-  <section id="tickets" class="bg-ink py-20 md:py-28 px-6 scroll-mt-20">
-    <div class="max-w-3xl mx-auto reveal">
-      <a href="/gallery/love-immersion-viii/" class="nye-tile h-[220px] md:h-[320px] mb-12"><img src="https://photos.wedeepen.com/love-immersion-viii/full/95723f6bd40d5ecd.webp" style="object-position: center 35%;" alt="Two people laughing together under a blanket" loading="lazy"></a>
-      <div class="text-center mb-12">
-        <h2 class="font-heading text-4xl md:text-5xl font-normal mb-6 gold-line-center">Let&rsquo;s make this a New Year&rsquo;s <span class="italic" style="color:#9FB4FF;">to&nbsp;remember.</span></h2>
-        <p class="text-white/70 text-base md:text-lg leading-relaxed font-light max-w-xl mx-auto mt-8">Great people. A gorgeous mansion. Experiences that bring us closer. And a celebration we get to be fully present for.</p>
-        <p class="text-white/55 text-base mt-4">The party lasts until sunrise. What you choose at midnight lasts all year.</p>
-        <p class="text-white/55 text-base mt-2">Only 30 spots, and when they&rsquo;re gone, they&rsquo;re&nbsp;gone.</p>
-      </div>
-      <div class="grid md:grid-cols-2 gap-5 mb-10">
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;I spent years and significant resources on healing and biohacking, but the emotional breakthrough I experienced at the WeDeepen Love Immersion was on another level.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Karolina Stachniuk, Google review</figcaption>
-        </figure>
-        <figure class="pillar-card rounded-2xl p-6 md:p-8 text-left flex flex-col justify-between">
-          <blockquote class="font-heading italic text-white/90 text-lg leading-snug">&ldquo;100% recommend for both singles and couples&hellip; You find it quite easy to feel at home, and you are amongst people that genuinely care&hellip; Half or more come back!&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-5">Yarixa Ferrao, Google review</figcaption>
-        </figure>
-      </div>
-      <div class="rounded-2xl p-8 md:p-10" style="background: rgba(159,180,255,0.06); border: 1px solid rgba(159,180,255,0.35);">
-        <div class="eb-only text-center rounded-xl px-4 py-4 mb-8" style="background: rgba(224,188,120,0.12); border: 1px solid rgba(224,188,120,0.55);">
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold">Early bird &middot; Ends Nov 18</p>
-          <p class="text-white text-lg mt-1">Save $200 with code <strong>EARLYBIRD</strong></p>
-          <p class="text-white/65 text-sm mt-1">The code is filled in for you at checkout. Tap Apply. <span class="eb-countdown text-gold"></span></p>
-        </div>
-        <div class="bf-only text-center rounded-xl px-4 py-4 mb-8" style="background: rgba(224,188,120,0.12); border: 1px solid rgba(224,188,120,0.55);">
-          <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold">Black Friday &middot; Ends Nov 30</p>
-          <p class="text-white text-lg mt-1">50% off with code <strong>BLACKFRIDAY</strong></p>
-          <p class="text-white/65 text-sm mt-1">The code is filled in for you at checkout. Tap Apply. <span class="bf-countdown text-gold"></span></p>
-        </div>
-        <div class="text-center mb-9">
-          <div class="bf-hide font-heading text-5xl md:text-6xl text-white mb-2">$1,995</div>
-          <div class="bf-only font-heading text-5xl md:text-6xl text-white mb-2"><span class="text-white/40 text-3xl md:text-4xl align-middle" style="text-decoration:line-through;">$1,995</span> $997</div>
-          <p class="text-white/55 text-xs uppercase tracking-[0.22em]">Per Person</p>
-        </div>
-        <div class="w-12 h-px bg-white/15 mx-auto mb-6"></div>
-        <p class="text-center text-gold text-xs tracking-[0.2em] uppercase font-medium mb-6">What your ticket includes</p>
-        <ul class="space-y-5 max-w-xl mx-auto text-left">
-          <li class="flex gap-4"><span class="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:#C9A277;color:#070B1F;">&#10003;</span><div><p class="text-white font-semibold">The Gatsby Mansion, all yours for the celebration</p><p class="text-white/60 text-sm leading-relaxed mt-0.5">Dec 30 to Jan 1 at a gorgeous private Austin estate. Pool, hot tub, theater, game room, and plenty of beautiful spaces to get lost in&nbsp;conversation.</p></div></li>
-          <li class="flex gap-4"><span class="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:#C9A277;color:#070B1F;">&#10003;</span><div><p class="text-white font-semibold">Three guides who live and breathe love</p><p class="text-white/60 text-sm leading-relaxed mt-0.5">Christina Weber, Yossef Sagi, and Melissa D. will guide you through the experience, each bringing their own flavor of love, connection, and&nbsp;play.</p></div></li>
-          <li class="flex gap-4"><span class="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:#C9A277;color:#070B1F;">&#10003;</span><div><p class="text-white font-semibold">Yossef&rsquo;s four-stage experience</p><p class="text-white/60 text-sm leading-relaxed mt-0.5">From inner union to the dance floor. Get clear on what you&rsquo;re calling into your life and explore what it feels like to embody that vision for&nbsp;2027.</p></div></li>
-          <li class="flex gap-4"><span class="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:#C9A277;color:#070B1F;">&#10003;</span><div><p class="text-white font-semibold">Four delicious meals, shared with beautiful humans</p><p class="text-white/60 text-sm leading-relaxed mt-0.5">Welcome dinner on Dec 30, followed by breakfast, lunch, and a celebration dinner on Dec 31. Good food tastes even better in great&nbsp;company.</p></div></li>
-          <li class="flex gap-4"><span class="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:#C9A277;color:#070B1F;">&#10003;</span><div><p class="text-white font-semibold">The company you want to keep</p><p class="text-white/60 text-sm leading-relaxed mt-0.5">A gathering of people who value friendship, celebrate couples in love, practice love, own their sh*t, and know how to have a ridiculously good&nbsp;time.</p></div></li>
-          <li class="flex gap-4"><span class="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold" style="background:#C9A277;color:#070B1F;">&#10003;</span><div><p class="text-white font-semibold">From the dance floor to sunrise</p><p class="text-white/60 text-sm leading-relaxed mt-0.5">Games, Truth or Dare, dancing, midnight together, and a communal lounge to keep the connection going into the early&nbsp;hours.</p></div></li>
-        </ul>
-        <div class="grid sm:grid-cols-2 gap-3 max-w-xl mx-auto mt-9 text-center">
-          <div class="bf-hide rounded-xl px-4 py-4" style="background: rgba(224,188,120,0.08); border: 1px solid rgba(224,188,120,0.35);"><p class="text-white font-semibold">Bringing someone?</p><p class="text-white/65 text-sm mt-1">A friend, a date, a partner. Two tickets for&nbsp;$3,495.</p></div>
-          <div class="rounded-xl px-4 py-4" style="background: rgba(224,188,120,0.08); border: 1px solid rgba(224,188,120,0.35);"><p class="text-white font-semibold">Want to stay over?</p><p class="text-white/65 text-sm mt-1">Add a private bedroom at checkout: $745 to $2,195 for both nights. <a href="#rooms" class="text-gold hover:underline">See&nbsp;the&nbsp;rooms</a></p></div>
-        </div>
-        <p class="text-center text-white/60 text-sm mt-6">Payment plans available at checkout. No refunds, and tickets are transferable to another person: email <a href="mailto:team@wedeepen.com" class="text-gold hover:underline">team@wedeepen.com</a>.</p>
-        <figure class="max-w-lg mx-auto text-center mt-10">
-          <blockquote class="font-heading italic text-white text-xl md:text-2xl leading-snug">&ldquo;Something just told me to go&hellip; Don&rsquo;t think, just&nbsp;go.&rdquo;</blockquote>
-          <figcaption class="text-gold text-xs tracking-[0.18em] uppercase font-medium mt-3">Stephanie Blanchette, Google review</figcaption>
-        </figure>
-        <div class="text-center mt-6">
-          <button type="button" id="ag-open" class="ag-trigger btn-pink text-base">Sign Me Up</button>
-          <p class="mt-4"><a href="/reviews/" class="inline-flex items-center gap-2 text-white/75 hover:text-white text-sm transition-colors"><span style="color:#E0BC78;letter-spacing:0.1em;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.0 on Google &middot; 26 reviews</span></a></p>
-        </div>
+<!-- GUIDES: headline beside the three of them -->
+<section class="band on-dark">
+  <div class="band-in">
+    <img class="band-fig" src="img/guides-trio.webp" alt="Yossef Sagi, Christina Weber and Melissa D." loading="lazy">
+    <div class="band-text rv">
+      <h2 class="stack left"><span>Your Guides</span> <span>for <em>New Year’s</em></span></h2>
+      <p>Three guides holding the space, so you can let go and play.</p>
+    </div>
+  </div>
+</section>
+<section class="kit dark">
+  <div class="wrap wide">
+    <div class="guides">
+      <article class="person rv">
+        <div><h3>Christina Weber</h3><p class="role">Love Strategist and Founder of WeDeepen</p><p>Guiding the Evolution of the Relationship Industry</p><a href="https://www.instagram.com/christinaweber/">@christinaweber</a></div>
+      </article>
+      <article class="person rv" style="--d:.08s">
+        <div><h3>Yossef Sagi</h3><p class="role">Master Coach and Intimacy Guide</p><p>Deep Connection, Trust, and Embodied Partnership</p><a href="https://www.instagram.com/yossefsagi/">@yossefsagi</a></div>
+      </article>
+      <article class="person rv" style="--d:.16s">
+        <div><h3>Melissa D.</h3><p class="role">Sexological Bodyworker and Hypnotherapist</p><p>Founder of BodyJoy Intimacy School &amp; Sensuous Society</p><a href="https://www.instagram.com/bodyjoyintimacyschool/">@bodyjoyintimacyschool</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="venue melt on-dark" id="venue">
+  <picture><img src="img/gatsby-pool-twilight.webp" alt="The pool and back of the mansion at twilight" loading="lazy"></picture>
+  <div class="wrap wide">
+    <div class="in rv">
+      <p class="eyebrow left">The Venue</p>
+      <h2 class="stack left"><span>The Gatsby</span> <span><em>Mansion</em></span></h2>
+      <p class="place">Austin, TX</p>
+      <p class="lede">Oh, we’re going to have some fun here.</p>
+      <p>A private Austin estate, all ours for the celebration. A pool, a theater, a game room, and plenty of beautiful spaces to get lost in conversation.</p>
+      <p>Picture yourself here, surrounded by incredible people, making memories as you ring in 2027.</p>
+      <dl class="facts">
+        <div><dt>The Egg</dt><dd>Dec 30, 4:30 to 9:45pm</dd></div>
+        <div><dt>NYE</dt><dd>Dec 31, 8am on</dd></div>
+        <div><dt>Guests</dt><dd>30 max</dd></div>
+        <div><dt>Vibe</dt><dd>Fully alive. Substance-free.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+
+<!-- TICKETS -->
+<section class="tickets dark" id="tickets">
+  <div class="wrap wide">
+    <div class="tix-top">
+      <h2 class="stack left rv"><span>Let’s make this</span> <span>a New Year’s</span> <span><em>to remember.</em></span></h2>
+      <div class="rv" style="--d:.1s">
+        <p class="v-lead">Great people. A gorgeous mansion. Experiences that bring us closer. And a celebration we get to be fully present for.</p>
+        <p class="lede">The party lasts until sunrise. What you choose at midnight lasts all year.</p>
+        <p class="scarce">Only 30 spots, and when they’re gone, they’re gone.</p>
       </div>
     </div>
-  </section>
-
-  <!-- AGREEMENTS GATE -->
-  <dialog id="ag-dialog" aria-labelledby="ag-title" class="rounded-2xl p-0 w-[92vw] max-w-xl text-left" style="background:#0E1636; color:#fff; border:1px solid rgba(159,180,255,0.35);">
-    <div class="p-6 md:p-8 max-h-[85vh] overflow-y-auto">
-      <p class="text-gold text-xs tracking-[0.2em] uppercase font-semibold mb-2">Before checkout</p>
-      <h2 id="ag-title" class="font-heading text-3xl text-white mb-2">Say yes to our agreements.</h2>
-      <p class="text-white/65 text-sm mb-4">Read them through, then say yes to continue to tickets.</p>
-      <div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">1. High on life. 100% substance-free.</span> <span class="text-white/65 text-sm">You&rsquo;re bringing your own natural chemistry! No alcohol, cannabis, psychedelics, or recreational substances from arrival on Dec 30 through departure on Jan 1.</span></div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">2. Come ready to celebrate.</span> <span class="text-white/65 text-sm">Fasting, ceremonies, plant medicine, cleansing, or deep healing work are best completed before you arrive, with plenty of time to integrate. Then come enjoy the fruits of your inner work and have some serious fun!</span></div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">3. Friends first. Love always wins.</span> <span class="text-white/65 text-sm">The best connections begin with genuine curiosity. Get to know each other. Flirt if the sparks fly. Celebrate couples in love, honor their partnerships, and cheer each other on. Be the kind of friend you&rsquo;d love to have.</span></div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">4. Be here for all of it.</span> <span class="text-white/65 text-sm">From the opening circle to the last dance, give yourself the gift of being fully present. Put your phone away during sessions. The memories are yours to make.</span></div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">5. Keep the magic sacred.</span> <span class="text-white/65 text-sm">What&rsquo;s shared personally stays private. Ask before photographing or posting anyone, and respect their answer. Some moments are even sweeter when they&rsquo;re just yours.</span></div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">6. Own your sh*t. Love yourself through it.</span> <span class="text-white/65 text-sm">You&rsquo;re the CEO of your emotional landscape. Honor your needs, speak your truth with kindness, and take responsibility for your experience. All feelings are welcome, and you&rsquo;re responsible for how you express them.</span></div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">7. Bring your sense of humor. And your heart.</span> <span class="text-white/65 text-sm">Life is one big rom-com, and you&rsquo;re the star. Laugh at yourself, give others the benefit of the doubt, and celebrate each other&rsquo;s wins. Bring the kind of energy you&rsquo;d love to be surrounded by.</span></div>
-          <div class="py-3 border-b border-white/10 last:border-0"><span class="text-white font-semibold">8. Treat the mansion like it&rsquo;s yours. In the best way.</span> <span class="text-white/65 text-sm">Enjoy this beautiful home and care for it as you would your own. Respect the property, follow the house rules, and be ready to depart by 9:40am on Jan 1.</span></div>
-      </div>
-      <label class="flex gap-3 items-start mt-5 p-4 rounded-xl cursor-pointer" style="background: rgba(224,188,120,0.10); border: 1px solid rgba(224,188,120,0.5);"><input type="checkbox" class="ag-box mt-0.5 w-5 h-5 flex-shrink-0 accent-[#E0BC78]"><span class="text-white font-semibold">Yes! I&rsquo;ve read the agreements and I&rsquo;m saying yes to all eight.</span></label>
-      <div class="bf-only mt-5 p-4 rounded-xl text-center" style="background: rgba(224,188,120,0.16); border: 2px solid #E0BC78;">
-        <p class="text-white font-semibold">Black Friday: 50% off</p>
-        <p class="text-white/75 text-sm mt-1">On the next page, type this code in the <strong class="text-white">Coupon Code</strong> box and tap <strong class="text-white">Apply</strong>.</p>
-        <div class="flex items-center justify-center gap-3 mt-3">
-          <span class="font-heading text-2xl tracking-widest" style="color:#E0BC78;">BLACKFRIDAY</span>
-          <button type="button" id="bf-copy" class="text-sm px-3 py-1.5 rounded-lg text-white" style="border:1px solid rgba(224,188,120,0.7);">Copy code</button>
+    <div class="prices rv">
+      <div class="pay">
+        <p class="amt">$1,995</p>
+        <p class="per">Per Person</p>
+        <button type="button" class="btn ag-trigger">Sign Me Up</button>
+        <div class="extras">
+          <p><b>Bringing someone?</b> A friend, a date, a partner. Two tickets for $3,495.</p>
+          <p><b>Want to stay over?</b> Add a private bedroom at checkout: $745 to $2,195 for both nights.</p>
         </div>
-        <p class="text-white/60 text-xs mt-2">You&rsquo;ll see &ldquo;$998.00 discount applied&rdquo; and $997 in your order summary.</p>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-4 mt-6">
-        <button type="button" id="ag-cancel" class="text-white/60 text-sm hover:text-white">Not yet</button>
-        <a href="https://wedeepen.ticketspice.com/wedeepen-nye-gathering" id="ag-go" class="btn-pink text-base opacity-40 pointer-events-none" aria-disabled="true">Continue to Tickets &rarr;</a>
-      </div>
+      <div class="shot"><img src="img/li-95723f6bd40d5ecd.webp" alt="Two people laughing together under a blanket" loading="lazy"></div>
     </div>
-  </dialog>
-
-  <!-- FAQ -->
-  <section class="py-20 md:py-28 px-6" style="background: linear-gradient(180deg, #070B1F 0%, #0E1636 100%);">
-    <div class="max-w-3xl mx-auto reveal">
-      <h2 class="font-heading text-4xl md:text-5xl font-normal mb-12 text-center gold-line-center">Questions</h2>
-      <div class="divide-y divide-white/10 border-y border-white/10">
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Who is this for?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">Anyone who wants to start 2027 clear, connected, and celebrated. People stepping into a new chapter. Couples ready to go deeper. And anyone who wants to welcome the new year surrounded by love.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">What if I take time to open up around new people?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">We understand. You won&rsquo;t be asked to manufacture vulnerability beyond what you&rsquo;re comfortable with. The celebration begins with a shared dinner, play, and conversation so trust can build naturally, and every practice is optional. Many people arrive a bit guarded. Watching others go first makes it easier to open up in their own time.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Will I have to kiss or touch anyone?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">No. Every practice is opt-in, and you choose your level of contact each time. If you come with a significant other, you&rsquo;ll be paired together for partner practices. If you&rsquo;re open to it, you can practice with others too. Clothes stay on at all times.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">I heard Yossef mention sex magic on the podcast. What does that mean, and what can I expect?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">
-            <p class="mb-1">Underneath the charged name is something simple. Sexual energy is life force, the most creative current moving through you, and sex magic is the art of pointing that current somewhere meaningful. You&rsquo;ll use it to breathe life into the intentions you set earlier in the celebration, so they don&rsquo;t stay ideas on paper and start to feel alive in your&nbsp;body.</p>
-            <p class="text-white font-medium mt-5 mb-1">Will I be doing this with anyone else?</p>
-            <p>No. This is a solo practice. You won&rsquo;t partner up or interact with anyone, and you don&rsquo;t share anything. It&rsquo;s you, your breath, your body and your intention, meeting the new year&nbsp;together.</p>
-            <p class="text-white font-medium mt-5 mb-1">I&rsquo;ve never done anything like this. Is that okay?</p>
-            <p>More than okay. This is a beginner-friendly practice, and you&rsquo;ll be guided through every step. If the words &ldquo;sex magic&rdquo; make your stomach flutter a little, you&rsquo;re exactly who this was designed&nbsp;for.</p>
-            <p class="text-white font-medium mt-5 mb-1">What if I&rsquo;m not comfortable going all the way there?</p>
-            <p>Then you don&rsquo;t go there. As with everything at WeDeepen, this is 100% consensual and nothing is ever forced. You choose how deeply you engage, and that choice stays yours from moment to moment. Going slower or softer won&rsquo;t make your practice any less&nbsp;potent.</p>
-            <p class="text-white font-medium mt-5 mb-1">What if I feel awkward, or nothing much happens?</p>
-            <p>There&rsquo;s nothing to perform and no state you&rsquo;re supposed to reach. Awkwardness, giggles and quiet are all welcome. Very often the energy shows up as warmth, tingling or a sense of aliveness more than anything overtly sexual, and that&nbsp;counts.</p>
-            <p class="mt-5"><a href="#podcast" class="pod-jump text-gold hover:underline" data-t="1617">Hear Yossef talk about it on the podcast (26:57)</a>.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Is it really sober?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">Yes. No alcohol, cannabis, psychedelics, or recreational substances from arrival to departure. You&rsquo;ll be surprised how high a room can get on connection alone.<br><br>Yossef explains why on the podcast: this celebration is a chance to reach self-awareness through everything already available in your own body, through meditation, visualization and your own creative energy, without anything that lets you bypass what you feel. <a href="#podcast" class="pod-jump text-gold hover:underline" data-t="1617">Listen at 26:57</a>.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Where do I sleep?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">The Egg wraps at 9:45pm, so you can head home or stay in a private bedroom. On New Year&rsquo;s night the party goes until morning, and a communal lounge is open the whole time for resting, cuddling up, or a nap. Bring a pillow and blanket if you like. Private bedrooms are available as an add-on, from $745 for both nights. Most sleep two.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Do I need to bring a partner?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">No. Many people come solo, and everyone arrives open to meeting new people. If you&rsquo;d like to bring a friend, a date or a partner, two tickets are&nbsp;$3,495.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">What do I wear?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">Come comfortable for the day and bring a swimsuit for the pool. For New Year&rsquo;s night our dress code is velvet or silk. Nothing is required: wear whatever makes you feel gorgeous.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">What should I bring?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">One object you&rsquo;re ready to release for the altar. A look for each part of the celebration: something comfortable for the day, and velvet or silk for New Year&rsquo;s Eve. A swimsuit for the pool and the optional cold water ritual, plus a change of clothes for after (towels provided). A pillow and blanket if you&rsquo;re sleeping communally.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Is there a payment plan?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">Yes. Choose a payment plan at checkout and spread the cost out in monthly payments.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">What if I can&rsquo;t make it?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">Tickets are non-refundable, but they are transferable. If plans change, you can pass your spot to someone else. Email <a href="mailto:team@wedeepen.com" class="text-gold hover:underline">team@wedeepen.com</a> and we&rsquo;ll move it over.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-6 py-6 text-left"><span class="text-white text-lg font-medium">Do I need to be a WeDeepen member?</span><span class="faq-icon text-gold text-2xl leading-none">+</span></button>
-          <div class="faq-answer pb-6 text-white/65 leading-relaxed">No. This celebration is open to everyone. If you&rsquo;ve been curious about <a href="https://wedeepen.com/" class="text-gold hover:underline">WeDeepen</a>, it&rsquo;s a beautiful way to meet us.</div>
-        </div>
-      </div>
+    <div class="tix-quotes rv">
+      <figure><blockquote>“I spent years and significant resources on healing and biohacking, but the emotional breakthrough I experienced at the WeDeepen Love Immersion was on another level.”</blockquote><figcaption>Karolina Stachniuk, Google review</figcaption></figure>
+      <figure><blockquote>“100% recommend for both singles and couples… You find it quite easy to feel at home, and you are amongst people that genuinely care… Half or more come back!”</blockquote><figcaption>Yarixa Ferrao, Google review</figcaption></figure>
     </div>
-  </section>
+    <p class="fine">Payment plans available at checkout. No refunds, and tickets are transferable to another person: email <a href="mailto:team@wedeepen.com">team@wedeepen.com</a>.</p>
+    <figure class="bo rv">
+      <blockquote>“Something just told me to go… Don’t think, just go.”</blockquote>
+      <figcaption>Stephanie Blanchette, Google review</figcaption>
+      <a class="rating" href="https://wedeepen.com/reviews/"><span class="stars" aria-hidden="true">★★★★★</span>5.0 on Google · 26 reviews</a>
+    </figure>
+  </div>
+</section>
 
-  <!-- STAY IN THE LOOP: email sign-up for visitors not ready to book.
-       Wired up by /js/lead-capture.js ([data-guide-form] -> MailerLite "Four Pillars guide" group). -->
-  <section id="stay-in-touch" class="bg-ink py-16 md:py-20 px-6 scroll-mt-20">
-    <div class="max-w-xl mx-auto text-center reveal">
-      <p class="text-xs uppercase tracking-[0.22em] font-semibold mb-3" style="color:#E0BC78;">Not ready to book yet?</p>
-      <h2 class="font-heading text-3xl md:text-4xl font-normal leading-tight mb-4">Stay in the&nbsp;loop.</h2>
-      <p class="text-white/65 text-base leading-relaxed mb-8">Get Christina&rsquo;s emails: new dates, private invitations, and our free Four Pillars guide to&nbsp;start.</p>
-      <form data-guide-form novalidate class="space-y-3 max-w-md mx-auto text-left">
-        <div class="absolute -left-[9999px] h-0 overflow-hidden" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off"></div>
-        <input name="firstname" type="text" autocomplete="given-name" placeholder="First name" aria-label="First name" required class="w-full rounded-full bg-white/10 border border-white/15 text-white placeholder-white/40 px-5 py-3.5 text-base focus:outline-none focus:border-[#E0BC78]">
-        <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required class="w-full rounded-full bg-white/10 border border-white/15 text-white placeholder-white/40 px-5 py-3.5 text-base focus:outline-none focus:border-[#E0BC78]">
-        <p data-guide-err role="alert" class="text-sm text-red-300" style="display:none"></p>
-        <button type="submit" class="btn-rose w-full text-base">Count Me In</button>
-        <p class="text-white/45 text-xs text-center">A few emails a month. Unsubscribe anytime.</p>
+<!-- FAQ -->
+<section class="faq pale" id="faq">
+  <div class="wrap">
+    <h2 class="stack rv"><span><em>Questions</em></span></h2>
+    <div class="qs rv">
+      <details><summary><h3>Who is this for?</h3><span class="plus" aria-hidden="true"></span></summary><div class="a"><p>Anyone who wants to start 2027 clear, connected, and celebrated. People stepping into a new chapter. Couples ready to go deeper. And anyone who wants to welcome the new year surrounded by love.</p></div></details>
+      <details><summary><h3>Will I have to kiss or touch anyone?</h3><span class="plus" aria-hidden="true"></span></summary><div class="a"><p>No. Every practice is opt-in, and you choose your level of contact each time. If you come with a significant other, you’ll be paired together for partner practices. If you’re open to it, you can practice with others too. Clothes stay on at all times.</p></div></details>
+      <details><summary><h3>Is it really sober?</h3><span class="plus" aria-hidden="true"></span></summary><div class="a"><p>Yes. No alcohol, cannabis, psychedelics, or recreational substances from arrival to departure. You’ll be surprised how high a room can get on connection alone.</p><p>Yossef explains why on the podcast: this celebration is a chance to reach self-awareness through everything already available in your own body, through meditation, visualization and your own creative energy, without anything that lets you bypass what you feel.</p></div></details>
+      <details><summary><h3>Where do I sleep?</h3><span class="plus" aria-hidden="true"></span></summary><div class="a"><p>The Egg wraps at 9:45pm, so you can head home or stay in a private bedroom. On New Year’s night the party goes until morning, and a communal lounge is open the whole time for resting, cuddling up, or a nap. Bring a pillow and blanket if you like. Private bedrooms are available as an add-on, from $745 for both nights. Most sleep two.</p></div></details>
+      <details><summary><h3>Do I need to bring a partner?</h3><span class="plus" aria-hidden="true"></span></summary><div class="a"><p>No. Many people come solo, and everyone arrives open to meeting new people. If you’d like to bring a friend, a date or a partner, two tickets are $3,495.</p></div></details>
+      <details><summary><h3>Is there a payment plan?</h3><span class="plus" aria-hidden="true"></span></summary><div class="a"><p>Yes. Choose a payment plan at checkout and spread the cost out in monthly payments.</p></div></details>
+      <details><summary><h3>What if I can’t make it?</h3><span class="plus" aria-hidden="true"></span></summary><div class="a"><p>Tickets are non-refundable, but they are transferable. If plans change, you can pass your spot to someone else. Email <a href="mailto:team@wedeepen.com">team@wedeepen.com</a> and we’ll move it over.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL + STAY IN THE LOOP -->
+<section class="final melt on-dark">
+  <picture><img src="img/gatsby-helipad-dusk.webp" alt="" loading="lazy"></picture>
+  <div class="in rv">
+    <h2 class="stack"><span>2027 starts with</span> <span><em>your choice.</em></span></h2>
+    <p>How do you want to spend your New Year’s?</p>
+    <button type="button" class="btn ag-trigger">Sign Me Up</button>
+  </div>
+</section>
+<section class="book pale" id="stay-in-touch">
+  <div class="wrap">
+    <div class="cal rv">
+      <p class="kick">Not ready to book yet?</p>
+      <h3>Stay in <em>the loop.</em></h3>
+      <p>Get Christina’s emails: new dates, private invitations, and our free Four Pillars guide to start.</p>
+      <!-- Preview only: this form checks the fields and sends nothing.
+           On wedeepen.com it is [data-guide-form], wired by /js/lead-capture.js to MailerLite. -->
+      <form class="loop-form" id="loop-form" novalidate>
+        <input name="firstname" type="text" autocomplete="given-name" placeholder="First name" aria-label="First name" required>
+        <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit" class="btn">Count Me In</button>
+        <p class="form-msg" role="alert" hidden></p>
       </form>
-      <div data-guide-done style="display:none" class="max-w-md mx-auto">
-        <p class="text-xs uppercase tracking-[0.22em] font-semibold mb-2" style="color:#E0BC78;">You&#39;re in</p>
-        <p data-guide-hi class="font-heading text-2xl text-white mb-2">Check your inbox.</p>
-        <p class="text-white/70 mb-6">Your Four Pillars guide is on its way from Christina at WeDeepen (hello@wedeepen.com). Not there in 2 minutes? Look in Promotions or spam, and drag it to your main inbox so you get the next ones.</p>
-        <div class="border-t border-white/10 pt-5">
-          <p class="font-heading text-lg text-white mb-1">Bonus: private invitations by text</p>
-          <p class="text-white/60 text-sm mb-4">Be first to hear about new dates and live events. A few texts a month.</p>
-          <a data-guide-text href="#" class="btn-rose w-full text-base text-center inline-block">Text COUNT ME IN</a>
-        </div>
-      </div>
+      <p class="small">A few emails a month. Unsubscribe anytime.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FINAL CTA -->
-  <section class="nye-hero relative overflow-hidden py-28 md:py-40 px-6 text-center">
-    <canvas class="nye-fw absolute inset-0 w-full h-full pointer-events-none" style="z-index:1;" aria-hidden="true"></canvas>
-    <div class="relative z-10 max-w-3xl mx-auto reveal">
-      <h2 class="nye-hero-h1 nye-hero-h2">2027 starts with your&nbsp;choice.</h2>
-      <hr class="nye-hero-rule">
-      <p class="nye-hero-tag mb-8">How do you want to spend your New&nbsp;Year&rsquo;s?</p>
-      <button type="button" class="ag-trigger btn-pink text-base">Sign Me Up</button>
-    </div>
-  </section>
+</main>
 
+<footer>
+  <a class="logo" href="https://wedeepen.com/" aria-label="WeDeepen home"></a>
+  <p class="links"><b>Learn</b><a href="https://wedeepen.com/four-pillars/">Four Pillars</a><a href="https://wedeepen.com/podcast/archive/">Podcast Archive</a><a href="https://wedeepen.com/love-immersion/">Love Immersion</a></p>
+  <p>© 2026 WeDeepen. All rights reserved. · <a href="https://wedeepen.com/terms/">Terms of Use</a> · <a href="https://wedeepen.com/privacy/">Privacy Policy</a></p>
+</footer>
 
-  <!-- FOOTER -->
-  </main>
-  <footer class="bg-ink border-t border-white/10 py-12">
-    <!-- footer:learn -->
-    <nav aria-label="Learn" class="max-w-site mx-auto px-6 mb-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-white/50 text-xs">
-      <span class="uppercase tracking-widest text-white/55">Learn</span>
-      <a href="/four-pillars/" class="hover:text-gold transition">Four Pillars</a>
-      <a href="/podcast/archive/" class="hover:text-gold transition">Podcast Archive</a>
-      <a href="/love-immersion/" class="hover:text-gold transition">Love Immersion</a>
-    </nav>
-    <!-- /footer:learn -->
-    <div class="max-w-site mx-auto px-6 text-center">
-      <a href="/" class="inline-block mb-4">
-        <img src="/images/deepen-logo-white.png" width="1916" height="349" alt="DeePeN" class="h-6 w-auto mx-auto opacity-60">
-      </a>
-      <p class="text-white/55 text-xs">&copy; 2026 WeDeepen. All rights reserved. &nbsp;&middot;&nbsp; <a href="/terms/" class="hover:text-gold transition">Terms of Use</a> &nbsp;&middot;&nbsp; <a href="/privacy/" class="hover:text-gold transition">Privacy Policy</a></p>
-    </div>
-  </footer>
+<!-- AGREEMENTS GATE (opens from every Sign Me Up) -->
+<dialog class="gate" id="gate" aria-labelledby="gate-h">
+  <div class="gate-in">
+    <button type="button" class="gate-x" aria-label="Close">×</button>
+    <p class="kick">Before checkout</p>
+    <h2 id="gate-h">Say yes to <em>our agreements.</em></h2>
+    <p class="gate-sub">Read them through, then say yes to continue to tickets.</p>
+    <ol class="gate-list">
+      <li><b>1. High on life. 100% substance-free.</b>You’re bringing your own natural chemistry! No alcohol, cannabis, psychedelics, or recreational substances from arrival on Dec 30 through departure on Jan 1.</li>
+      <li><b>2. Come ready to celebrate.</b>Fasting, ceremonies, plant medicine, cleansing, or deep healing work are best completed before you arrive, with plenty of time to integrate. Then come enjoy the fruits of your inner work and have some serious fun!</li>
+      <li><b>3. Friends first. Love always wins.</b>The best connections begin with genuine curiosity. Get to know each other. Flirt if the sparks fly. Celebrate couples in love, honor their partnerships, and cheer each other on. Be the kind of friend you’d love to have.</li>
+      <li><b>4. Be here for all of it.</b>From the opening circle to the last dance, give yourself the gift of being fully present. Put your phone away during sessions. The memories are yours to make.</li>
+      <li><b>5. Keep the magic sacred.</b>What’s shared personally stays private. Ask before photographing or posting anyone, and respect their answer. Some moments are even sweeter when they’re just yours.</li>
+      <li><b>6. Own your sh*t. Love yourself through it.</b>You’re the CEO of your emotional landscape. Honor your needs, speak your truth with kindness, and take responsibility for your experience. All feelings are welcome, and you’re responsible for how you express them.</li>
+      <li><b>7. Bring your sense of humor. And your heart.</b>Life is one big rom-com, and you’re the star. Laugh at yourself, give others the benefit of the doubt, and celebrate each other’s wins. Bring the kind of energy you’d love to be surrounded by.</li>
+      <li><b>8. Treat the mansion like it’s yours. In the best way.</b>Enjoy this beautiful home and care for it as you would your own. Respect the property, follow the house rules, and be ready to depart by 9:40am on Jan 1.</li>
+    </ol>
+    <label class="gate-yes"><input type="checkbox" id="gate-check"><span class="box" aria-hidden="true"></span><span>Yes! I’ve read the agreements and I’m saying yes to all eight.</span></label>
+    <a class="btn is-off" id="gate-go" href="https://wedeepen.ticketspice.com/wedeepen-nye-gathering" aria-disabled="true">Continue to Tickets →</a>
+  </div>
+</dialog>
 
-  <script>
-    const header = document.getElementById('wd-header');
-    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 50); });
-    const mobileToggle = document.getElementById('mobile-toggle');
-    const mobileClose = document.getElementById('mobile-close');
-    const mobileNav = document.getElementById('mobile-nav');
-    mobileToggle.addEventListener('click', () => mobileNav.classList.add('open'));
-    mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
-    mobileNav.querySelectorAll('a').forEach(l => l.addEventListener('click', () => mobileNav.classList.remove('open')));
+<button type="button" class="sticky ag-trigger" id="sticky">Sign Me Up →</button>
 
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
-    }, { threshold: 0.1 });
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // Venue and bedroom photo carousels
-    ['havan-carousel', 'rooms-carousel'].forEach(function (id) {
-      const root = document.getElementById(id);
-      if (!root) return;
-      const track = root.querySelector('.hc-track');
-      const slides = track.children.length;
-      const dotsWrap = root.nextElementSibling;
-      let i = 0;
-      for (let d = 0; d < slides; d++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'hc-dot w-2 h-2 rounded-full transition';
-        b.setAttribute('aria-label', 'Show slide ' + (d + 1));
-        b.addEventListener('click', () => go(d));
-        dotsWrap.appendChild(b);
-      }
-      function paint() {
-        track.style.transform = 'translateX(-' + (i * 100) + '%)';
-        dotsWrap.querySelectorAll('.hc-dot').forEach((d, k) => {
-          d.style.background = k === i ? '#C9A277' : 'rgba(255,255,255,0.25)';
-          d.style.transform = k === i ? 'scale(1.35)' : 'scale(1)';
-          d.setAttribute('aria-current', k === i ? 'true' : 'false');
-        });
-      }
-      function go(n) { i = (n + slides) % slides; paint(); }
-      root.querySelector('.hc-prev').addEventListener('click', () => go(i - 1));
-      root.querySelector('.hc-next').addEventListener('click', () => go(i + 1));
-      let x0 = null;
-      root.addEventListener('pointerdown', e => { x0 = e.clientX; });
-      root.addEventListener('pointerup', e => {
-        if (x0 === null) return;
-        const dx = e.clientX - x0;
-        if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
-        x0 = null;
-      });
-      paint();
-    });
-
-
-    // Bedroom floor-plan tabs
-    (function () {
-      const tabs = [...document.querySelectorAll('.nye-floortab')];
-      const panels = [...document.querySelectorAll('.nye-floorpanel')];
-      function show(i) {
-        tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
-        panels.forEach((p, k) => { p.hidden = k !== i; });
-      }
-      tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
-      show(0);
-    })();
-
-    // Hero fireworks: small canvas bursts, paused off-screen, off for reduced motion
-    (function () {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]fw=1/.test(location.search)) return;
-      document.querySelectorAll('canvas.nye-fw').forEach(fw);
-      function fw(c) {
-      if (!c.getContext) return;
-      const ctx = c.getContext('2d');
-      // Same palette as the background art: gold, champagne, cream, rose.
-      const COLORS = ['#d4b78c', '#e9d3a8', '#f4ede0', '#c8306a', '#e05a8f'];
-      let w = 0, h = 0, dpr = 1, parts = [], running = false, raf = 0, next = 0, last = 0;
-      function size() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = c.clientWidth; h = c.clientHeight;
-        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      function burst() {
-        // Keep bursts off the text: the outer fifths on wide screens, the edges on phones.
-        const small = w < 768;
-        const side = Math.random() < 0.5 ? 0 : 1;
-        const x = small ? w * (side ? 0.9 + Math.random() * 0.08 : 0.02 + Math.random() * 0.08) : w * (side ? 0.78 + Math.random() * 0.18 : 0.04 + Math.random() * 0.18);
-        const y = small ? h * (0.15 + Math.random() * 0.7) : h * (0.1 + Math.random() * 0.6);
-        const color = COLORS[(Math.random() * COLORS.length) | 0];
-        const n = small ? 46 : 70, speed = (small ? 1.6 : 2.2) + Math.random();
-        for (let i = 0; i < n; i++) {
-          const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
-          const v = speed * (0.6 + Math.random() * 0.5);
-          parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: 0.012 + Math.random() * 0.01, color });
-        }
-      }
-      function frame(t) {
-        if (!running) return;
-        const dt = Math.min((t - (last || t)) / 16.7, 3); last = t;
-        if (t > next) { burst(); next = t + 900 + Math.random() * 1300; }
-        ctx.clearRect(0, 0, w, h);
-        ctx.globalCompositeOperation = 'lighter';
-        parts = parts.filter(p => p.life > 0);
-        for (const p of parts) {
-          p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.035 * dt;
-          p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.decay * dt;
-          ctx.globalAlpha = Math.max(p.life, 0) * 0.9;
-          ctx.strokeStyle = p.color; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(p.x - p.vx * 4, p.y - p.vy * 4); ctx.lineTo(p.x, p.y); ctx.stroke();
-        }
-        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-        raf = requestAnimationFrame(frame);
-      }
-      function start() { if (running || document.hidden) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
-      function stop() { running = false; cancelAnimationFrame(raf); }
-      size(); window.addEventListener('resize', size);
-      let visible = true;
-      new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(c);
-      document.addEventListener('visibilitychange', () => { document.hidden ? stop() : (visible && start()); });
-      }
-    })();
-
-    // Itinerary day tabs
-    (function () {
-      const tabs = [...document.querySelectorAll('.nye-daytab:not(.nye-floortab)')];
-      const panels = [...document.querySelectorAll('.nye-daypanel')];
-      function show(i) {
-        tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
-        panels.forEach((p, k) => { p.hidden = k !== i; });
-      }
-      tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
-      show(0);
-    })();
-
-    // More love notes, revealed in place
-    (function () {
-      const btn = document.getElementById('more-notes-btn');
-      const more = document.getElementById('more-notes');
-      if (!btn || !more) return;
-      btn.addEventListener('click', () => {
-        const open = more.classList.contains('hidden');
-        more.classList.toggle('hidden', !open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.textContent = open ? 'Show fewer' : 'Read more love notes';
-      });
-    })();
-
-    // Video: curtain cover until tapped, then the YouTube player
-    (function () {
-      const btn = document.getElementById('vibe-play');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        const f = document.createElement('iframe');
-        f.className = 'w-full h-full';
-        f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
-        f.title = 'The vibe of the WeDeepen community';
-        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        f.allowFullscreen = true;
-        btn.replaceWith(f);
-      });
-    })();
-
-    // Podcast: cover until tapped, then the YouTube player; "Jump to" buttons start it at a time
-    (function () {
-      const btn = document.getElementById('pod-play');
-      if (!btn) return;
-      const id = btn.dataset.yt;
-      let frame = null;
-      function play(t) {
-        const src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1' + (t ? '&start=' + t : '');
-        if (frame) { frame.src = src; return; }
-        frame = document.createElement('iframe');
-        frame.className = 'w-full h-full';
-        frame.src = src;
-        frame.title = 'ML 010: When Your Life Falls Apart with Yossef Sagi';
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        frame.allowFullscreen = true;
-        btn.replaceWith(frame);
-      }
-      btn.addEventListener('click', () => play(0));
-      document.querySelectorAll('.pod-jump').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          play(parseInt(el.dataset.t, 10) || 0);
-          document.getElementById('podcast').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-      });
-    })();
-
-    // Agreements gate before TicketSpice checkout
-    (function () {
-      const dlg = document.getElementById('ag-dialog');
-      const EARLY_END = new Date('2026-11-19T00:00:00-06:00');
-      const early = Date.now() < EARLY_END;
-      // Black Friday through Cyber Monday: 50% off single tickets with BLACKFRIDAY (not bedrooms, not the two-ticket option).
-      const BF_END = new Date('2026-12-01T00:00:00-06:00');
-      const bf = !early && Date.now() < BF_END;
-      const CODE = early ? 'EARLYBIRD' : (bf ? 'BLACKFRIDAY' : '');
-      const CHECKOUT = 'https://wedeepen.ticketspice.com/wedeepen-nye-gathering' +
-        (CODE ? '?registrants.coupon_code859323033332572=' + CODE : '');
-      if (bf) {
-        // The pair price is no deal against two discounted singles, so hide it during the sale.
-        document.querySelectorAll('.bf-hide').forEach(el => {
-          const grid = el.parentElement;
-          el.remove();
-          if (grid) grid.classList.remove('sm:grid-cols-2');
-        });
-      }
-      const bfEls = document.querySelectorAll('.bf-only');
-      const bfClocks = document.querySelectorAll('.bf-countdown');
-      (function bfTick() {
-        const ms = BF_END - Date.now();
-        if (!bf || ms <= 0) { bfEls.forEach(el => el.remove()); return; }
-        const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-        const txt = (d ? d + 'd ' : '') + h + 'h ' + m + 'm left';
-        bfClocks.forEach(el => { el.textContent = txt; });
-        setTimeout(bfTick, 30000);
-      })();
-      const bfCopy = document.getElementById('bf-copy');
-      if (bfCopy) bfCopy.addEventListener('click', () => {
-        const done = () => { bfCopy.textContent = 'Copied!'; setTimeout(() => { bfCopy.textContent = 'Copy code'; }, 2000); };
-        if (navigator.clipboard) navigator.clipboard.writeText('BLACKFRIDAY').then(done, () => {}); 
-      });
-      const goLink = document.getElementById('ag-go');
-      if (goLink) goLink.href = CHECKOUT;
-      const ebEls = document.querySelectorAll('.eb-only');
-      const ebClocks = document.querySelectorAll('.eb-countdown');
-      function tick() {
-        const ms = EARLY_END - Date.now();
-        if (ms <= 0) { ebEls.forEach(el => el.remove()); return; }
-        const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-        const txt = (d ? d + 'd ' : '') + h + 'h ' + m + 'm left';
-        ebClocks.forEach(el => { el.textContent = txt; });
-        setTimeout(tick, 30000);
-      }
-      tick();
-      const canGate = dlg && typeof dlg.showModal === 'function';
-      // Delegated, so buttons placed after this script (the mobile bar) work too.
-      document.addEventListener('click', e => {
-        const t = e.target.closest && e.target.closest('.ag-trigger');
-        if (!t) return;
-        e.preventDefault();
-        if (canGate) dlg.showModal(); else location.href = CHECKOUT;
-      });
-      if (!canGate) return;
-      const boxes = dlg.querySelectorAll('.ag-box');
-      const go = document.getElementById('ag-go');
-      function sync() {
-        const ok = [...boxes].every(b => b.checked);
-        go.classList.toggle('opacity-40', !ok);
-        go.classList.toggle('pointer-events-none', !ok);
-        go.setAttribute('aria-disabled', ok ? 'false' : 'true');
-      }
-      boxes.forEach(b => b.addEventListener('change', sync));
-      document.getElementById('ag-cancel').addEventListener('click', () => dlg.close());
-      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-      go.addEventListener('click', e => { if (go.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
-      sync();
-    })();
-    document.querySelectorAll('.faq-item').forEach(item => {
-      item.querySelector('.faq-trigger')?.addEventListener('click', () => { item.classList.toggle('open'); });
-    });
-  </script>
-
-  <!-- Mobile sticky ticket bar (its id tells mobile-site.js to skip the $99 join bar) -->
-  <div class="h-20 lg:hidden" aria-hidden="true"></div>
-  <button type="button" id="mobile-join-bar"
-     class="ag-trigger lg:hidden fixed bottom-0 left-0 right-0 z-40 w-full flex flex-col items-center justify-center font-semibold py-3 px-6"
-     style="background:#E0BC78; color:#0A0F2A; box-shadow:0 -4px 24px rgba(0,0,0,0.45);">
-    <span>Sign Me Up &rarr;</span>
-    <span class="bf-only text-xs font-medium mt-0.5">50% off with code BLACKFRIDAY until Nov&nbsp;30</span>
-  </button>
-  <script>
-    // The sticky bar comes after the page's promo script, so clear its expired promo line here.
-    (function () {
-      if (Date.now() >= new Date('2026-12-01T00:00:00-06:00').getTime()) {
-        document.querySelectorAll('#mobile-join-bar .bf-only').forEach(function (el) { el.remove(); });
-      }
-    })();
-  </script>
-  <script src="/js/mobile-site.js?v=7" defer></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>

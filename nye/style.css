@@ -637,3 +637,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:860px){.incl ul{grid-template-columns:1fr}.hero-text>p.hero-spots{margin:0 auto 18px}}
 .dark .spots{color:var(--gold)}
 @media(max-width:640px){.gets .stack span{white-space:normal}.gets .stack{font-size:min(10.4vw,44px)}}
+/* vibe video: curtain cover dressed as a YouTube Short */
+.yt-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,transparent 22%,transparent 72%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.yt-badge{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.yt-badge svg{width:22px;height:22px}
+.yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .3s}
+.yt-play svg{width:84px;height:84px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.poster:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+.yt-meta{position:absolute;left:14px;right:14px;bottom:16px;text-align:left;color:#fff}
+.yt-ch{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.yt-av{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.yt-av img{width:24px!important;height:24px!important;object-fit:contain}
+.yt-title{display:block;margin-top:8px;font-size:15px;font-weight:500}

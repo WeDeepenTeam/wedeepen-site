@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .when{font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .hero .stack{text-align:left;font-size:min(7.4vw,13svh,120px);line-height:.95;letter-spacing:-.055em;margin-top:22px}
 .hero-tag{font-family:var(--script);font-style:italic;font-size:clamp(26px,2.4vw,34px);line-height:1.2;color:var(--glow);margin-top:24px}
-.hero-text>p:not(.when):not(.hero-tag):not(.alive):not(.details){font-size:clamp(19px,1.45vw,22px);line-height:1.5;max-width:560px;margin-top:14px;text-wrap:pretty}
+.hero-text>p:not(.when):not(.hero-tag):not(.alive):not(.details):not(.spots){font-size:clamp(19px,1.45vw,22px);line-height:1.5;max-width:560px;margin-top:14px;text-wrap:pretty}
 .alive{font-weight:800;font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 38px}
 .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:22px 40px;margin-left:12px}
 .hero .rating{white-space:nowrap}
@@ -494,7 +494,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .hero-in{min-height:0;padding:44px 0 min(92vw,500px);text-align:center;width:auto;margin:0 24px}
   .hero-text{margin:0 auto}
   .hero .stack{text-align:center;font-size:min(13.4vw,96px)}
-  .hero-text>p:not(.when):not(.hero-tag):not(.alive):not(.details){margin:14px auto 0}
+  .hero-text>p:not(.when):not(.hero-tag):not(.alive):not(.details):not(.spots){margin:14px auto 0}
   .hero-cta{justify-content:center;flex-direction:column;margin:0}
   .lead-card{border-radius:32px;margin-top:-70px;gap:30px;padding:36px 22px 40px}
   .lead-r{border-left:0;border-top:1px solid var(--line);padding:30px 0 0}
@@ -609,3 +609,31 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .gets .also{max-width:760px;margin:44px auto 0;text-align:center;font-size:16.5px;line-height:1.6;color:var(--body);text-wrap:pretty}
 .gets .also b{color:var(--ink)}
 .gets .also+.center{margin-top:34px}
+
+/* Dec 20: benefit icons, inclusions checklist, spots line */
+.get .tick.ic-sun{background:var(--onyx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecd9ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4'/%3E%3C/svg%3E") center/24px no-repeat}
+.get .tick.ic-compass{background:var(--onyx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecd9ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9z'/%3E%3C/svg%3E") center/24px no-repeat}
+.get .tick.ic-heart{background:var(--onyx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecd9ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E") center/24px no-repeat}
+.get .tick.ic-people{background:var(--onyx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecd9ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8.5' r='3'/%3E%3Ccircle cx='16.5' cy='9.5' r='2.4'/%3E%3Cpath d='M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.8 14.3c2.6-.4 4.9 1.1 5.7 4.2'/%3E%3C/svg%3E") center/24px no-repeat}
+.get .tick.ic-spark{background:var(--onyx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecd9ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.4L19 10l-5.2 1.7L12 17l-1.8-5.3L5 10l5.2-1.6z'/%3E%3Cpath d='M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E") center/24px no-repeat}
+.get .tick.ic-moon{background:var(--onyx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecd9ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z'/%3E%3C/svg%3E") center/24px no-repeat}
+.gets .stack{max-width:15ch;margin-left:auto;margin-right:auto}
+.gets-sub{max-width:560px;margin:18px auto 0;text-align:center;font-size:clamp(18px,1.4vw,21px);line-height:1.5;color:var(--body);text-wrap:balance}
+.gets .get-grid{margin-top:44px}
+.get h3{font-size:clamp(21px,1.7vw,24px)}
+.incl{max-width:860px;margin:48px auto 0;padding:30px clamp(22px,4vw,44px) 26px;border:1px solid var(--line);border-radius:28px;background:rgba(255,255,255,.55)}
+.incl h3{font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--goldtext);text-align:center}
+.incl ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px}
+.incl li{position:relative;padding-left:26px;font-size:16px;line-height:1.45;color:var(--body)}
+.incl li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.incl-note{margin-top:18px;text-align:center;font-size:14px;font-style:italic;color:var(--body)}
+.gets .center{margin-top:36px}
+.spots{font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldtext);margin-bottom:16px}
+.spots-n::before{content:var(--spots-left)}
+.hero .spots,.on-dark .spots{color:var(--gold)}
+.hero-text>p.hero-spots{font-size:14px;margin:0 0 18px;max-width:none}
+.hero-text>p.details{margin-bottom:12px}
+.tickets .spots.scarce{margin:18px 0 0}
+@media(max-width:860px){.incl ul{grid-template-columns:1fr}.hero-text>p.hero-spots{margin:0 auto 18px}}
+.dark .spots{color:var(--gold)}
+@media(max-width:640px){.gets .stack span{white-space:normal}.gets .stack{font-size:min(10.4vw,44px)}}

@@ -663,3 +663,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .invite-sig b{font-family:var(--script);font-style:italic;font-weight:400;font-size:34px;color:var(--ink)}
 .invite-card .invite-q{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:15px!important}
 .invite-q a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.invite-card{text-align:center}
+.invite-card p.invite-ask{margin-top:0}
+.invite-sig{justify-content:center;text-align:left}

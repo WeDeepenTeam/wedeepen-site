@@ -348,7 +348,7 @@ def render_episode_page(ep: dict, related: list) -> str:
         # aired under, and the @id + alternateName tie both names together.
         "partOfSeries": {
             "@type": "PodcastSeries",
-            "@id": "https://wedeepen.com/podcast/#series",
+            "@id": "https://wedeepen.com/podcast/#podcast",
             "name": show,
             "alternateName": OTHER_SHOW_NAME[show],
             "url": "https://wedeepen.com/podcast/",

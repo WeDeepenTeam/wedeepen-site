@@ -46,7 +46,7 @@ async function ldNode(file, id) {
   throw new Error(`build-standalone: no JSON-LD node ${id} in ${file}`);
 }
 const ORG_ID = `${SITE}/#organization`;
-const PERSON_ID = `${SITE}/about/#christina-weber`;
+const PERSON_ID = 'https://christinalweber.com/#christina-weber';
 
 // External links open safely and are marked as such.
 const hardenLinks = (html) => html.replace(/<a\b([^>]*?)href="(https?:\/\/(?!(?:www\.)?wedeepen\.com|circle\.wedeepen\.com)[^"]+)"([^>]*)>/gi,

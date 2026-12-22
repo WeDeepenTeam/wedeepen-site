@@ -32,7 +32,7 @@ function person({ name, jobTitle, description, image, links, id }) {
   if (/&/.test(name)) return { '@type': 'Thing', name };
   const p = { '@type': 'Person', name, jobTitle: jobTitle || undefined, description: description || undefined,
     image: abs(image) || undefined, sameAs: links.length ? links : undefined, memberOf: { '@id': `${SITE}/#organization` } };
-  if (id) p['@id'] = id;
+  if (id) { p['@id'] = id; p.url = 'https://christinalweber.com/'; }
   return JSON.parse(JSON.stringify(p));
 }
 
@@ -50,7 +50,7 @@ for (const m of html.matchAll(/<!-- STRATEGIST \d+: [^>]*-->([\s\S]*?)<\/section
     description: text((b.match(/<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/) || [])[1]),
     image: (b.match(/<img src="([^"]+)"/) || [])[1],
     links: sameAs(b),
-    id: /^Christina Weber$/.test(name) ? `${SITE}/about/#christina-weber` : undefined,
+    id: /^Christina Weber$/.test(name) ? 'https://christinalweber.com/#christina-weber' : undefined,
   }));
 }
 

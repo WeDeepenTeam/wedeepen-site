@@ -671,3 +671,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 a.sticky{text-align:center;text-decoration:none}
 a.btn{text-decoration:none}
 @media (max-width:1180px){.nav div a.btn{display:inline-block}}
+
+/* hero: one member quote in place of the star rating */
+.hero-quote{margin:26px 0 0;max-width:30em}
+.hero-quote blockquote{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--pale);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-quote figcaption{margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:860px){.hero-quote{margin:24px auto 0;text-align:center}.hero-quote blockquote{font-size:17px}}

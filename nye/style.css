@@ -666,3 +666,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .invite-card{text-align:center}
 .invite-card p.invite-ask{margin-top:0}
 .invite-sig{justify-content:center;text-align:left}
+
+/* invitation buttons are links */
+a.sticky{text-align:center;text-decoration:none}
+a.btn{text-decoration:none}
+@media (max-width:1180px){.nav div a.btn{display:inline-block}}

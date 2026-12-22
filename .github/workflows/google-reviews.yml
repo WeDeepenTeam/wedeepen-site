@@ -51,7 +51,7 @@ jobs:
       - name: Commit and push if anything changed
         id: commit
         run: |
-          git add reviews bc26 index.html membership
+          git add reviews index.html membership
           if git diff --cached --quiet; then
             echo "No new reviews."
             echo "changed=false" >> "$GITHUB_OUTPUT"

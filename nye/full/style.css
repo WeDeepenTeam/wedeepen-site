@@ -547,3 +547,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .yt-av{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
 .yt-av img{width:24px!important;height:24px!important;object-fit:contain}
 .yt-title{display:block;margin-top:8px;font-size:15px;font-weight:500}
+
+/* invitation buttons are links */
+a.sticky{text-align:center;text-decoration:none}
+a.btn{text-decoration:none}
+@media (max-width:1180px){.nav div a.btn{display:inline-block}}

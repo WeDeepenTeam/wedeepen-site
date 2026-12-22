@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LZ0EY5X593"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // Ad-review crawlers and headless browsers load pages too; skip GA4 for them so they
+    // don't show up as (not set) / Unassigned sessions.
+    if (!navigator.webdriver && !/bot|crawl|spider|facebookexternalhit|meta-external|HeadlessChrome|Lighthouse/i.test(navigator.userAgent)) gtag('config', 'G-LZ0EY5X593');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "z2chqpt354");
+  </script>
+  <script src="/js/checkout-tracking.js?v=3" defer></script>
+  
+<title>Your Invitation | New Year’s at the Gatsby | WeDeepen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap">
+<link rel="stylesheet" href="../style.css?v=21">
+<style>body{background:#0e0c0b}</style>
+</head>
+<body>
+<!-- PRIVATE BOOKING LINK: not linked from the site, not in the sitemap. Send it to invited guests. -->
+<dialog class="gate" id="gate" open aria-labelledby="gate-h">
+  <div class="gate-in">
+        <p class="kick">You’re invited</p>
+    <h2 id="gate-h">How We Celebrate <em>Together</em></h2>
+    <p class="gate-sub">We’ve created a few shared agreements to support a beautiful experience for everyone.</p>
+    <ol class="gate-list">
+      <li><b>High on life.</b>Our gathering is substance-free from arrival to departure.</li>
+      <li><b>Respect each other’s boundaries.</b>All experiences are opt-in. Ask for consent, honor each other’s relationships and respect a person’s no with grace.</li>
+      <li><b>Be present.</b>Give yourself permission to unplug, play, connect and enjoy our time together. Keep phones away during guided experiences.</li>
+      <li><b>Honor our privacy.</b>Personal stories stay private. Ask before photographing or sharing images of others.</li>
+      <li><b>Own your experience.</b>All feelings are welcome. Take responsibility for your needs and communicate with kindness.</li>
+      <li><b>Care for our beautiful home.</b>Respect the mansion, its house rules and our departure time of 9:40 am on January 1.</li>
+    </ol>
+    <label class="gate-yes"><input type="checkbox" id="gate-check"><span class="box" aria-hidden="true"></span><span>I agree to honor these shared agreements.</span></label>
+    <a class="btn is-off" id="gate-go" href="https://wedeepen.ticketspice.com/wedeepen-nye-gathering" aria-disabled="true">Continue to Tickets →</a>
+  </div>
+</dialog>
+<script>
+(function () {
+  var gate = document.getElementById('gate'), check = document.getElementById('gate-check'), go = document.getElementById('gate-go');
+  if (gate.open && typeof gate.showModal === 'function') { gate.close(); gate.showModal(); }
+  gate.addEventListener('cancel', function (e) { e.preventDefault(); });
+  check.addEventListener('change', function () {
+    go.classList.toggle('is-off', !check.checked);
+    go.setAttribute('aria-disabled', !check.checked);
+  });
+  go.addEventListener('click', function (e) { if (!check.checked) e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

@@ -97,6 +97,7 @@
 
   /* agreements gate */
   var gate = document.getElementById('gate'), check = document.getElementById('gate-check'), go = document.getElementById('gate-go');
+  if (gate) {
   function openGate() {
     if (typeof gate.showModal === 'function') gate.showModal(); else gate.setAttribute('open', '');
     gate.querySelector('.gate-in').scrollTop = 0;
@@ -109,10 +110,11 @@
     go.setAttribute('aria-disabled', !check.checked);
   });
   go.addEventListener('click', function (e) { if (!check.checked) e.preventDefault(); });
+  }
 
   /* stay in the loop (preview: checks the fields, sends nothing) */
   var form = document.getElementById('loop-form');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = form.querySelector('.form-msg');
     var name = form.firstname.value.trim(), mail = form.email.value.trim();

@@ -38,6 +38,9 @@ async function loadAlbumExtras() {
   // - cta_tagline (replaces the generic "next gathering is forming" line)
   // - og_image (site path to a hand-made 1200x630 JPEG share image; overrides
   //   the generated /images/og/gallery-<slug>.jpg)
+  // - hidden_photos (photo file names without extension, left off the album page;
+  //   the files and database rows stay, so removing a name brings a photo back)
+  // - cover_photo (file name without extension; overrides the database cover)
   const raw = await fs.readFile(ALBUMS_JSON, 'utf-8');
   const data = JSON.parse(raw);
   const map = {};
@@ -56,6 +59,8 @@ async function loadAlbumExtras() {
       cta_image_alt: a.cta_image_alt || null,
       cta_tagline: a.cta_tagline || null,
       og_image: a.og_image || null,
+      hidden_photos: a.hidden_photos || [],
+      cover_photo: a.cover_photo || null,
       // Public "download originals" link: explicit originals_url wins; or set
       // originals_public: true to expose the album's Drive folder. Default: off.
       originals_url: a.originals_url
@@ -110,17 +115,29 @@ async function writeFile(p, content) {
   console.log(`  ✓ ${path.relative(ROOT, p)}`);
 }
 
+const photoName = (p) => path.basename(p.full_url).replace(/\.[a-z]+$/i, '');
+
 async function buildAlbumPage(album, extras) {
-  const photos = await fetchAlbumPhotos(album.id);
+  const hidden = new Set(extras[album.slug]?.hidden_photos || []);
+  const allPhotos = await fetchAlbumPhotos(album.id);
+  const photos = allPhotos.filter((p) => !hidden.has(photoName(p)));
+  if (allPhotos.length - photos.length !== hidden.size) {
+    throw new Error(`${album.slug}: hidden_photos lists ${hidden.size} names but ${allPhotos.length - photos.length} matched`);
+  }
   if (photos.length === 0) {
     console.log(`  ⊘ ${album.slug}: 0 photos; skipping page`);
     return null;
   }
   const extra = extras[album.slug] || {};
+  let cover = album.cover && !hidden.has(photoName(album.cover)) ? album.cover : photos[0];
+  if (extra.cover_photo) {
+    cover = photos.find((p) => photoName(p) === extra.cover_photo);
+    if (!cover) throw new Error(`${album.slug}: cover_photo ${extra.cover_photo} not found`);
+  }
   const albumWithCover = {
     ...album,
-    cover_full_url: album.cover?.full_url || photos[0].full_url,
-    cover_thumb_url: album.cover?.thumb_url || photos[0].thumb_url,
+    cover_full_url: cover.full_url,
+    cover_thumb_url: cover.thumb_url,
     photographer: extra.photographer || null,
     parent_event: extra.parent_event || null,
     parent_event_title: extra.parent_event_title || null,

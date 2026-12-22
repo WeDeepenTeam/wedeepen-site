@@ -23,7 +23,12 @@ async function main() {
     .eq('is_archived', false);
   if (error) throw error;
 
+  // Albums with a hand-picked og_image in albums.json don't use the generated one.
+  const { albums: config } = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts', 'gallery', 'albums.json'), 'utf-8'));
+  const custom = new Set(config.filter((a) => a.og_image).map((a) => a.slug));
+
   for (const album of albums) {
+    if (custom.has(album.slug)) { console.log(`  ⊘ ${album.slug}: uses og_image from albums.json`); continue; }
     let coverUrl = album.cover?.full_url;
     if (!coverUrl) {
       const { data: first } = await supabase

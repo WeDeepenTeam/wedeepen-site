@@ -135,6 +135,7 @@ const jsonLd = {
   url: `https://wedeepen.com${URL_PATH}`,
   isPartOf: {
     '@type': 'PodcastSeries',
+    '@id': 'https://wedeepen.com/podcast/#podcast',
     name: 'Mastering Love',
     alternateName: 'Deepen with Christina',
     url: 'https://wedeepen.com/podcast/',

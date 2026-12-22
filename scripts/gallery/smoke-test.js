@@ -40,6 +40,9 @@ async function main() {
     .eq('is_archived', false);
   if (error) throw error;
 
+  const { albums: config } = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts', 'gallery', 'albums.json'), 'utf-8'));
+  const hiddenBySlug = Object.fromEntries(config.map((a) => [a.slug, a.hidden_photos || []]));
+
   console.log(`\nAlbum pages (${albums.length} albums)`);
   for (const album of albums) {
     const albumPath = path.join(GALLERY_DIR, album.slug, 'index.html');
@@ -57,7 +60,10 @@ async function main() {
       .from('gallery_media')
       .select('id', { count: 'exact', head: true })
       .eq('album_id', album.id);
-    check(`${album.slug}: img count >= photo count (${imgCount} >= ${dbCount})`, imgCount >= dbCount);
+    const hidden = hiddenBySlug[album.slug] || [];
+    const expected = dbCount - hidden.length;
+    check(`${album.slug}: img count >= photo count (${imgCount} >= ${expected})`, imgCount >= expected);
+    if (hidden.length) check(`${album.slug}: hidden photos absent`, !hidden.some((n) => html.includes(n)));
   }
 
   console.log(`\nResults: ${passed} passed, ${failed} failed`);

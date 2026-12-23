@@ -774,3 +774,7 @@ a.btn{text-decoration:none}
   .crew{gap:24px 14px}
   .crew img{width:88px;height:88px}
 }
+
+/* Seated portrait of Yossef */
+.lead-host img{object-position:50% 0}
+@media(max-width:860px){.lead-host img{object-position:50% 4%}}

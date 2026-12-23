@@ -552,3 +552,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 a.sticky{text-align:center;text-decoration:none}
 a.btn{text-decoration:none}
 @media (max-width:1180px){.nav div a.btn{display:inline-block}}
+
+.loop-done{margin-top:26px}
+.loop-done .form-msg{font-size:20px}

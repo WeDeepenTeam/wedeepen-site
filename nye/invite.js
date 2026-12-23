@@ -1,10 +1,12 @@
 /* WeDeepen · Request an Invitation (shared by /nye/ and /nye/full/)
    Every .ag-invite button opens a short form: name, email, optional phone. Each request adds a
    row to the "WeDeepen Website Sign-ups" Google Sheet and emails r@wedeepen.com (Apps Script,
-   source: scripts/lead-capture/signups-notify.gs). The thank-you shows only after the script
-   answers ok. The buttons stay mailto links, the fallback if this script or the save fails. */
+   source: scripts/lead-capture/signups-notify.gs), and also adds a row to Christina's own
+   "WeDeepen Leads" sheet (google-apps-script.gs). The thank-you shows once either one
+   answers ok, so one broken inbox or script never loses a request. The buttons stay mailto links, the fallback if this script or the save fails. */
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwOrt4wlG4J3zuvwmdaoakHLkv5sJB7NR_OAmlz1qNjnYQzu3QSlhscgijQHdj01Kfysw/exec';
+  var LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxTqMV9og1cnFzVI6KE5yLtjYcVD5C81cj0P3cPRcCJMynxIz2YsZHJ52IkvbnEo6s97Q/exec';
   var phone = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   var dlg, form, err, btn, sending = false;
 
@@ -73,16 +75,24 @@
     btn.textContent = 'Sending…';
     var stop = 'AbortController' in window ? new AbortController() : null;
     var timer = setTimeout(function () { if (stop) stop.abort(); }, 20000);
-    fetch(ENDPOINT, {
-      method: 'POST',
-      signal: stop ? stop.signal : undefined,
-      body: new URLSearchParams(Object.assign({
+    var post = function (url, fields) {
+      return fetch(url, { method: 'POST', signal: stop ? stop.signal : undefined, body: new URLSearchParams(fields) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { return !!(r && r.ok); })
+        .catch(function () { return false; });
+    };
+    Promise.all([
+      post(ENDPOINT, Object.assign({
         firstName: name, email: email, phone: tel,
         page: location.pathname + ' (NYE INVITATION REQUEST: please reach out)',
         hook: 'nye-invitation', device: phone ? 'phone' : 'desktop', result: 'NYE invitation request'
-      }, firstTouch()))
-    }).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r || !r.ok) throw new Error('not saved');
+      }, firstTouch())),
+      post(LEADS_ENDPOINT, {
+        firstName: name, email: email, phone: tel,
+        page: location.pathname + ' (NYE INVITATION REQUEST: please reach out)'
+      })
+    ]).then(function (saved) {
+      if (!saved[0] && !saved[1]) throw new Error('not saved');
       done(name);
       try {
         if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_source: 'nye_invitation' });

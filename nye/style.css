@@ -750,3 +750,27 @@ a.btn{text-decoration:none}
 /* Gathering size, right under the dates */
 .hero2 .hero-text>p.details:has(+.size){margin-bottom:4px}
 .hero2 .hero-text>p.size{font-size:15px;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--gold);text-wrap:balance}
+
+/* Yossef's card, compact */
+.duo{padding-bottom:84px}
+.lead-host{grid-template-columns:220px 1fr;max-width:760px;border-radius:26px}
+.lead-host img{aspect-ratio:auto;min-height:230px;object-position:62% 12%}
+.lead-host>div{padding:26px 34px}
+.lead-host .script-h{font-size:36px;margin:4px 0 2px}
+.lead-host .role{font-size:16px}
+.lead-host .role+p{font-size:16px;line-height:1.55;margin-top:10px}
+.duo .kick.center{margin-top:32px}
+.crew{max-width:960px;gap:20px;margin-top:18px}
+.crew img{width:96px;height:96px;margin-bottom:12px}
+.crew h3{font-size:20px}
+.crew .kick{font-size:11px}
+.crew p:last-child{font-size:14.5px;margin-top:6px}
+@media(max-width:860px){
+  .duo{padding-bottom:56px}
+  .lead-host{grid-template-columns:1fr;text-align:center;padding-top:24px}
+  .lead-host img{width:120px;height:120px;min-height:0;border-radius:50%;margin:0 auto}
+  .lead-host>div{padding:14px 22px 24px}
+  .lead-host .script-h{font-size:32px}
+  .crew{gap:24px 14px}
+  .crew img{width:88px;height:88px}
+}

@@ -1,12 +1,14 @@
-/* WeDeepen · Request an Invitation (shared by /nye/ and /nye/full/)
-   Every .ag-invite button opens a short form: name, email, optional phone. Each request adds a
+/* WeDeepen · Text to Register (shared by /nye/ and /nye/full/)
+   On phones every .ag-invite button is a plain sms: link with the message already written. On
+   computers it opens a short form: name, phone, one question, optional email. Each request adds a
    row to the "WeDeepen Website Sign-ups" Google Sheet and emails r@wedeepen.com (Apps Script,
    source: scripts/lead-capture/signups-notify.gs), and also adds a row to Christina's own
    "WeDeepen Leads" sheet (google-apps-script.gs). The thank-you shows once either one
-   answers ok, so one broken inbox or script never loses a request. The buttons stay mailto links, the fallback if this script or the save fails. */
+   answers ok, so one broken inbox or script never loses a request. If the save fails, the error offers email instead. */
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwOrt4wlG4J3zuvwmdaoakHLkv5sJB7NR_OAmlz1qNjnYQzu3QSlhscgijQHdj01Kfysw/exec';
   var LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxTqMV9og1cnFzVI6KE5yLtjYcVD5C81cj0P3cPRcCJMynxIz2YsZHJ52IkvbnEo6s97Q/exec';
+  var MAILTO = 'mailto:team@wedeepen.com?subject=New%20Year%27s%20at%20the%20Gatsby&body=Hi%20Christina!%20I%27d%20love%20to%20come%20to%20New%20Year%27s%20at%20the%20Gatsby.';
   var phone = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   var dlg, form, err, btn, sending = false;
 
@@ -19,14 +21,15 @@
       '<div class="gate-in">' +
         '<button class="gate-x" type="button" aria-label="Close">×</button>' +
         '<form class="inv-form" novalidate>' +
-          '<h2 id="inv-h">Request an <em>Invitation</em></h2>' +
-          '<p class="gate-sub">Tell us where to reach you, and we’ll be in touch personally.</p>' +
+          '<h2 id="inv-h">Text to <em>Register</em></h2>' +
+          '<p class="gate-sub">Text us at <strong class="inv-num">(833) 407-0037</strong>, or leave your number and we’ll text you.</p>' +
           '<div class="inv-hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off"></div>' +
           '<label>Name<input name="firstname" type="text" autocomplete="name" maxlength="100" required></label>' +
-          '<label>Email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="150" required></label>' +
-          '<label>Phone <i>(optional)</i><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25"></label>' +
+          '<label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" required></label>' +
+          '<label>What do you want most in 2027?<input name="want" type="text" autocomplete="off" maxlength="120"></label>' +
+          '<label>Email <i>(optional)</i><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></label>' +
           '<p class="inv-err" role="alert"></p>' +
-          '<button type="submit" class="btn">Send My Request</button>' +
+          '<button type="submit" class="btn">Send</button>' +
         '</form>' +
         '<div class="inv-done" tabindex="-1" hidden>' +
           '<h2>We’ve got <em>your request.</em></h2>' +
@@ -65,11 +68,13 @@
 
   function send(mailto) {
     if (sending) return;
-    var name = form.firstname.value.trim(), email = form.email.value.trim(), tel = form.phone.value.trim();
+    var name = form.firstname.value.trim(), email = form.email.value.trim(), tel = form.phone.value.trim(), want = form.want.value.trim();
     err.textContent = '';
     if (form.company.value) { done(name); return; } // honeypot: bot, send nothing
     if (!name) { err.textContent = 'Please add your name.'; form.firstname.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please add a valid email address.'; form.email.focus(); return; }
+    if (tel.replace(/\D/g, '').length < 10) { err.textContent = 'Please add your phone number with area code.'; form.phone.focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please check your email address, or leave it blank.'; form.email.focus(); return; }
+    var note = location.pathname + ' (NYE INVITATION REQUEST: please text them)' + (want ? ' 2027: ' + want : '');
     sending = true;
     btn.disabled = true;
     btn.textContent = 'Sending…';
@@ -84,12 +89,12 @@
     Promise.all([
       post(ENDPOINT, Object.assign({
         firstName: name, email: email, phone: tel,
-        page: location.pathname + ' (NYE INVITATION REQUEST: please reach out)',
+        page: note,
         hook: 'nye-invitation', device: phone ? 'phone' : 'desktop', result: 'NYE invitation request'
       }, firstTouch())),
-      post(LEADS_ENDPOINT, {
-        firstName: name, email: email, phone: tel,
-        page: location.pathname + ' (NYE INVITATION REQUEST: please reach out)'
+      post(LEADS_ENDPOINT, { // this script refuses a blank email
+        firstName: name, email: email || '(none given)', phone: tel,
+        page: note
       })
     ]).then(function (saved) {
       if (!saved[0] && !saved[1]) throw new Error('not saved');
@@ -105,13 +110,17 @@
       clearTimeout(timer);
       sending = false;
       btn.disabled = false;
-      btn.textContent = 'Send My Request';
+      btn.textContent = 'Send';
     });
   }
 
   document.querySelectorAll('a.ag-invite').forEach(function (b) {
     b.addEventListener('click', function (e) {
-      if (!dlg && !build(b.href)) return;
+      if (phone) { // let the sms: link open Messages
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'nye_text_tap'); } catch (x) { /* ignore */ }
+        return;
+      }
+      if (!dlg && !build(MAILTO)) return;
       e.preventDefault();
       dlg.showModal();
     });

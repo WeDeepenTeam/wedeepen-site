@@ -782,3 +782,8 @@ a.btn{text-decoration:none}
 /* Hero line breaks: city on its own line on phones, hyphenated words stay whole */
 .nb,.when-city{white-space:nowrap}
 @media(max-width:860px){.when-dot{display:none}.when-city{display:block}}
+
+/* What it costs, under the three days */
+.contrib{max-width:620px;margin:44px auto 0;text-align:center;text-wrap:balance}
+.contrib h3{font-family:var(--script);font-style:italic;font-weight:400;font-size:30px;line-height:1.2;margin:0 0 10px;font-variant-numeric:lining-nums}
+.contrib p{margin:0;color:var(--body)}

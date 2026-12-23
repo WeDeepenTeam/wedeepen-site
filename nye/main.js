@@ -48,17 +48,17 @@
   });
 
   /* YouTube players */
-  function embed(holder, id, start, vertical) {
+  function embed(holder, id, title) {
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1' + (start ? '&start=' + start : '');
-    f.title = vertical ? 'The vibe of the WeDeepen community' : 'ML 010: When your life falls apart, with Yossef Sagi';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    f.title = title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     var old = holder.querySelector('iframe, .poster'); if (old) old.remove();
     holder.appendChild(f);
   }
-  var vibe = document.getElementById('vibe');
-  if (vibe) vibe.querySelector('.poster').addEventListener('click', function () { embed(vibe, '_7Zx-du47yM', 0, true); });
+  var tour = document.getElementById('venue-video');
+  if (tour) tour.querySelector('.poster').addEventListener('click', function () { embed(tour, 'ynNkjg18pbo', 'Video tour of the Gatsby Mansion'); });
 
   /* tabs (itinerary days, bedroom floors) */
   document.querySelectorAll('[role="tablist"]').forEach(function (list) {
@@ -111,16 +111,4 @@
   });
   go.addEventListener('click', function (e) { if (!check.checked) e.preventDefault(); });
   }
-
-  /* stay in the loop (preview: checks the fields, sends nothing) */
-  var form = document.getElementById('loop-form');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = form.querySelector('.form-msg');
-    var name = form.firstname.value.trim(), mail = form.email.value.trim();
-    msg.hidden = false;
-    if (!name) { msg.textContent = 'Please add your first name.'; form.firstname.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { msg.textContent = 'Please add a valid email address.'; form.email.focus(); return; }
-    msg.textContent = 'Preview only: on wedeepen.com this sends your Four Pillars guide.';
-  });
 })();

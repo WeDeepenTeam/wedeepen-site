@@ -677,3 +677,27 @@ a.btn{text-decoration:none}
 .hero-quote blockquote{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--pale);text-shadow:0 1px 12px rgba(0,0,0,.9)}
 .hero-quote figcaption{margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 @media(max-width:860px){.hero-quote{margin:24px auto 0;text-align:center}.hero-quote blockquote{font-size:17px}}
+
+/* short page (Dec 22): Christina's note, the destination, one last button */
+.note-card{grid-template-columns:1fr;max-width:820px;margin-left:auto;margin-right:auto}
+.note-card .lead-l p{font-size:clamp(18px,1.5vw,20px)}
+.note-card .lead-l .note-ask{font-family:var(--script);font-style:italic;font-size:clamp(23px,2vw,28px);line-height:1.3;color:var(--goldtext);margin-top:26px}
+.note-card .invite-sig{justify-content:flex-start}
+.dest{padding:110px 0}
+.dest .stack{font-size:clamp(46px,7vw,100px)}
+.dest .lede,.dest-p{text-align:center;max-width:680px;margin-left:auto;margin-right:auto;text-wrap:balance}
+.dest-p{color:var(--dbody);margin-top:12px}
+.dest .player{margin-top:44px;box-shadow:0 50px 90px -50px rgba(0,0,0,.9)}
+.dest-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.dest-row img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
+.final p.final-q{font-family:var(--head);font-style:normal;font-size:16px;color:var(--pale);margin:38px auto 0}
+.final-q a{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:860px){
+  .dest{padding:70px 0}
+  .dest .stack{font-size:12vw}
+  .dest .player{margin-top:32px;border-radius:20px}
+  .dest-row{gap:8px;margin-top:8px}
+  .dest-row img{border-radius:12px;aspect-ratio:1}
+}
+.dest+.final{padding-bottom:110px}
+@media(max-width:860px){.dest+.final{padding-bottom:80px}}

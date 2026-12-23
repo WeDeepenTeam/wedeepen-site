@@ -778,3 +778,7 @@ a.btn{text-decoration:none}
 /* Seated portrait of Yossef */
 .lead-host img{object-position:50% 0}
 @media(max-width:860px){.lead-host img{object-position:50% 4%}}
+
+/* Hero line breaks: city on its own line on phones, hyphenated words stay whole */
+.nb,.when-city{white-space:nowrap}
+@media(max-width:860px){.when-dot{display:none}.when-city{display:block}}

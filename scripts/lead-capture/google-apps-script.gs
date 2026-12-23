@@ -36,7 +36,7 @@ function doPost(e) {
     var nye = String(p.page || '').indexOf('NYE INVITATION') !== -1;
     MailApp.sendEmail({
       to: 'c@wedeepen.com',
-      replyTo: String(p.email).slice(0, 200),
+      replyTo: String(p.email).indexOf('@') > 0 ? String(p.email).slice(0, 200) : 'c@wedeepen.com',
       subject: (nye ? "New Year's invitation request: " : 'New website lead: ') + String(p.firstName).slice(0, 100),
       body: [
         'Name: ' + String(p.firstName).slice(0, 200),

@@ -13,3 +13,4 @@
 .inv .btn[disabled]{opacity:.65;cursor:default}
 .inv-done{outline:0}
 .inv-done .gate-sub{margin-top:16px}
+.inv-num{white-space:nowrap;color:var(--ink)}

@@ -26,7 +26,7 @@
           '<div class="inv-hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off"></div>' +
           '<label>Name<input name="firstname" type="text" autocomplete="name" maxlength="100" required></label>' +
           '<label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" required></label>' +
-          '<label>What do you want most in 2027?<input name="want" type="text" autocomplete="off" maxlength="120"></label>' +
+          '<label>What draws you to this event?<input name="want" type="text" autocomplete="off" maxlength="120"></label>' +
           '<label>Email <i>(optional)</i><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></label>' +
           '<p class="inv-err" role="alert"></p>' +
           '<button type="submit" class="btn">Send</button>' +
@@ -74,7 +74,7 @@
     if (!name) { err.textContent = 'Please add your name.'; form.firstname.focus(); return; }
     if (tel.replace(/\D/g, '').length < 10) { err.textContent = 'Please add your phone number with area code.'; form.phone.focus(); return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please check your email address, or leave it blank.'; form.email.focus(); return; }
-    var note = location.pathname + ' (NYE INVITATION REQUEST: please text them)' + (want ? ' 2027: ' + want : '');
+    var note = location.pathname + ' (NYE INVITATION REQUEST: please text them)' + (want ? ' Drawn because: ' + want : '');
     sending = true;
     btn.disabled = true;
     btn.textContent = 'Sending…';

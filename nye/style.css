@@ -749,5 +749,4 @@ a.btn{text-decoration:none}
 
 /* Gathering size, right under the dates */
 .hero2 .hero-text>p.details:has(+.size){margin-bottom:4px}
-.hero2 .hero-text>p.size{text-wrap:balance}
-@media(max-width:860px){.hero2 .hero-text>p.size{font-size:13px;letter-spacing:.06em}}
+.hero2 .hero-text>p.size{font-size:15px;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--gold);text-wrap:balance}

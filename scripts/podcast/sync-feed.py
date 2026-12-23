@@ -82,6 +82,20 @@ def attr(item, name, a):
     return html.unescape(m.group(1)) if m else ""
 
 
+def clean_notes(notes):
+    """Drop code that rides along when show notes are pasted into Libsyn from a
+    web page or chat app. Empty HTML comments ("<!---->") are the known case
+    (ML 011, Dec 2026): Libsyn's content:encoded escapes them to
+    "&lt;!----&gt;", so they pass for ordinary text and print on the page.
+    Removes both forms, turns <div> blocks into paragraphs, and drops the
+    paragraphs that are left empty."""
+    t = re.sub(r"<!--.*?-->|&lt;!--.*?--&gt;", "", notes, flags=re.S)
+    t = re.sub(r"<(/?)div\b[^>]*>", r"<\1p>", t, flags=re.I)
+    t = re.sub(r"(?:<p\b[^>]*>\s*)+(?=<p\b)", "", t, flags=re.I)
+    t = re.sub(r"</p>(?:\s*</p>)+", "</p>", t, flags=re.I)
+    return re.sub(r"<p\b[^>]*>(?:\s|&nbsp;|\u00a0|<br\s*/?>)*</p>", "", t, flags=re.I)
+
+
 def to_text(desc_html):
     t = re.sub(r"<br\s*/?>", "\n", desc_html, flags=re.I)
     t = re.sub(r"</(p|li|div|h\d)>", "\n\n", t, flags=re.I)
@@ -96,7 +110,7 @@ def to_text(desc_html):
 # Section labels in Mastering Love show notes. Libsyn's feed drops <strong> and
 # <br>, so these come through as plain text and are bolded again here.
 LABELS = ("In this episode", "Key Takeaways", "Books and Frameworks Mentioned",
-          "Frameworks Mentioned", "Books Mentioned", "Go from listening to practicing")
+          "Frameworks Mentioned", "Books Mentioned", "Chapters", "Go from listening to practicing")
 TIMESTAMP = r"(?:\d{1,2}:)?\d{1,2}:\d{2}"
 
 
@@ -131,7 +145,7 @@ def to_html(desc_html):
                 items = [re.sub(r"^(?:<br>|\s)+|(?:<br>|\s)+$", "", p) for p in rest.split("•")]
                 items = [i for i in items if i]
                 return f"<p><strong>{label}</strong></p><ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
-            if label == "In this episode" and re.match(rf"{TIMESTAMP}\s", rest):
+            if label in ("In this episode", "Chapters") and re.match(rf"{TIMESTAMP}\s", rest):
                 parts = [p.strip() for p in re.split(rf"(?:<br>)?\s*(?<![\d:])(?={TIMESTAMP}\s)", rest) if p.strip()]
                 if all(re.match(TIMESTAMP, p) for p in parts):
                     return f"<p><strong>{label}</strong></p><ul>" + "".join(f"<li>{p}</li>" for p in parts) + "</ul>"
@@ -146,6 +160,9 @@ def to_html(desc_html):
         return m.group(0)
 
     t = re.sub(r"<p>(.*?)</p>", label_para, t, flags=re.S)
+    # Chapters typed as one paragraph per timestamp become a list.
+    t = re.sub(rf"(?:<p>{TIMESTAMP}\s(?:(?!</?p>).)*</p>){{2,}}",
+               lambda m: "<ul>" + m.group(0).replace("<p>", "<li>").replace("</p>", "</li>") + "</ul>", t)
     # Circle moved to network.wedeepen.com; old show notes still say circle.
     return t.replace("circle.wedeepen.com", "network.wedeepen.com")
 
@@ -181,7 +198,7 @@ def main():
         dt = parsedate_to_datetime(tag(it, "pubDate"))
         show, num = code_of(title)
         image = attr(it, "itunes:image", "href")
-        notes = tag(it, "content:encoded") or tag(it, "description")
+        notes = clean_notes(tag(it, "content:encoded") or tag(it, "description"))
         new.append({
             "title": title,
             "episode": num or "",

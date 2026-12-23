@@ -632,7 +632,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .spots-n::before{content:var(--spots-left)}
 .hero .spots,.on-dark .spots{color:var(--gold)}
 .hero-text>p.hero-spots{font-size:14px;margin:0 0 18px;max-width:none}
-.hero-text>p.details{margin-bottom:12px}
+.hero-text>p.details{margin-bottom:30px}
 .tickets .spots.scarce{margin:18px 0 0}
 @media(max-width:860px){.incl ul{grid-template-columns:1fr}.hero-text>p.hero-spots{margin:0 auto 18px}}
 .dark .spots{color:var(--gold)}

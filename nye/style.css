@@ -710,7 +710,6 @@ a.btn{text-decoration:none}
 .flow-days .kick{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--goldtext)}
 .flow-days h3{font-family:var(--script);font-style:italic;font-weight:400;font-size:30px;line-height:1.15;margin-top:10px}
 .flow-days article>p:last-child{color:var(--body);font-size:17px;line-height:1.55;margin-top:12px;text-wrap:pretty}
-.flow-note{text-align:center;color:var(--body);margin-top:36px;text-wrap:balance}
 @media(max-width:860px){
   .flow{padding:34px 0 66px}
   .flow .stack{font-size:9.4vw}

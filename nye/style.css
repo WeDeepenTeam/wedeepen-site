@@ -746,3 +746,8 @@ a.btn{text-decoration:none}
   .crew article:first-child{grid-column:1/-1}
   .crew img{width:112px;height:112px;margin-bottom:12px}
 }
+
+/* Gathering size, right under the dates */
+.hero2 .hero-text>p.details:has(+.size){margin-bottom:4px}
+.hero2 .hero-text>p.size{text-wrap:balance}
+@media(max-width:860px){.hero2 .hero-text>p.size{font-size:13px;letter-spacing:.06em}}

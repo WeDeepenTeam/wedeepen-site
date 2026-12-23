@@ -120,16 +120,4 @@
   });
   go.addEventListener('click', function (e) { if (!check.checked) e.preventDefault(); });
   }
-
-  /* stay in the loop (preview: checks the fields, sends nothing) */
-  var form = document.getElementById('loop-form');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = form.querySelector('.form-msg');
-    var name = form.firstname.value.trim(), mail = form.email.value.trim();
-    msg.hidden = false;
-    if (!name) { msg.textContent = 'Please add your first name.'; form.firstname.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { msg.textContent = 'Please add a valid email address.'; form.email.focus(); return; }
-    msg.textContent = 'Preview only: on wedeepen.com this sends your Four Pillars guide.';
-  });
 })();

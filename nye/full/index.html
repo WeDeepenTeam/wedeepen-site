@@ -50,8 +50,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="../invite.css?v=1">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="../invite.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
 {
@@ -59,7 +59,7 @@
   "@type": "Event",
   "name": "New Year's at the Gatsby",
   "description": "A completely sober New Year's gathering for 30 people at the Gatsby Mansion in Austin, TX.",
-  "startDate": "2026-12-30T18:00:00-06:00",
+  "startDate": "2026-12-30T16:00:00-06:00",
   "endDate": "2027-01-01T10:00:00-06:00",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "eventStatus": "https://schema.org/EventScheduled",
@@ -362,9 +362,9 @@
     </div>
     <div class="day-card rv">
       <div class="day" role="tabpanel" id="day-0" aria-labelledby="day-tab-0">
-        <div class="day-head"><p class="kick">Dec 30 · The Egg</p><h3>The Egg</h3><p>4:30pm to 9:45pm</p></div>
+        <div class="day-head"><p class="kick">Dec 30 · The Egg</p><h3>The Egg</h3><p>4pm to 9:45pm</p></div>
         <ol class="sched">
-          <li><time>4:30pm</time><div><h4>Arrive and settle in</h4><p>Check in, find your room, get comfortable.</p></div></li>
+          <li><time>4:00pm</time><div><h4>Arrive and settle in</h4><p>Check in, find your room, get comfortable.</p></div></li>
           <li><time>5:45pm</time><div><h4>Meet and greet</h4><p>Meet each other and the agreements that free everyone to go all in.</p></div></li>
           <li><time>6:00pm</time><div><h4>Opening</h4><p>The butterfly story begins at the dinner table, with a few reflective prompts and a guided visualization.</p></div></li>
           <li><time>6:35pm</time><div><h4>Welcome dinner</h4></div></li>
@@ -489,7 +489,7 @@
       <p>A private Austin estate, all ours for the celebration. A pool, a theater, a game room, and plenty of beautiful spaces to get lost in conversation.</p>
       <p>Picture yourself here, surrounded by incredible people, making memories as you ring in 2027.</p>
       <dl class="facts">
-        <div><dt>The Egg</dt><dd>Dec 30, 4:30 to 9:45pm</dd></div>
+        <div><dt>The Egg</dt><dd>Dec 30, 4 to 9:45pm</dd></div>
         <div><dt>NYE</dt><dd>Dec 31, 8am on</dd></div>
         <div><dt>Guests</dt><dd>30 max</dd></div>
         <div><dt>Vibe</dt><dd>Fully alive. Substance-free.</dd></div>
@@ -684,14 +684,18 @@
       <p class="kick">Not ready to book yet?</p>
       <h3>Stay in <em>the loop.</em></h3>
       <p>Get Christina’s emails: new dates, private invitations, and our free Four Pillars guide to start.</p>
-      <!-- Preview only: this form checks the fields and sends nothing.
-           On wedeepen.com it is [data-guide-form], wired by /js/lead-capture.js to MailerLite. -->
-      <form class="loop-form" id="loop-form" novalidate>
+      <!-- Wired by /js/lead-capture.js ([data-guide-form] -> MailerLite "Four Pillars guide" group) -->
+      <form class="loop-form" data-guide-form novalidate>
+        <div class="inv-hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <input name="firstname" type="text" autocomplete="given-name" placeholder="First name" aria-label="First name" required>
         <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
         <button type="submit" class="btn">Count Me In</button>
-        <p class="form-msg" role="alert" hidden></p>
+        <p class="form-msg" data-guide-err role="alert" style="display:none"></p>
       </form>
+      <div class="loop-done" data-guide-done style="display:none">
+        <p class="form-msg" data-guide-hi>Check your inbox.</p>
+        <p>Your Four Pillars guide is on its way from Christina at WeDeepen. Not there in 2 minutes? Look in Promotions or spam.</p>
+      </div>
       <p class="small">A few emails a month. Unsubscribe anytime.</p>
     </div>
   </div>
@@ -707,7 +711,7 @@
 
 <a class="sticky ag-invite" id="sticky" href="mailto:team@wedeepen.com?subject=New%20Year%27s%20at%20the%20Gatsby&amp;body=Hi%20Christina!%20I%27m%20curious%20about%20New%20Year%27s%20at%20the%20Gatsby.%20I%27d%20love%20to%20learn%20more!">Request an Invitation →</a>
 
-<script src="main.js?v=3"></script>
-<script src="../invite.js?v=1"></script>
+<script src="main.js?v=4"></script>
+<script src="../invite.js?v=2"></script>
 </body>
 </html>

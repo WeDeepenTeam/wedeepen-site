@@ -1,69 +1,108 @@
-/* WeDeepen · Request an Invitation pop-up (shared by /nye/ and /nye/full/)
-   Every .ag-invite button is a mailto link. On computers with no email app set up, a mailto
-   click does nothing, so this offers Gmail, the visitor's email app, or copying the address.
-   Address, subject and message are read from the button's own link: edit them there. */
+/* WeDeepen · Request an Invitation (shared by /nye/ and /nye/full/)
+   Every .ag-invite button opens a short form: name, email, optional phone. Each request adds a
+   row to the "WeDeepen Website Sign-ups" Google Sheet and emails r@wedeepen.com (Apps Script,
+   source: scripts/lead-capture/signups-notify.gs). The thank-you shows only after the script
+   answers ok. The buttons stay mailto links, the fallback if this script or the save fails. */
 (function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwOrt4wlG4J3zuvwmdaoakHLkv5sJB7NR_OAmlz1qNjnYQzu3QSlhscgijQHdj01Kfysw/exec';
   var phone = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  var dlg, gmail, app, copy, addr;
+  var dlg, form, err, btn, sending = false;
 
-  function build() {
+  function build(mailto) {
     dlg = document.createElement('dialog');
-    if (typeof dlg.showModal !== 'function') return false;
+    if (typeof dlg.showModal !== 'function') { dlg = null; return false; }
     dlg.className = 'gate inv';
     dlg.setAttribute('aria-labelledby', 'inv-h');
     dlg.innerHTML =
       '<div class="gate-in">' +
         '<button class="gate-x" type="button" aria-label="Close">×</button>' +
-        '<p class="kick">By invitation</p>' +
-        '<h2 id="inv-h">Request an <em>Invitation</em></h2>' +
-        '<p class="gate-sub">Your note to Christina is already started. Choose how you’d like to send it.</p>' +
-        '<div class="inv-go">' +
-          '<a class="btn inv-gmail" target="_blank" rel="noopener">Open in Gmail</a>' +
-          '<a class="btn inv-app">Open in my email app</a>' +
+        '<form class="inv-form" novalidate>' +
+          '<h2 id="inv-h">Request an <em>Invitation</em></h2>' +
+          '<p class="gate-sub">Tell us where to reach you, and we’ll be in touch personally.</p>' +
+          '<div class="inv-hp" aria-hidden="true"><input name="company" type="text" tabindex="-1" autocomplete="off"></div>' +
+          '<label>Name<input name="firstname" type="text" autocomplete="name" maxlength="100" required></label>' +
+          '<label>Email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="150" required></label>' +
+          '<label>Phone <i>(optional)</i><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25"></label>' +
+          '<p class="inv-err" role="alert"></p>' +
+          '<button type="submit" class="btn">Send My Request</button>' +
+        '</form>' +
+        '<div class="inv-done" tabindex="-1" hidden>' +
+          '<h2>We’ve got <em>your request.</em></h2>' +
+          '<p class="gate-sub">Thank you<span class="inv-name"></span>. We’ll reach out to you soon about New Year’s at the Gatsby.</p>' +
+          '<p class="gate-sub">Want to talk sooner? Text us at <a href="sms:+18334070037">(833) 407-0037</a>.</p>' +
         '</div>' +
-        '<p class="inv-or">Or write to us at</p>' +
-        '<div class="inv-copy"><span class="inv-addr"></span><button type="button">Copy</button></div>' +
-        '<p class="inv-said" role="status"></p>' +
       '</div>';
     document.body.appendChild(dlg);
-    gmail = dlg.querySelector('.inv-gmail');
-    app = dlg.querySelector('.inv-app');
-    addr = dlg.querySelector('.inv-addr');
-    copy = dlg.querySelector('.inv-copy button');
-    var said = dlg.querySelector('.inv-said');
-    /* phones open their own mail app reliably, and Gmail's web composer doesn't suit them */
-    if (phone) gmail.remove();
-    else app.classList.add('inv-two');
-
+    form = dlg.querySelector('form');
+    err = dlg.querySelector('.inv-err');
+    btn = form.querySelector('.btn');
     dlg.querySelector('.gate-x').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', function () { said.textContent = ''; copy.textContent = 'Copy'; });
-
-    function pick() {
-      var r = document.createRange(); r.selectNodeContents(addr);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      said.textContent = 'Address selected, ready to copy.';
-    }
-    copy.addEventListener('click', function () {
-      if (!navigator.clipboard) return pick();
-      navigator.clipboard.writeText(addr.textContent).then(function () {
-        copy.textContent = 'Copied';
-        said.textContent = 'Email address copied.';
-      }, pick);
-    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); send(mailto); });
     return true;
+  }
+
+  function firstTouch() {
+    try {
+      var a = JSON.parse(localStorage.getItem('wd_first_touch') || 'null') || {};
+      return {
+        firstSource: a.source || '', firstMedium: a.medium || '', firstCampaign: a.campaign || '',
+        firstLanding: a.landing || '', firstClickId: a.click || '',
+        firstSeen: a.t ? new Date(a.t).toISOString().slice(0, 10) : ''
+      };
+    } catch (e) { return {}; }
+  }
+
+  function done(name) {
+    dlg.querySelector('.inv-name').textContent = name ? ', ' + name.split(/\s+/)[0] : '';
+    form.hidden = true;
+    var box = dlg.querySelector('.inv-done');
+    box.hidden = false;
+    box.focus();
+  }
+
+  function send(mailto) {
+    if (sending) return;
+    var name = form.firstname.value.trim(), email = form.email.value.trim(), tel = form.phone.value.trim();
+    err.textContent = '';
+    if (form.company.value) { done(name); return; } // honeypot: bot, send nothing
+    if (!name) { err.textContent = 'Please add your name.'; form.firstname.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please add a valid email address.'; form.email.focus(); return; }
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    var stop = 'AbortController' in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    fetch(ENDPOINT, {
+      method: 'POST',
+      signal: stop ? stop.signal : undefined,
+      body: new URLSearchParams(Object.assign({
+        firstName: name, email: email, phone: tel,
+        page: location.pathname + ' (NYE INVITATION REQUEST: please reach out)',
+        hook: 'nye-invitation', device: phone ? 'phone' : 'desktop', result: 'NYE invitation request'
+      }, firstTouch()))
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok) throw new Error('not saved');
+      done(name);
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_source: 'nye_invitation' });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'NYE invitation request' });
+      } catch (e) { /* tracking never blocks the request */ }
+    }).catch(function () {
+      err.innerHTML = 'That didn’t go through. Please try again, or <a>email us</a> and we’ll take it from there.';
+      err.querySelector('a').href = mailto;
+    }).then(function () {
+      clearTimeout(timer);
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = 'Send My Request';
+    });
   }
 
   document.querySelectorAll('a.ag-invite').forEach(function (b) {
     b.addEventListener('click', function (e) {
-      if (b.protocol !== 'mailto:') return;
-      if (!dlg && !build()) return;
+      if (!dlg && !build(b.href)) return;
       e.preventDefault();
-      var q = b.href.split('?'), p = new URLSearchParams(q[1] || '');
-      addr.textContent = decodeURIComponent(q[0].slice(7));
-      app.href = b.href;
-      gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr.textContent) +
-        '&su=' + encodeURIComponent(p.get('subject') || '') + '&body=' + encodeURIComponent(p.get('body') || '');
       dlg.showModal();
     });
   });

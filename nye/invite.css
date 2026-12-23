@@ -1,19 +1,15 @@
 /* Request an Invitation pop-up: sits on the .gate dialog styles in each page's style.css */
-.inv{width:min(560px,100% - 32px)}
-.inv .gate-in{padding-bottom:34px}
-.inv h2{padding-right:34px}
-.inv-go{display:flex;flex-direction:column;gap:30px;margin:36px 12px 0}
-.inv .inv-go .btn{margin:0;text-align:center}
-.inv .inv-two{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold)}
-.inv .inv-two:hover{background:var(--glow);color:var(--ink)}
-.inv-or{margin-top:34px;text-align:center;font-size:15px;color:var(--body)}
-.inv-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:8px 8px 8px 22px;background:#fff;border-radius:100px}
-.inv-addr{font-weight:700;white-space:nowrap;user-select:all;-webkit-user-select:all}
-.inv-copy button{flex:none;min-height:44px;padding:0 22px;border-radius:100px;background:var(--onyx);color:#fff;font-weight:700;font-size:15px}
-.inv-said{min-height:1.5em;margin-top:10px;text-align:center;font-size:15px;font-weight:600;color:var(--goldtext)}
-@media (max-width:480px){
-  .inv-copy{padding-left:18px;gap:8px}
-  .inv-addr{font-size:15px}
-  .inv-copy button{padding:0 18px}
-}
-@media (max-width:350px){.inv-copy{flex-direction:column;border-radius:24px;padding:14px}}
+.inv{width:min(540px,100% - 32px)}
+.inv h2{padding-right:34px;margin-top:0}
+.inv-form label{display:block;margin-top:18px;font-weight:700;font-size:15px;color:var(--ink)}
+.inv-form label i{font-weight:500;font-style:normal;color:var(--body)}
+.inv-form input{display:block;width:100%;margin-top:6px;font:inherit;font-weight:500;font-size:17px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px}
+.inv-form input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.inv-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.inv-err{color:#9b2c1f;font-weight:600;font-size:15px}
+.inv-err:not(:empty){margin-top:14px}
+.inv-err a,.inv-done a{white-space:nowrap;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.inv .inv-form .btn{display:block;width:calc(100% - 24px);margin:30px 12px 12px;text-align:center}
+.inv .btn[disabled]{opacity:.65;cursor:default}
+.inv-done{outline:0}
+.inv-done .gate-sub{margin-top:16px}

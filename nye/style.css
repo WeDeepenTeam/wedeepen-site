@@ -785,5 +785,4 @@ a.btn{text-decoration:none}
 
 /* What it costs, under the three days */
 .contrib{max-width:620px;margin:44px auto 0;text-align:center;text-wrap:balance}
-.contrib h3{font-family:var(--script);font-style:italic;font-weight:400;font-size:30px;line-height:1.2;margin:0 0 10px;font-variant-numeric:lining-nums}
-.contrib p{margin:0;color:var(--body)}
+.contrib h3,.contrib p{font-family:inherit;font-style:normal;font-weight:400;font-size:15px;line-height:1.6;letter-spacing:0;text-transform:none;margin:0;color:var(--body)}

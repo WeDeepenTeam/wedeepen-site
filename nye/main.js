@@ -48,9 +48,9 @@
   });
 
   /* YouTube players */
-  function embed(holder, id, title) {
+  function embed(holder, id, title, start) {
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1' + (start ? '&start=' + start : '');
     f.title = title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
@@ -58,7 +58,7 @@
     holder.appendChild(f);
   }
   var tour = document.getElementById('venue-video');
-  if (tour) tour.querySelector('.poster').addEventListener('click', function () { embed(tour, 'ynNkjg18pbo', 'Video tour of the Gatsby Mansion'); });
+  if (tour) tour.querySelector('.poster').addEventListener('click', function () { embed(tour, 'ynNkjg18pbo', 'Video tour of the Gatsby Mansion', 26); });
 
   /* tabs (itinerary days, bedroom floors) */
   document.querySelectorAll('[role="tablist"]').forEach(function (list) {

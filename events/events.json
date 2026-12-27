@@ -1,30 +1,8 @@
 {
-  "last_updated": "2026-12-22T00:59:28.503Z",
+  "last_updated": "2026-12-27T22:38:48.838Z",
   "source": "network.wedeepen.com",
-  "event_count": 76,
+  "event_count": 78,
   "events": [
-    {
-      "id": "love-mastermind-melanie-wild",
-      "title": "Love Mastermind: Melanie Wild",
-      "date": "2026-12-22",
-      "end_date": null,
-      "time": "6:00 PM",
-      "starts_at_iso": "2026-12-23T00:00:00.000Z",
-      "ends_at_iso": "2026-12-23T01:30:00.000Z",
-      "location_type": "online",
-      "location_label": "Online",
-      "tag": "",
-      "topics": [
-        "Love Mastermind",
-        "Love Club",
-        "WeDeepen Members"
-      ],
-      "recurring": false,
-      "series": "love-mastermind-melanie-wild",
-      "description": "Meet Melanie Wild: healer, speaker, and community builder. Her topic for this Love Mastermind will be announced soon, so save your spot now.  Melanie founded and built Mindlight, an emotional training",
-      "image_url": "https://assets-v2.circle.so/91oo09ez3xbz14qchnknranc3o2z",
-      "url": "https://network.wedeepen.com/c/member-s-calendar/love-mastermind-melanie-wild"
-    },
     {
       "id": "integration-session-practice-what-you-learned-b58733",
       "title": "Integration & Bonding Session",
@@ -133,6 +111,27 @@
       "description": "What if intimacy begins the moment you stop hiding?  Maybe you learned to hide to stay safe. You soften what you want, keep the peace, and quietly abandon yourself to keep love close.  Theresa guides",
       "image_url": "https://assets-v2.circle.so/tg0ph9s26wnoki2775e90apxg5vj",
       "url": "https://network.wedeepen.com/c/member-s-calendar/love-mastermind-when-you-stop-hiding-theresa-vargo"
+    },
+    {
+      "id": "fck-you-to-fck-me-party-january-13-2027",
+      "title": "From F*ck You to F*ck Me: The Party with Julia & Ilya",
+      "date": "2027-01-13",
+      "end_date": null,
+      "time": "12:00 PM",
+      "starts_at_iso": "2027-01-13T18:00:00.000Z",
+      "ends_at_iso": "2027-01-13T19:30:00.000Z",
+      "location_type": "online",
+      "location_label": "Online",
+      "tag": "",
+      "topics": [
+        "Love Club",
+        "WeDeepen Members"
+      ],
+      "recurring": false,
+      "series": "fck-you-to-fck-me-party-january-13-2027",
+      "description": "Wildly in love, and still occasionally want to kill each other? This party is for you two.  ﻿@Ilya & Julia﻿ host 90 minutes of games and ridiculous stories for couples. Find out what you both secretly",
+      "image_url": "https://assets-v2.circle.so/0y1i7mj0lwa9cmebwu0fvugeilvs",
+      "url": "https://network.wedeepen.com/c/member-s-calendar/fck-you-to-fck-me-party-january-13-2027"
     },
     {
       "id": "reality-transurfing-office-hours-with-bootsy-greenwood-ac8ee7",
@@ -289,6 +288,27 @@
       "url": "https://network.wedeepen.com/c/member-s-calendar/reality-transurfing-office-hours-with-bootsy-greenwood-81301d"
     },
     {
+      "id": "fck-you-to-fck-me-party-february-10-2027",
+      "title": "From F*ck You to F*ck Me: The Party with Julia & Ilya",
+      "date": "2027-02-10",
+      "end_date": null,
+      "time": "3:00 PM",
+      "starts_at_iso": "2027-02-10T21:00:00.000Z",
+      "ends_at_iso": "2027-02-10T22:30:00.000Z",
+      "location_type": "online",
+      "location_label": "Online",
+      "tag": "",
+      "topics": [
+        "Love Club",
+        "WeDeepen Members"
+      ],
+      "recurring": false,
+      "series": "fck-you-to-fck-me-party-february-10-2027",
+      "description": "Wildly in love, and still occasionally want to kill each other? This party is for you two.  ﻿@Ilya & Julia﻿ host 90 minutes of games and ridiculous stories for couples. Find out what you both secretly",
+      "image_url": "https://assets-v2.circle.so/wa5x4kl41479iho4vn6k1sb6bp37",
+      "url": "https://network.wedeepen.com/c/member-s-calendar/fck-you-to-fck-me-party-february-10-2027"
+    },
+    {
       "id": "love-mastermind-embodied-touch-aychele-maximina",
       "title": "Love Mastermind: Embodied Touch as a Love Language with Aychele Maximina",
       "date": "2027-02-16",
@@ -419,6 +439,27 @@
       "description": "Second Wednesday monthly, 12 to 1pm Central  What if the moments that knock you off balance in love are the exact moments you get to choose what’s next?  Reality Transurfing is a framework from author",
       "image_url": "https://assets-v2.circle.so/0b1f89j7ghnpkclg8ubdfi9rb8vx",
       "url": "https://network.wedeepen.com/c/member-s-calendar/reality-transurfing-office-hours-with-bootsy-greenwood-2ef1a9"
+    },
+    {
+      "id": "fck-you-to-fck-me-party-march-13-2027",
+      "title": "From F*ck You to F*ck Me: The Party with Julia & Ilya",
+      "date": "2027-03-13",
+      "end_date": null,
+      "time": "1:00 PM",
+      "starts_at_iso": "2027-03-13T19:00:00.000Z",
+      "ends_at_iso": "2027-03-13T20:30:00.000Z",
+      "location_type": "online",
+      "location_label": "Online",
+      "tag": "",
+      "topics": [
+        "Love Club",
+        "WeDeepen Members"
+      ],
+      "recurring": false,
+      "series": "fck-you-to-fck-me-party-march-13-2027",
+      "description": "Wildly in love, and still occasionally want to kill each other? This party is for you two.  ﻿@Ilya & Julia﻿ host 90 minutes of games and ridiculous stories for couples. Find out what you both secretly",
+      "image_url": "https://assets-v2.circle.so/3v2amaohqakinqaha8xxx8ezvbdq",
+      "url": "https://network.wedeepen.com/c/member-s-calendar/fck-you-to-fck-me-party-march-13-2027"
     },
     {
       "id": "love-mastermind-2027-03-16",

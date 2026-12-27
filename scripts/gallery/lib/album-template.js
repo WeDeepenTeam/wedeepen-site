@@ -3,6 +3,10 @@ import { pageHead, pageNav, pageFooter, pageScripts } from './page-shell.js';
 
 const SITE = 'https://wedeepen.com';
 const PAGE_SIZE = 100;
+// Google's image metadata report asks for both on every ImageObject: the terms
+// that cover the photo, and where to ask for permission to use it.
+const IMAGE_LICENSE_URL = `${SITE}/terms/#section-18`;
+const IMAGE_ACQUIRE_LICENSE_URL = `${SITE}/terms/#section-26`;
 
 export function renderAlbumPage(album, photos) {
   const cover = album.cover_full_url || photos[0]?.full_url || `${SITE}/images/og-image.jpg`;
@@ -27,6 +31,8 @@ export function renderAlbumPage(album, photos) {
       height: p.height,
       caption: photoAlt(p, i, album),
       copyrightNotice: '\u00a9 WeDeepen',
+      license: IMAGE_LICENSE_URL,
+      acquireLicensePage: IMAGE_ACQUIRE_LICENSE_URL,
       creditText: album.photographer ? `WeDeepen / ${album.photographer}` : 'WeDeepen',
       creator: album.photographer
         ? { '@type': 'Person', name: album.photographer }

@@ -1934,6 +1934,9 @@
           message: form.message.value.trim(),
         };
 
+        // Also saves who wrote in the CRM (name, email, phone, topic; never the message). Sent on its own, so the form
+        // works the same whether or not this gets through.
+        try { navigator.sendBeacon('https://go.wedeepen.com/form/contact', JSON.stringify({ name: payload.name, email: payload.email, phone: payload.phone, topic: payload.subject, page: location.pathname })); } catch (_) {}
         try {
           const res = await fetch(endpoint, {
             method: 'POST',

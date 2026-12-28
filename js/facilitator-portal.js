@@ -1,6 +1,6 @@
-/* WeDeepen Facilitator Portal (/facilitator-portal/).
+/* WeDeepen Faculty Portal (/faculty-portal/; was the Facilitator Portal until Dec 28, 2026).
    Talks only to WeDeepen's own server (api.wedeepen.com/faculty/*, source: WeDeepenTeam/wedeepen-google-ads-mcp,
-   src/faculty.ts), which checks the Facilitator ID + access code and reads/writes the Referral Fee Tracker.
+   src/faculty.ts), which checks the Faculty ID + access code and reads/writes the Referral Fee Tracker.
    The ID and code are kept in memory only (never in storage or the address bar); reloading signs you out. */
 (function () {
   'use strict';
@@ -72,6 +72,7 @@
       var meta = document.createElement('div'); meta.className = 'fp-item-meta';
       var g = money(it.gross), c = money(it.commission);
       var bits = [it.ref, 'reported ' + it.submitted];
+      if (it.start) bits.push(it.end ? it.start + ' to ' + it.end : it.start);
       if (g !== null && it.gross !== '') bits.push('received ' + usd(g));
       if (c !== null && it.commission !== '') bits.push('commission ' + usd(c));
       if (it.invoice) bits.push('invoice ' + it.invoice);
@@ -98,7 +99,7 @@
     e.preventDefault();
     var btn = this.querySelector('button'); var err = $('fp-signin-err');
     var id = $('fp-id').value.trim(), code = $('fp-code').value.trim();
-    if (!id || !code) return show(err, 'Enter your Facilitator ID and access code.');
+    if (!id || !code) return show(err, 'Enter your Faculty ID and access code.');
     show(err, ''); btn.disabled = true; btn.textContent = 'Signing in…';
     me = { id: id, code: code };
     call('/login').then(enter, function (x) { me = null; show(err, x.message); })
@@ -127,6 +128,9 @@
   }
   ['input', 'change'].forEach(function (ev) { rf.addEventListener(ev, updateTotal); });
 
+  // The end date can't be before the start date
+  rf.startDate.addEventListener('change', function () { rf.endDate.min = rf.startDate.value; });
+
   // Report
   rf.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -134,8 +138,8 @@
     Array.prototype.forEach.call(rf.elements, function (el) { el.removeAttribute('aria-invalid'); });
     show(ok, '');
     var report = {
-      month: rf.month.value, client: rf.client.value, nameShared: rf.nameShared.checked, service: rf.service.value,
-      serviceDate: rf.serviceDate.value, gross: rf.gross.value, refunds: rf.refunds.value,
+      month: rf.month.value, client: rf.client.value, service: rf.service.value,
+      startDate: rf.startDate.value, endDate: rf.endDate.value, gross: rf.gross.value, refunds: rf.refunds.value,
       existingClient: rf.existingClient.checked, notes: rf.notes.value, nonce: reportNonce
     };
     show(err, ''); btn.disabled = true; btn.textContent = 'Sending…';

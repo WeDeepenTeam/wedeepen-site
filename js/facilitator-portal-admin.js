@@ -1,4 +1,4 @@
-/* WeDeepen Facilitator Portal ADMIN (/facilitator-portal/admin/). Rene and Christina only.
+/* WeDeepen Faculty Portal ADMIN (/faculty-portal/admin/). Rene and Christina only.
    Sign-in is Google (api.wedeepen.com/faculty/admin/start). The server only lets in the emails on its
    FACULTY_ADMIN_EMAILS list, then hands this page a one-minute ticket in the address (#ticket=…), which is
    swapped for a 12-hour session token kept in this browser tab (sessionStorage) only.
@@ -46,6 +46,7 @@
       var badge = el('span', 'fp-badge' + (/paid/i.test(r.status) ? ' paid' : ''), r.status || 'Submitted');
       top.appendChild(badge); row.appendChild(top);
       var bits = [r.ref, r.source, 'reported ' + String(r.submitted).slice(0, 10)];
+      if (r.serviceDate) bits.push(r.endDate ? r.serviceDate + ' to ' + r.endDate : r.serviceDate);
       if (r.gross !== '') bits.push('received ' + usd(num(r.gross)));
       if (r.commission !== '') bits.push('commission ' + usd(num(r.commission)));
       if (r.reviewedBy) bits.push('by ' + r.reviewedBy);
@@ -71,10 +72,10 @@
     });
   }
 
-  // ---------- Facilitators ----------
+  // ---------- Faculty ----------
   function renderPeople() {
     var box = $('ad-people'); box.textContent = '';
-    if (!state.facilitators.length) { box.appendChild(el('p', 'fp-empty', 'No facilitators yet. Add one below.')); return; }
+    if (!state.facilitators.length) { box.appendChild(el('p', 'fp-empty', 'No faculty yet. Add someone below.')); return; }
     state.facilitators.forEach(function (p) {
       var row = el('div', 'fp-item' + (p.active ? '' : ' ad-off'));
       var top = el('div', 'fp-item-top');
@@ -112,7 +113,8 @@
     show($('ad-people-err'), ''); show($('ad-code-box'), '');
     return call('/facilitator', payload).then(function (d) {
       state = d; renderAll();
-      if (d.code) show($('ad-code-box'), (codeLabel || 'Their code: ') + d.code + '. Send it to them privately.');
+      if (d.newId) show($('ad-code-box'), 'Added. Their Faculty ID is ' + d.newId + ' and their code is ' + d.code + '. Send both to them privately.');
+      else if (d.code) show($('ad-code-box'), (codeLabel || 'Their code: ') + d.code + '. Send it to them privately.');
       return d;
     }, function (x) { show($('ad-people-err'), x.message); throw x; });
   }
@@ -122,7 +124,7 @@
     var f = this; var btn = f.querySelector('button');
     var v = function (n) { return f.elements.namedItem(n).value; }; // not f.name / f.id: those are the form's own properties
     btn.disabled = true;
-    act({ action: 'add', name: v('name'), email: v('email'), id: v('id'), rate: v('rate') }, 'Added ' + v('id').toUpperCase() + '. Their code: ')
+    act({ action: 'add', name: v('name'), email: v('email'), rate: v('rate') })
       .then(function () { f.reset(); f.parentNode.open = false; }, function () {})
       .then(function () { btn.disabled = false; });
   });
@@ -150,7 +152,7 @@
     var open = state.reports.filter(function (r) { return !/^(paid|void)$/i.test(r.status); });
     var owed = open.reduce(function (s, r) { return s + num(r.commission); }, 0);
     var stats = $('ad-stats'); stats.textContent = '';
-    [[String(open.length), 'open reports'], [usd(owed), 'commission not yet paid'], [String(state.facilitators.filter(function (p) { return p.active && p.id; }).length), 'active facilitators']].forEach(function (s) {
+    [[String(open.length), 'open reports'], [usd(owed), 'commission not yet paid'], [String(state.facilitators.filter(function (p) { return p.active && p.id; }).length), 'active faculty']].forEach(function (s) {
       var d = el('div', 'ad-stat'); d.appendChild(el('b', null, s[0])); d.appendChild(el('span', null, s[1])); stats.appendChild(d);
     });
     renderReports(); renderPeople(); renderNotes();

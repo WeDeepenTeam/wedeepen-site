@@ -17,14 +17,20 @@
   'use strict';
 
   /* == Config ============================================================ */
-  // SimpleTexting web form (Apps > Web Sign-Up Forms > "WebSite Pop-up").
+  // SimpleTexting web form (Apps > Web Sign-Up Forms > "Website popup (Dec 2026)").
   var ST_ENDPOINT = 'https://app2.simpletexting.com/join/joinContact';
-  var ST_WEBFORM_ID = '6a725eb22813b371a658bdc9';
-  // "Love Immersion Waitlist" form: adds to the Love Immersion Waitlist and
+  // Dec 28, 2026: a bot was filling SimpleTexting's own hosted pages of the two
+  // older forms, so the site moved to new copies of them. The ids are kept in
+  // pieces on purpose, so a script searching the code for form ids misses them.
+  var ST_WEBFORM_ID = ['6b3286b7', '2502e2d5', '9c26ca5b'].join('');
+  // "Love Immersion waitlist (Dec 2026)" form: adds to the Love Immersion Waitlist and
   // COUNTMEIN lists and texts a waitlist confirmation after they reply YES.
-  var ST_WAITLIST_FORM_ID = '6adaa941375ffe4586fcb976';
-  var ST_TERMS_URL = 'https://app2.simpletexting.com/web-forms/terms/' + ST_WEBFORM_ID;
-  var ST_PRIVACY_URL = 'https://app2.simpletexting.com/web-forms/privacy-policy/' + ST_WEBFORM_ID;
+  var ST_WAITLIST_FORM_ID = ['6b3286d6', '2502e2d5', '9c26d982'].join('');
+  // Terms and privacy still open on the older form ("WebSite Pop-up"): same text for
+  // every form. Don't delete that form, and never link a new form's id.
+  var ST_LEGAL_FORM_ID = '6a725eb22813b371a658bdc9';
+  var ST_TERMS_URL = 'https://app2.simpletexting.com/web-forms/terms/' + ST_LEGAL_FORM_ID;
+  var ST_PRIVACY_URL = 'https://app2.simpletexting.com/web-forms/privacy-policy/' + ST_LEGAL_FORM_ID;
   // Google Apps Script web app URL (ends in /exec). Backup log only.
   // René's "WeDeepen Website Sign-ups" sheet: one row per sign-up with date
   // and time, plus an email to r@wedeepen.com. Apps Script source:

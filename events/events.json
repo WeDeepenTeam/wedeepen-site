@@ -1,30 +1,8 @@
 {
-  "last_updated": "2026-12-29T07:39:59.250Z",
+  "last_updated": "2026-12-30T07:14:58.195Z",
   "source": "network.wedeepen.com",
-  "event_count": 79,
+  "event_count": 78,
   "events": [
-    {
-      "id": "integration-session-practice-what-you-learned-b58733",
-      "title": "Last Bonding of the Year with Christina Weber",
-      "date": "2026-12-29",
-      "end_date": null,
-      "time": "6:00 PM",
-      "starts_at_iso": "2026-12-30T00:00:00.000Z",
-      "ends_at_iso": "2026-12-30T01:00:00.000Z",
-      "location_type": "online",
-      "location_label": "Online",
-      "tag": "",
-      "topics": [
-        "Integration Session",
-        "Love Club",
-        "WeDeepen Members"
-      ],
-      "recurring": true,
-      "series": "integration-session-practice-what-you-learned",
-      "description": "It’s on. One last hour together before 2027.  Christina Weber (@christinaweber) hosts the final Integration & Bonding Session of the year. Come, show up, and close out 2026 connected.  Bring one thing",
-      "image_url": "https://assets-v2.circle.so/zby8wzo3y6jpqp4xlmq6ipp80qba",
-      "url": "https://network.wedeepen.com/c/member-s-calendar/integration-session-practice-what-you-learned-b58733"
-    },
     {
       "id": "a-bangin-love-filled-new-year-s",
       "title": "New Year’s at the Gatsby",
